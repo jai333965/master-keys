@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete HTML Reference Guide - A comprehensive educational resource covering all HTML concepts, elements, attributes, and best practices with examples.">
+    <meta name="keywords" content="HTML, reference, guide, tutorial, elements, tags, semantic, forms, tables, HTML5">
+    <meta name="author" content="HTML Reference Guide">
+    <title>Complete HTML Reference Guide — The Ultimate Educational Resource</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #495057;
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --accent: #7c3aed;
+            --accent-light: #ede9fe;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --border: #dee2e6;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+            --header-height: 60px;
+            --font-mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+            --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --tag-color: #e63946;
+            --attr-color: #457b9d;
+            --val-color: #2a9d8f;
+            --comment-color: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--header-height) + 20px);
+        }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── SIDEBAR ──────────────────────────── */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            padding: 16px 0;
+            transition: transform var(--transition);
+        }
+        .sidebar-header {
+            padding: 12px 20px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .sidebar-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+        .sidebar-header p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .sidebar-search {
+            margin: 12px 16px;
+        }
+        .sidebar-search input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-family: var(--font-sans);
+            transition: var(--transition);
+            background: var(--bg);
+        }
+        .sidebar-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+            background: var(--surface);
+        }
+        .sidebar-nav {
+            list-style: none;
+            padding: 0 12px;
+        }
+        .sidebar-nav li {
+            margin: 1px 0;
+        }
+        .sidebar-nav a {
+            display: block;
+            padding: 10px 14px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .sidebar-nav .section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #adb5bd;
+            padding: 16px 14px 6px;
+            font-weight: 700;
+        }
+        .sidebar-nav .sub {
+            padding-left: 28px;
+            font-size: 0.8rem;
+        }
+
+        /* ── MAIN CONTENT ─────────────────────── */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            max-width: 1000px;
+            padding: 32px 40px 80px;
+            width: calc(100% - var(--sidebar-width));
+        }
+        .top-bar {
+            display: none;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 50;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .mobile-menu-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* ── TYPOGRAPHY ───────────────────────── */
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+            color: var(--text);
+            line-height: 1.2;
+        }
+        h1 .badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.85rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 48px 0 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+        }
+        h2 .section-number {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 32px 0 12px;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 20px 0 8px;
+            color: var(--text-secondary);
+        }
+        p {
+            margin: 10px 0;
+            color: var(--text-secondary);
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* ── CODE BLOCKS ──────────────────────── */
+        code {
+            font-family: var(--font-mono);
+            background: #f1f3f5;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: #c92a2a;
+            white-space: nowrap;
+        }
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 16px 0;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+            white-space: pre;
+        }
+        .code-label {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+        /* syntax highlighting */
+        .hl-tag {
+            color: #f78c6c;
+        }
+        .hl-attr {
+            color: #82aaff;
+        }
+        .hl-val {
+            color: #c3e88d;
+        }
+        .hl-comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+        .hl-str {
+            color: #c3e88d;
+        }
+        .hl-keyword {
+            color: #c792ea;
+        }
+
+        /* ── CARDS & BOXES ────────────────────── */
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .info-box strong {
+            color: var(--primary);
+        }
+        .warning-box {
+            background: #fff9e6;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .tip-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .definition-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin: 16px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .definition-card dt {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .definition-card dd {
+            margin-left: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ── TABLES ────────────────────────────── */
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .ref-table thead {
+            background: var(--primary);
+            color: #fff;
+        }
+        .ref-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .ref-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .ref-table tbody tr:hover td {
+            background: #f8fafc;
+        }
+        .ref-table code {
+            font-size: 0.8rem;
+        }
+
+        /* ── COMPARISON TABLE ─────────────────── */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 16px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .comparison-grid .col-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 16px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .comparison-grid .cell {
+            background: var(--surface);
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+        .comparison-grid .cell:nth-child(4n),
+        .comparison-grid .cell:nth-child(4n-1) {
+            background: #fafbfc;
+        }
+
+        /* ── TAG GRID ─────────────────────────── */
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .tag-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .tag-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .tag-card h4 {
+            margin: 0 0 6px;
+            color: var(--primary);
+        }
+        .tag-card code {
+            background: #fef2f2;
+            color: #c92a2a;
+            font-size: 0.8rem;
+        }
+        .tag-card p {
+            font-size: 0.85rem;
+            margin: 4px 0 0;
+        }
+        .tag-card .category {
+            display: inline-block;
+            font-size: 0.7rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* ── BACK TO TOP ──────────────────────── */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--primary);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 200;
+            font-size: 1.2rem;
+            opacity: 0.85;
+        }
+        .back-to-top:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        /* ── RESPONSIVE ───────────────────────── */
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px 16px 60px;
+                width: 100%;
+            }
+            .top-bar {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.35rem;
+            }
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            .tag-grid {
+                grid-template-columns: 1fr;
+            }
+            pre {
+                padding: 14px 16px;
+                font-size: 0.75rem;
+            }
+        }
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .ref-table {
+                font-size: 0.7rem;
+            }
+            .ref-table th,
+            .ref-table td {
+                padding: 6px 8px;
+            }
+        }
+
+        /* ── PRINT ────────────────────────────── */
+        @media print {
+            .sidebar,
+            .back-to-top,
+            .top-bar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 0;
+            }
+            pre {
+                background: #f5f5f5;
+                color: #222;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>📘 HTML Reference</h2>
+            <p>Complete Educational Guide</p>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="sidebarSearch" placeholder="🔍 Search sections..." oninput="filterSidebar()">
+        </div>
+        <ul class="sidebar-nav" id="sidebarNav">
+            <li class="section-title">Getting Started</li>
+            <li><a href="#introduction">Introduction to HTML</a></li>
+            <li><a href="#history">History &amp; Evolution</a></li>
+            <li><a href="#document-structure">Document Structure</a></li>
+            <li class="section-title">Core Concepts</li>
+            <li><a href="#elements-tags">Elements &amp; Tags</a></li>
+            <li><a href="#attributes">Attributes</a></li>
+            <li><a href="#block-vs-inline">Block vs Inline</a></li>
+            <li><a href="#semantic-html">Semantic HTML</a></li>
+            <li class="section-title">Elements Reference</li>
+            <li><a href="#text-elements">Text &amp; Formatting</a></li>
+            <li><a href="#lists">Lists</a></li>
+            <li><a href="#links">Links &amp; Navigation</a></li>
+            <li><a href="#images-media">Images &amp; Media</a></li>
+            <li><a href="#tables">Tables</a></li>
+            <li><a href="#forms">Forms &amp; Input</a></li>
+            <li><a href="#interactive">Interactive Elements</a></li>
+            <li class="section-title">Advanced</li>
+            <li><a href="#html5-apis">HTML5 APIs</a></li>
+            <li><a href="#meta-seo">Meta Tags &amp; SEO</a></li>
+            <li><a href="#accessibility">Accessibility (ARIA)</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+            <li><a href="#differences">Key Differences</a></li>
+            <li><a href="#glossary">Glossary</a></li>
+        </ul>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MAIN CONTENT -->
+    <!-- ═══════════════════════════════════════════ -->
+    <main class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+            <span style="font-weight:700;color:var(--primary);">📘 HTML Reference</span>
+        </div>
+
+        <!-- ── TITLE ────────────────────────────── -->
+        <h1>Complete HTML Reference Guide <span class="badge">HTML5</span></h1>
+        <p class="subtitle">A comprehensive educational resource covering all HTML concepts, elements, attributes, types, differences, and best practices — with clear definitions and live examples.</p>
+
+        <div class="info-box">
+            <strong>📚 How to use this guide:</strong> This document is organized from fundamentals to advanced topics. Each section includes definitions, code examples, comparison tables, and practical notes. Use the sidebar to navigate, or search for specific topics.
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 1: INTRODUCTION -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="introduction"><span class="section-number">§1</span> Introduction to HTML</h2>
+
+        <div class="definition-card">
+            <dl>
+                <dt>What is HTML?</dt>
+                <dd><strong>HTML</strong> (HyperText Markup Language) is the standard markup language used to create and structure content on the World Wide Web. It defines the <em>meaning and structure</em> of web content using a system of elements and tags. HTML is <strong>not a programming language</strong> — it is a <strong>markup language</strong> that annotates text to define how it should be organized and displayed.</dd>
+            </dl>
+        </div>
+
+        <div class="definition-card">
+            <dl>
+                <dt>Core Purpose</dt>
+                <dd>HTML provides the <strong>skeleton</strong> of a webpage. It tells the browser what each part of the content is — a heading, a paragraph, a link, an image, a table, a form — so the browser can render it appropriately. CSS then styles it, and JavaScript adds interactivity.</dd>
+            </dl>
+        </div>
+
+        <div class="tip-box">
+            <strong>💡 Key Insight:</strong> HTML describes <strong>what</strong> content is (its semantics), not <strong>how</strong> it looks. Separation of concerns: HTML = structure, CSS = presentation, JavaScript = behavior.
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 2: HISTORY -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="history"><span class="section-number">§2</span> History &amp; Evolution of HTML</h2>
+        <table class="ref-table">
+            <thead>
+                <tr><th>Version</th><th>Year</th><th>Key Features</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>HTML 1.0</strong></td><td>1993</td><td>Basic structure, headings, paragraphs, links, lists</td></tr>
+                <tr><td><strong>HTML 2.0</strong></td><td>1995</td><td>Forms, tables, basic input elements</td></tr>
+                <tr><td><strong>HTML 3.2</strong></td><td>1997</td><td>Applets, text flow around images, superscript/subscript</td></tr>
+                <tr><td><strong>HTML 4.01</strong></td><td>1999</td><td>Separation of style (CSS), accessibility features, three DTD variants (Strict, Transitional, Frameset)</td></tr>
+                <tr><td><strong>XHTML 1.0</strong></td><td>2000</td><td>XML-based, stricter syntax, required closing tags</td></tr>
+                <tr><td><strong>HTML5</strong></td><td>2014</td><td>Semantic elements, native audio/video, Canvas, SVG, Geolocation, Web Storage, responsive features</td></tr>
+                <tr><td><strong>HTML Living Standard</strong></td><td>Ongoing</td><td>Continuously updated by WHATWG; no version numbers</td></tr>
+            </tbody>
+        </table>
+        <div class="info-box">
+            <strong>📌 Note:</strong> The <strong>WHATWG</strong> (Web Hypertext Application Technology Working Group) now maintains the <em>HTML Living Standard</em>, which is the authoritative specification. The W3C publishes periodic snapshots.
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 3: DOCUMENT STRUCTURE -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="document-structure"><span class="section-number">§3</span> HTML Document Structure</h2>
+        <p>Every HTML document follows a standard boilerplate structure that tells the browser how to interpret the content.</p>
+
+        <pre><span class="code-label">HTML5 Boilerplate</span><code>&lt;!<span class="hl-keyword">DOCTYPE</span> <span class="hl-val">html</span>&gt;
+            &lt;<span class="hl-tag">html</span> <span class="hl-attr">lang</span>=<span class="hl-str">"en"</span>&gt;
+            &lt;<span class="hl-tag">head</span>&gt;
+            &lt;<span class="hl-tag">meta</span> <span class="hl-attr">charset</span>=<span class="hl-str">"UTF-8"</span>&gt;
+            &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"viewport"</span> <span class="hl-attr">content</span>=<span class="hl-str">"width=device-width, initial-scale=1.0"</span>&gt;
+            &lt;<span class="hl-tag">title</span>&gt;Page Title&lt;/<span class="hl-tag">title</span>&gt;
+            &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"description"</span> <span class="hl-attr">content</span>=<span class="hl-str">"Page description for SEO"</span>&gt;
+            &lt;<span class="hl-tag">link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"stylesheet"</span> <span class="hl-attr">href</span>=<span class="hl-str">"styles.css"</span>&gt;
+            &lt;/<span class="hl-tag">head</span>&gt;
+            &lt;<span class="hl-tag">body</span>&gt;
+            <span class="hl-comment">&lt;!-- Visible content goes here --&gt;</span>
+            &lt;<span class="hl-tag">header</span>&gt;...&lt;/<span class="hl-tag">header</span>&gt;
+            &lt;<span class="hl-tag">main</span>&gt;...&lt;/<span class="hl-tag">main</span>&gt;
+            &lt;<span class="hl-tag">footer</span>&gt;...&lt;/<span class="hl-tag">footer</span>&gt;
+            &lt;<span class="hl-tag">script</span> <span class="hl-attr">src</span>=<span class="hl-str">"app.js"</span>&gt;&lt;/<span class="hl-tag">script</span>&gt;
+            &lt;/<span class="hl-tag">body</span>&gt;
+        &lt;/<span class="hl-tag">html</span>&gt;</code></pre>
+
+        <h3>Key Structural Elements</h3>
+        <table class="ref-table">
+            <thead><tr><th>Element</th><th>Purpose</th><th>Placement</th></tr></thead>
+            <tbody>
+                <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declares the document type (HTML5)</td><td>Very first line</td></tr>
+                <tr><td><code>&lt;html&gt;</code></td><td>Root element wrapping all content</td><td>Encloses everything</td></tr>
+                <tr><td><code>&lt;head&gt;</code></td><td>Metadata, links, scripts, title</td><td>Before <code>&lt;body&gt;</code></td></tr>
+                <tr><td><code>&lt;body&gt;</code></td><td>Visible page content</td><td>After <code>&lt;head&gt;</code></td></tr>
+                <tr><td><code>&lt;main&gt;</code></td><td>Dominant content of the page</td><td>Inside <code>&lt;body&gt;</code></td></tr>
+            </tbody>
+        </table>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 4: ELEMENTS & TAGS -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="elements-tags"><span class="section-number">§4</span> Elements &amp; Tags — Definitions</h2>
+
+        <div class="definition-card">
+            <dl>
+                <dt>HTML Element</dt>
+                <dd>An <strong>element</strong> is a complete unit of content, consisting of an <em>opening tag</em>, <em>content</em>, and a <em>closing tag</em>. Example: <code>&lt;p&gt;Hello World&lt;/p&gt;</code> is a paragraph element.</dd>
+            </dl>
+        </div>
+        <div class="definition-card">
+            <dl>
+                <dt>HTML Tag</dt>
+                <dd>A <strong>tag</strong> is the markup that defines an element. Tags are enclosed in angle brackets. Opening tag: <code>&lt;p&gt;</code>, closing tag: <code>&lt;/p&gt;</code>. Some elements are <strong>self-closing (void)</strong>: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;meta&gt;</code>.</dd>
+            </dl>
+        </div>
+        <div class="definition-card">
+            <dl>
+                <dt>Void (Self-Closing) Elements</dt>
+                <dd>Elements that <strong>cannot</strong> contain child nodes or text content. They have no closing tag. In HTML5, the trailing slash is optional: <code>&lt;br&gt;</code> or <code>&lt;br /&gt;</code> are both valid.</dd>
+            </dl>
+        </div>
+
+        <h3>Element Categories</h3>
+        <table class="ref-table">
+            <thead><tr><th>Category</th><th>Description</th><th>Examples</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Metadata</strong></td><td>Define document-level info</td><td><code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;style&gt;</code></td></tr>
+                <tr><td><strong>Flow</strong></td><td>Most body elements</td><td><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;section&gt;</code></td></tr>
+                <tr><td><strong>Sectioning</strong></td><td>Define document outline</td><td><code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code></td></tr>
+                <tr><td><strong>Heading</strong></td><td>Define headings</td><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;hgroup&gt;</code></td></tr>
+                <tr><td><strong>Phrasing</strong></td><td>Inline text-level elements</td><td><code>&lt;span&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;a&gt;</code></td></tr>
+                <tr><td><strong>Embedded</strong></td><td>Import external resources</td><td><code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;iframe&gt;</code></td></tr>
+                <tr><td><strong>Interactive</strong></td><td>User-interactive elements</td><td><code>&lt;button&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code></td></tr>
+            </tbody>
+        </table>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 5: ATTRIBUTES -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="attributes"><span class="section-number">§5</span> HTML Attributes</h2>
+        <p>Attributes provide <strong>additional information</strong> about HTML elements. They are placed inside the opening tag and follow the format <code>name="value"</code>.</p>
+
+        <h3>Common Global Attributes</h3>
+        <table class="ref-table">
+            <thead><tr><th>Attribute</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>Unique identifier for an element</td><td><code>&lt;div id="header"&gt;</code></td></tr>
+                <tr><td><code>class</code></td><td>One or more CSS class names</td><td><code>&lt;p class="intro highlight"&gt;</code></td></tr>
+                <tr><td><code>style</code></td><td>Inline CSS styling</td><td><code>&lt;span style="color:red;"&gt;</code></td></tr>
+                <tr><td><code>title</code></td><td>Tooltip text on hover</td><td><code>&lt;abbr title="HyperText Markup Language"&gt;</code></td></tr>
+                <tr><td><code>data-*</code></td><td>Custom data attributes</td><td><code>&lt;div data-user-id="42"&gt;</code></td></tr>
+                <tr><td><code>hidden</code></td><td>Hides the element (boolean)</td><td><code>&lt;p hidden&gt;Not shown&lt;/p&gt;</code></td></tr>
+                <tr><td><code>tabindex</code></td><td>Keyboard tab order</td><td><code>&lt;button tabindex="0"&gt;</code></td></tr>
+                <tr><td><code>lang</code></td><td>Language of element content</td><td><code>&lt;p lang="fr"&gt;Bonjour&lt;/p&gt;</code></td></tr>
+                <tr><td><code>dir</code></td><td>Text direction (ltr/rtl)</td><td><code>&lt;p dir="rtl"&gt;مرحبا&lt;/p&gt;</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Boolean Attributes</h3>
+        <p>Boolean attributes don't need a value; their presence means <code>true</code>. Examples: <code>disabled</code>, <code>checked</code>, <code>required</code>, <code>readonly</code>, <code>multiple</code>, <code>autofocus</code>.</p>
+        <pre><code>&lt;<span class="hl-tag">input</span> <span class="hl-attr">type</span>=<span class="hl-str">"checkbox"</span> <span class="hl-attr">checked</span>&gt;  <span class="hl-comment">&lt;!-- checked is a boolean attribute --&gt;</span>
+            &lt;<span class="hl-tag">input</span> <span class="hl-attr">type</span>=<span class="hl-str">"text"</span> <span class="hl-attr">disabled</span>&gt; <span class="hl-comment">&lt;!-- disabled input --&gt;</span></code></pre>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 6: BLOCK VS INLINE -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="block-vs-inline"><span class="section-number">§6</span> Block-Level vs Inline Elements</h2>
+        <p>This is one of the most fundamental distinctions in HTML. Understanding it is crucial for layout and styling.</p>
+
+        <div class="comparison-grid">
+            <div class="col-header">Block-Level Elements</div>
+            <div class="col-header">Inline Elements</div>
+            <div class="cell">Occupy the <strong>full width</strong> available</div>
+            <div class="cell">Occupy only the <strong>width of their content</strong></div>
+            <div class="cell">Always start on a <strong>new line</strong></div>
+            <div class="cell">Stay <strong>within the flow</strong> of text</div>
+            <div class="cell">Can contain block <em>and</em> inline elements</div>
+            <div class="cell">Can only contain other inline elements</div>
+            <div class="cell">Respect <code>width</code>, <code>height</code>, <code>margin-top/bottom</code></div>
+            <div class="cell">Ignore <code>width</code>, <code>height</code>, vertical margins</div>
+            <div class="cell">Examples: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;ul&gt;</code></div>
+            <div class="cell">Examples: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;img&gt;</code></div>
+        </div>
+
+        <div class="info-box">
+            <strong>🔍 Note:</strong> <code>&lt;img&gt;</code> is technically an <strong>inline-replaced</strong> element — it behaves like inline but can have width/height set because it's "replaced" by external content. <code>&lt;button&gt;</code> and <code>&lt;input&gt;</code> are <strong>inline-block</strong> by default.
+        </div>
+        <p>The <code>display</code> CSS property can override these defaults: <code>display: block;</code>, <code>display: inline;</code>, <code>display: inline-block;</code>, <code>display: flex;</code>, <code>display: grid;</code>.</p>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 7: SEMANTIC HTML -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="semantic-html"><span class="section-number">§7</span> Semantic HTML</h2>
+        <p><strong>Semantic HTML</strong> uses elements that clearly describe their meaning to both the browser and the developer. It improves accessibility, SEO, and code readability.</p>
+
+        <h3>Semantic Layout Elements (HTML5)</h3>
+        <pre><code>&lt;<span class="hl-tag">body</span>&gt;
+            &lt;<span class="hl-tag">header</span>&gt;   <span class="hl-comment">&lt;!-- Site header: logo, nav, title --&gt;</span>   &lt;/<span class="hl-tag">header</span>&gt;
+            &lt;<span class="hl-tag">nav</span>&gt;      <span class="hl-comment">&lt;!-- Primary navigation links --&gt;</span>      &lt;/<span class="hl-tag">nav</span>&gt;
+            &lt;<span class="hl-tag">main</span>&gt;
+            &lt;<span class="hl-tag">article</span>&gt; <span class="hl-comment">&lt;!-- Self-contained content --&gt;</span> &lt;/<span class="hl-tag">article</span>&gt;
+            &lt;<span class="hl-tag">aside</span>&gt;   <span class="hl-comment">&lt;!-- Sidebar, related content --&gt;</span>  &lt;/<span class="hl-tag">aside</span>&gt;
+            &lt;/<span class="hl-tag">main</span>&gt;
+            &lt;<span class="hl-tag">footer</span>&gt;   <span class="hl-comment">&lt;!-- Site footer --&gt;</span>                 &lt;/<span class="hl-tag">footer</span>&gt;
+        &lt;/<span class="hl-tag">body</span>&gt;</code></pre>
+
+        <table class="ref-table">
+            <thead><tr><th>Element</th><th>Semantic Meaning</th></tr></thead>
+            <tbody>
+                <tr><td><code>&lt;header&gt;</code></td><td>Introductory content or navigational aids</td></tr>
+                <tr><td><code>&lt;nav&gt;</code></td><td>Major navigation block</td></tr>
+                <tr><td><code>&lt;main&gt;</code></td><td>Dominant content; only one per page</td></tr>
+                <tr><td><code>&lt;article&gt;</code></td><td>Self-contained, independently distributable content</td></tr>
+                <tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping of content, usually with a heading</td></tr>
+                <tr><td><code>&lt;aside&gt;</code></td><td>Tangentially related content (sidebar, pull quote)</td></tr>
+                <tr><td><code>&lt;footer&gt;</code></td><td>Footer for its nearest sectioning ancestor</td></tr>
+                <tr><td><code>&lt;figure&gt;</code> &amp; <code>&lt;figcaption&gt;</code></td><td>Self-contained media with a caption</td></tr>
+                <tr><td><code>&lt;time&gt;</code></td><td>Machine-readable date/time</td></tr>
+                <tr><td><code>&lt;address&gt;</code></td><td>Contact information</td></tr>
+            </tbody>
+        </table>
+
+        <div class="warning-box">
+            <strong>⚠️ Important:</strong> <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are <strong>non-semantic</strong> — they carry no inherent meaning. Use semantic elements whenever possible, and fall back to <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code> only for layout/presentation purposes.
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 8: TEXT ELEMENTS -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="text-elements"><span class="section-number">§8</span> Text &amp; Formatting Elements</h2>
+
+        <h3>Heading Elements</h3>
+        <p>Six levels of headings: <code>&lt;h1&gt;</code> (most important) through <code>&lt;h6&gt;</code> (least important). Use <strong>only one <code>&lt;h1&gt;</code> per page</strong> for optimal SEO and accessibility.</p>
+        <pre><code>&lt;<span class="hl-tag">h1</span>&gt;Main Page Title&lt;/<span class="hl-tag">h1</span>&gt;
+            &lt;<span class="hl-tag">h2</span>&gt;Section Heading&lt;/<span class="hl-tag">h2</span>&gt;
+            &lt;<span class="hl-tag">h3</span>&gt;Sub-section&lt;/<span class="hl-tag">h3</span>&gt;
+        &lt;<span class="hl-tag">h4</span>&gt;Minor heading&lt;/<span class="hl-tag">h4</span>&gt;</code></pre>
+
+        <h3>Inline Text Semantics</h3>
+        <table class="ref-table">
+            <thead><tr><th>Element</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>&lt;strong&gt;</code></td><td>Strong importance, seriousness, or urgency</td><td><code>&lt;strong&gt;Warning!&lt;/strong&gt;</code></td></tr>
+                <tr><td><code>&lt;em&gt;</code></td><td>Emphasized text (stress emphasis)</td><td><code>&lt;em&gt;really&lt;/em&gt; important</code></td></tr>
+                <tr><td><code>&lt;b&gt;</code></td><td>Stylistically bold (no semantic weight)</td><td><code>&lt;b&gt;keyword&lt;/b&gt;</code></td></tr>
+                <tr><td><code>&lt;i&gt;</code></td><td>Idiomatic/technical term, alternate voice</td><td><code>&lt;i&gt;Homo sapiens&lt;/i&gt;</code></td></tr>
+                <tr><td><code>&lt;u&gt;</code></td><td>Unarticulated annotation (underline)</td><td><code>&lt;u&gt;misspelled&lt;/u&gt;</code></td></tr>
+                <tr><td><code>&lt;s&gt;</code></td><td>Strikethrough — no longer accurate</td><td><code>&lt;s&gt;$99&lt;/s&gt; $79</code></td></tr>
+                <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted for reference</td><td><code>&lt;mark&gt;search result&lt;/mark&gt;</code></td></tr>
+                <tr><td><code>&lt;small&gt;</code></td><td>Fine print, side comments</td><td><code>&lt;small&gt;© 2026&lt;/small&gt;</code></td></tr>
+                <tr><td><code>&lt;sub&gt;</code> / <code>&lt;sup&gt;</code></td><td>Subscript / Superscript</td><td><code>H&lt;sub&gt;2&lt;/sub&gt;O</code>, <code>x&lt;sup&gt;2&lt;/sup&gt;</code></td></tr>
+                <tr><td><code>&lt;code&gt;</code></td><td>Inline code fragment</td><td><code>&lt;code&gt;console.log()&lt;/code&gt;</code></td></tr>
+                <tr><td><code>&lt;pre&gt;</code></td><td>Preformatted text (preserves whitespace)</td><td>Used above throughout this guide</td></tr>
+                <tr><td><code>&lt;blockquote&gt;</code></td><td>Extended quotation (block-level)</td><td>With optional <code>&lt;cite&gt;</code></td></tr>
+                <tr><td><code>&lt;q&gt;</code></td><td>Inline quotation (adds quotes)</td><td><code>&lt;q&gt;Hello&lt;/q&gt;</code></td></tr>
+                <tr><td><code>&lt;abbr&gt;</code></td><td>Abbreviation with expansion</td><td><code>&lt;abbr title="..."&gt;HTML&lt;/abbr&gt;</code></td></tr>
+                <tr><td><code>&lt;cite&gt;</code></td><td>Citation / work title</td><td><code>&lt;cite&gt;The Great Gatsby&lt;/cite&gt;</code></td></tr>
+                <tr><td><code>&lt;dfn&gt;</code></td><td>Defining instance of a term</td><td><code>&lt;dfn&gt;API&lt;/dfn&gt;</code></td></tr>
+                <tr><td><code>&lt;br&gt;</code></td><td>Line break (void element)</td><td><code>Line one&lt;br&gt;Line two</code></td></tr>
+                <tr><td><code>&lt;hr&gt;</code></td><td>Thematic break / horizontal rule</td><td><code>&lt;hr&gt;</code></td></tr>
+            </tbody>
+        </table>
+
+        <div class="tip-box">
+            <strong>💡 Semantic vs Presentational:</strong> Prefer <code>&lt;strong&gt;</code> over <code>&lt;b&gt;</code> and <code>&lt;em&gt;</code> over <code>&lt;i&gt;</code> when you want to convey <strong>meaning</strong>, not just visual style. Screen readers use semantic tags to adjust tone and emphasis.
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 9: LISTS -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="lists"><span class="section-number">§9</span> Lists</h2>
+        <p>HTML provides three main types of lists, each with distinct semantics.</p>
+
+        <h3>Unordered List (<code>&lt;ul&gt;</code>)</h3>
+        <p>For collections where <strong>order doesn't matter</strong>. Items are marked with bullets.</p>
+        <pre><code>&lt;<span class="hl-tag">ul</span>&gt;
+            &lt;<span class="hl-tag">li</span>&gt;Apples&lt;/<span class="hl-tag">li</span>&gt;
+            &lt;<span class="hl-tag">li</span>&gt;Bananas&lt;/<span class="hl-tag">li</span>&gt;
+            &lt;<span class="hl-tag">li</span>&gt;Cherries&lt;/<span class="hl-tag">li</span>&gt;
+        &lt;/<span class="hl-tag">ul</span>&gt;</code></pre>
+
+        <h3>Ordered List (<code>&lt;ol&gt;</code>)</h3>
+        <p>For collections where <strong>sequence matters</strong>. Items are numbered.</p>
+        <pre><code>&lt;<span class="hl-tag">ol</span> <span class="hl-attr">type</span>=<span class="hl-str">"1"</span> <span class="hl-attr">start</span>=<span class="hl-str">"5"</span>&gt;
+            &lt;<span class="hl-tag">li</span>&gt;Step five&lt;/<span class="hl-tag">li</span>&gt;
+            &lt;<span class="hl-tag">li</span>&gt;Step six&lt;/<span class="hl-tag">li</span>&gt;
+        &lt;/<span class="hl-tag">ol</span>&gt;</code></pre>
+        <p><code>type</code> values: <code>"1"</code> (default), <code>"A"</code>, <code>"a"</code>, <code>"I"</code>, <code>"i"</code>. <code>reversed</code> boolean attribute counts downward.</p>
+
+        <h3>Description List (<code>&lt;dl&gt;</code>)</h3>
+        <p>For <strong>term-description pairs</strong> (glossaries, metadata).</p>
+        <pre><code>&lt;<span class="hl-tag">dl</span>&gt;
+            &lt;<span class="hl-tag">dt</span>&gt;HTML&lt;/<span class="hl-tag">dt</span>&gt;
+            &lt;<span class="hl-tag">dd</span>&gt;HyperText Markup Language&lt;/<span class="hl-tag">dd</span>&gt;
+            &lt;<span class="hl-tag">dt</span>&gt;CSS&lt;/<span class="hl-tag">dt</span>&gt;
+            &lt;<span class="hl-tag">dd</span>&gt;Cascading Style Sheets&lt;/<span class="hl-tag">dd</span>&gt;
+        &lt;/<span class="hl-tag">dl</span>&gt;</code></pre>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 10: LINKS -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="links"><span class="section-number">§10</span> Links &amp; Navigation</h2>
+        <p>The <code>&lt;a&gt;</code> (anchor) element is the backbone of the web, enabling hyperlinks.</p>
+
+        <pre><code><span class="hl-comment">&lt;!-- External link --&gt;</span>
+            &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"https://example.com"</span> <span class="hl-attr">target</span>=<span class="hl-str">"_blank"</span> <span class="hl-attr">rel</span>=<span class="hl-str">"noopener noreferrer"</span>&gt;Visit Example&lt;/<span class="hl-tag">a</span>&gt;
+
+            <span class="hl-comment">&lt;!-- Internal / relative link --&gt;</span>
+            &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"/about"</span>&gt;About Us&lt;/<span class="hl-tag">a</span>&gt;
+
+            <span class="hl-comment">&lt;!-- Anchor / fragment link --&gt;</span>
+            &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"#section-5"</span>&gt;Jump to Section 5&lt;/<span class="hl-tag">a</span>&gt;
+
+            <span class="hl-comment">&lt;!-- Email link --&gt;</span>
+            &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"mailto:hello@example.com"</span>&gt;Send Email&lt;/<span class="hl-tag">a</span>&gt;
+
+            <span class="hl-comment">&lt;!-- Telephone link --&gt;</span>
+            &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"tel:+15551234567"</span>&gt;Call Us&lt;/<span class="hl-tag">a</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Download link --&gt;</span>
+        &lt;<span class="hl-tag">a</span> <span class="hl-attr">href</span>=<span class="hl-str">"file.pdf"</span> <span class="hl-attr">download</span>&gt;Download PDF&lt;/<span class="hl-tag">a</span>&gt;</code></pre>
+
+        <h3>Key Link Attributes</h3>
+        <table class="ref-table">
+            <thead><tr><th>Attribute</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>href</code></td><td>Destination URL (required for links)</td></tr>
+                <tr><td><code>target</code></td><td><code>_self</code> (default), <code>_blank</code>, <code>_parent</code>, <code>_top</code></td></tr>
+                <tr><td><code>rel</code></td><td>Relationship: <code>noopener</code>, <code>noreferrer</code>, <code>nofollow</code>, <code>alternate</code></td></tr>
+                <tr><td><code>download</code></td><td>Suggests download instead of navigation</td></tr>
+                <tr><td><code>hreflang</code></td><td>Language of the linked resource</td></tr>
+            </tbody>
+        </table>
+        <div class="warning-box">
+            <strong>⚠️ Security:</strong> Always use <code>rel="noopener noreferrer"</code> with <code>target="_blank"</code> to prevent the opened page from accessing <code>window.opener</code> (tabnabbing attack).
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SECTION 11: IMAGES & MEDIA -->
+        <!-- ═══════════════════════════════════════ -->
+        <h2 id="images-media"><span class="section-number">§11</span> Images &amp; Media</h2>
+
+        <h3>Images (<code>&lt;img&gt;</code>)</h3>
+        <pre><code>&lt;<span class="hl-tag">img</span>
+        <span class="hl-attr">src</span>=<span class="hl-str">"photo.jpg"</span>
+        <span class="hl-attr">alt</span>=<span class="hl-str">"A golden retriever playing in a park"</span>
+        <span class="hl-attr">width</span>=<span class="hl-str">"800"</span>
+        <span class="hl-attr">height</span>=<span class="hl-str">"600"</span>
+        <span class="hl-attr">loading</span>=<span class="hl-str">"lazy"</span>
+        <span class="hl-attr">srcset</span>=<span class="hl-str">"photo-400.jpg 400w, photo-800.jpg 800w"</span>
+        <span class="hl-attr">sizes</span>=<span class="hl-str">"(max-width: 600px) 400px, 800px"</span>
+    &gt;</code></pre>
+    <p><strong>Always include the <code>alt</code> attribute</strong> — it's essential for accessibility and SEO. Use <code>alt=""</code> for purely decorative images.</p>
+
+    <h3>Responsive Images with <code>&lt;picture&gt;</code></h3>
+    <pre><code>&lt;<span class="hl-tag">picture</span>&gt;
+        &lt;<span class="hl-tag">source</span> <span class="hl-attr">srcset</span>=<span class="hl-str">"image.avif"</span> <span class="hl-attr">type</span>=<span class="hl-str">"image/avif"</span>&gt;
+        &lt;<span class="hl-tag">source</span> <span class="hl-attr">srcset</span>=<span class="hl-str">"image.webp"</span> <span class="hl-attr">type</span>=<span class="hl-str">"image/webp"</span>&gt;
+        &lt;<span class="hl-tag">img</span> <span class="hl-attr">src</span>=<span class="hl-str">"image.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-str">"Fallback image"</span>&gt;
+    &lt;/<span class="hl-tag">picture</span>&gt;</code></pre>
+
+    <h3>Audio &amp; Video</h3>
+    <pre><code><span class="hl-comment">&lt;!-- Audio --&gt;</span>
+        &lt;<span class="hl-tag">audio</span> <span class="hl-attr">controls</span> <span class="hl-attr">autoplay</span> <span class="hl-attr">muted</span> <span class="hl-attr">loop</span>&gt;
+        &lt;<span class="hl-tag">source</span> <span class="hl-attr">src</span>=<span class="hl-str">"sound.mp3"</span> <span class="hl-attr">type</span>=<span class="hl-str">"audio/mpeg"</span>&gt;
+        &lt;<span class="hl-tag">source</span> <span class="hl-attr">src</span>=<span class="hl-str">"sound.ogg"</span> <span class="hl-attr">type</span>=<span class="hl-str">"audio/ogg"</span>&gt;
+        Your browser does not support audio.
+        &lt;/<span class="hl-tag">audio</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Video --&gt;</span>
+        &lt;<span class="hl-tag">video</span> <span class="hl-attr">controls</span> <span class="hl-attr">width</span>=<span class="hl-str">"640"</span> <span class="hl-attr">poster</span>=<span class="hl-str">"thumbnail.jpg"</span>&gt;
+        &lt;<span class="hl-tag">source</span> <span class="hl-attr">src</span>=<span class="hl-str">"movie.mp4"</span> <span class="hl-attr">type</span>=<span class="hl-str">"video/mp4"</span>&gt;
+        &lt;<span class="hl-tag">track</span> <span class="hl-attr">src</span>=<span class="hl-str">"captions.vtt"</span> <span class="hl-attr">kind</span>=<span class="hl-str">"captions"</span> <span class="hl-attr">srclang</span>=<span class="hl-str">"en"</span> <span class="hl-attr">label</span>=<span class="hl-str">"English"</span>&gt;
+    &lt;/<span class="hl-tag">video</span>&gt;</code></pre>
+
+    <h3>Common Image Formats Comparison</h3>
+    <table class="ref-table">
+        <thead><tr><th>Format</th><th>Type</th><th>Transparency</th><th>Animation</th><th>Best For</th></tr></thead>
+        <tbody>
+            <tr><td>JPEG</td><td>Raster</td><td>❌ No</td><td>❌ No</td><td>Photos, complex images</td></tr>
+            <tr><td>PNG</td><td>Raster</td><td>✅ Yes</td><td>❌ No</td><td>Logos, icons, screenshots</td></tr>
+            <tr><td>GIF</td><td>Raster</td><td>✅ Binary</td><td>✅ Yes</td><td>Simple animations</td></tr>
+            <tr><td>SVG</td><td>Vector</td><td>✅ Yes</td><td>✅ Yes</td><td>Icons, illustrations</td></tr>
+            <tr><td>WebP</td><td>Raster</td><td>✅ Yes</td><td>✅ Yes</td><td>Modern replacement for JPEG/PNG</td></tr>
+            <tr><td>AVIF</td><td>Raster</td><td>✅ Yes</td><td>✅ Yes</td><td>Next-gen, best compression</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 12: TABLES -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="tables"><span class="section-number">§12</span> Tables</h2>
+    <p>Tables display tabular data. <strong>Never use tables for layout</strong> — that's a pre-CSS antipattern.</p>
+
+    <pre><code>&lt;<span class="hl-tag">table</span>&gt;
+        &lt;<span class="hl-tag">caption</span>&gt;Monthly Sales Report&lt;/<span class="hl-tag">caption</span>&gt;
+        &lt;<span class="hl-tag">thead</span>&gt;
+        &lt;<span class="hl-tag">tr</span>&gt;
+        &lt;<span class="hl-tag">th</span> <span class="hl-attr">scope</span>=<span class="hl-str">"col"</span>&gt;Product&lt;/<span class="hl-tag">th</span>&gt;
+        &lt;<span class="hl-tag">th</span> <span class="hl-attr">scope</span>=<span class="hl-str">"col"</span>&gt;Revenue&lt;/<span class="hl-tag">th</span>&gt;
+        &lt;/<span class="hl-tag">tr</span>&gt;
+        &lt;/<span class="hl-tag">thead</span>&gt;
+        &lt;<span class="hl-tag">tbody</span>&gt;
+        &lt;<span class="hl-tag">tr</span>&gt;
+        &lt;<span class="hl-tag">td</span>&gt;Widget A&lt;/<span class="hl-tag">td</span>&gt;
+        &lt;<span class="hl-tag">td</span>&gt;$1,200&lt;/<span class="hl-tag">td</span>&gt;
+        &lt;/<span class="hl-tag">tr</span>&gt;
+        &lt;/<span class="hl-tag">tbody</span>&gt;
+        &lt;<span class="hl-tag">tfoot</span>&gt;
+        &lt;<span class="hl-tag">tr</span>&gt;
+        &lt;<span class="hl-tag">td</span>&gt;&lt;<span class="hl-tag">strong</span>&gt;Total&lt;/<span class="hl-tag">strong</span>&gt;&lt;/<span class="hl-tag">td</span>&gt;
+        &lt;<span class="hl-tag">td</span>&gt;&lt;<span class="hl-tag">strong</span>&gt;$1,200&lt;/<span class="hl-tag">strong</span>&gt;&lt;/<span class="hl-tag">td</span>&gt;
+        &lt;/<span class="hl-tag">tr</span>&gt;
+        &lt;/<span class="hl-tag">tfoot</span>&gt;
+    &lt;/<span class="hl-tag">table</span>&gt;</code></pre>
+
+    <h3>Table Elements</h3>
+    <table class="ref-table">
+        <thead><tr><th>Element</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td><code>&lt;table&gt;</code></td><td>Table container</td></tr>
+            <tr><td><code>&lt;caption&gt;</code></td><td>Table title/caption</td></tr>
+            <tr><td><code>&lt;thead&gt;</code></td><td>Header row group</td></tr>
+            <tr><td><code>&lt;tbody&gt;</code></td><td>Body row group</td></tr>
+            <tr><td><code>&lt;tfoot&gt;</code></td><td>Footer row group</td></tr>
+            <tr><td><code>&lt;tr&gt;</code></td><td>Table row</td></tr>
+            <tr><td><code>&lt;th&gt;</code></td><td>Header cell (use <code>scope="col"</code> or <code>scope="row"</code>)</td></tr>
+            <tr><td><code>&lt;td&gt;</code></td><td>Data cell</td></tr>
+            <tr><td><code>colspan</code></td><td>Spans multiple columns</td></tr>
+            <tr><td><code>rowspan</code></td><td>Spans multiple rows</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 13: FORMS -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="forms"><span class="section-number">§13</span> Forms &amp; Input Elements</h2>
+    <p>Forms are the primary mechanism for collecting user input and submitting data to a server.</p>
+
+    <h3>Complete Form Example</h3>
+    <pre><code>&lt;<span class="hl-tag">form</span> <span class="hl-attr">action</span>=<span class="hl-str">"/submit"</span> <span class="hl-attr">method</span>=<span class="hl-str">"POST"</span> <span class="hl-attr">enctype</span>=<span class="hl-str">"multipart/form-data"</span> <span class="hl-attr">novalidate</span>&gt;
+        &lt;<span class="hl-tag">fieldset</span>&gt;
+        &lt;<span class="hl-tag">legend</span>&gt;Personal Information&lt;/<span class="hl-tag">legend</span>&gt;
+
+        &lt;<span class="hl-tag">label</span> <span class="hl-attr">for</span>=<span class="hl-str">"name"</span>&gt;Full Name:&lt;/<span class="hl-tag">label</span>&gt;
+        &lt;<span class="hl-tag">input</span> <span class="hl-attr">type</span>=<span class="hl-str">"text"</span> <span class="hl-attr">id</span>=<span class="hl-str">"name"</span> <span class="hl-attr">name</span>=<span class="hl-str">"name"</span> <span class="hl-attr">required</span> <span class="hl-attr">placeholder</span>=<span class="hl-str">"Enter your name"</span>&gt;
+
+        &lt;<span class="hl-tag">label</span> <span class="hl-attr">for</span>=<span class="hl-str">"email"</span>&gt;Email:&lt;/<span class="hl-tag">label</span>&gt;
+        &lt;<span class="hl-tag">input</span> <span class="hl-attr">type</span>=<span class="hl-str">"email"</span> <span class="hl-attr">id</span>=<span class="hl-str">"email"</span> <span class="hl-attr">name</span>=<span class="hl-str">"email"</span>&gt;
+
+        &lt;<span class="hl-tag">button</span> <span class="hl-attr">type</span>=<span class="hl-str">"submit"</span>&gt;Submit&lt;/<span class="hl-tag">button</span>&gt;
+        &lt;/<span class="hl-tag">fieldset</span>&gt;
+    &lt;/<span class="hl-tag">form</span>&gt;</code></pre>
+
+    <h3>All <code>&lt;input&gt;</code> Types (HTML5)</h3>
+    <div class="tag-grid">
+        <div class="tag-card"><span class="category">Text</span><h4>text</h4><code>&lt;input type="text"&gt;</code><p>Single-line text input (default)</p></div>
+        <div class="tag-card"><span class="category">Text</span><h4>password</h4><code>&lt;input type="password"&gt;</code><p>Masked text for passwords</p></div>
+        <div class="tag-card"><span class="category">Text</span><h4>email</h4><code>&lt;input type="email"&gt;</code><p>Email validation on submit</p></div>
+        <div class="tag-card"><span class="category">Text</span><h4>url</h4><code>&lt;input type="url"&gt;</code><p>URL validation</p></div>
+        <div class="tag-card"><span class="category">Text</span><h4>tel</h4><code>&lt;input type="tel"&gt;</code><p>Telephone number (no strict validation)</p></div>
+        <div class="tag-card"><span class="category">Text</span><h4>search</h4><code>&lt;input type="search"&gt;</code><p>Search field with clear button</p></div>
+        <div class="tag-card"><span class="category">Numeric</span><h4>number</h4><code>&lt;input type="number"&gt;</code><p>Numeric input with stepper arrows</p></div>
+        <div class="tag-card"><span class="category">Numeric</span><h4>range</h4><code>&lt;input type="range"&gt;</code><p>Slider control</p></div>
+        <div class="tag-card"><span class="category">Date/Time</span><h4>date</h4><code>&lt;input type="date"&gt;</code><p>Date picker</p></div>
+        <div class="tag-card"><span class="category">Date/Time</span><h4>time</h4><code>&lt;input type="time"&gt;</code><p>Time picker</p></div>
+        <div class="tag-card"><span class="category">Date/Time</span><h4>datetime-local</h4><code>&lt;input type="datetime-local"&gt;</code><p>Date + time (no timezone)</p></div>
+        <div class="tag-card"><span class="category">Date/Time</span><h4>month / week</h4><code>&lt;input type="month"&gt;</code><p>Month or week picker</p></div>
+        <div class="tag-card"><span class="category">Selection</span><h4>checkbox</h4><code>&lt;input type="checkbox"&gt;</code><p>Multiple-choice toggle</p></div>
+        <div class="tag-card"><span class="category">Selection</span><h4>radio</h4><code>&lt;input type="radio"&gt;</code><p>Single choice from a group</p></div>
+        <div class="tag-card"><span class="category">File</span><h4>file</h4><code>&lt;input type="file"&gt;</code><p>File upload</p></div>
+        <div class="tag-card"><span class="category">Color</span><h4>color</h4><code>&lt;input type="color"&gt;</code><p>Color picker</p></div>
+        <div class="tag-card"><span class="category">Button</span><h4>submit / reset / button</h4><code>&lt;input type="submit"&gt;</code><p>Form action buttons</p></div>
+        <div class="tag-card"><span class="category">Hidden</span><h4>hidden</h4><code>&lt;input type="hidden"&gt;</code><p>Invisible data sent with form</p></div>
+        <div class="tag-card"><span class="category">Image</span><h4>image</h4><code>&lt;input type="image"&gt;</code><p>Graphical submit button</p></div>
+    </div>
+
+    <h3>Other Form Elements</h3>
+    <table class="ref-table">
+        <thead><tr><th>Element</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>&lt;textarea&gt;</code></td><td>Multi-line text input</td></tr>
+            <tr><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td>Dropdown list (add <code>multiple</code> for multi-select)</td></tr>
+            <tr><td><code>&lt;optgroup&gt;</code></td><td>Groups options within a select</td></tr>
+            <tr><td><code>&lt;datalist&gt;</code></td><td>Autocomplete suggestions for an input</td></tr>
+            <tr><td><code>&lt;fieldset&gt;</code></td><td>Groups related form controls</td></tr>
+            <tr><td><code>&lt;legend&gt;</code></td><td>Caption for a fieldset</td></tr>
+            <tr><td><code>&lt;label&gt;</code></td><td>Accessible label for a form control</td></tr>
+            <tr><td><code>&lt;output&gt;</code></td><td>Displays calculation results</td></tr>
+            <tr><td><code>&lt;progress&gt;</code></td><td>Progress bar</td></tr>
+            <tr><td><code>&lt;meter&gt;</code></td><td>Scalar measurement within a range</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Form Attributes</h3>
+    <table class="ref-table">
+        <thead><tr><th>Attribute</th><th>Applies To</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>action</code></td><td><code>&lt;form&gt;</code></td><td>URL where form data is sent</td></tr>
+            <tr><td><code>method</code></td><td><code>&lt;form&gt;</code></td><td><code>GET</code> or <code>POST</code></td></tr>
+            <tr><td><code>enctype</code></td><td><code>&lt;form&gt;</code></td><td>Encoding: <code>application/x-www-form-urlencoded</code> (default), <code>multipart/form-data</code> (for files), <code>text/plain</code></td></tr>
+            <tr><td><code>name</code></td><td>All form controls</td><td>Key sent to the server</td></tr>
+            <tr><td><code>value</code></td><td>Most controls</td><td>Default/preset value</td></tr>
+            <tr><td><code>placeholder</code></td><td>Text inputs</td><td>Hint text shown when empty</td></tr>
+            <tr><td><code>required</code></td><td>Most controls</td><td>Boolean; field must be filled</td></tr>
+            <tr><td><code>disabled</code></td><td>All controls</td><td>Boolean; uninteractive, not submitted</td></tr>
+            <tr><td><code>readonly</code></td><td>Text inputs</td><td>Cannot be edited but is submitted</td></tr>
+            <tr><td><code>pattern</code></td><td>Text inputs</td><td>Regex validation pattern</td></tr>
+            <tr><td><code>minlength</code> / <code>maxlength</code></td><td>Text inputs</td><td>Character count limits</td></tr>
+            <tr><td><code>min</code> / <code>max</code> / <code>step</code></td><td>Numeric/date inputs</td><td>Value range and increment</td></tr>
+            <tr><td><code>autocomplete</code></td><td>Most controls</td><td><code>on</code> / <code>off</code> / specific tokens</td></tr>
+            <tr><td><code>autofocus</code></td><td>One per page</td><td>Automatically focuses on load</td></tr>
+            <tr><td><code>multiple</code></td><td>File, email, select</td><td>Allows multiple values</td></tr>
+        </tbody>
+    </table>
+
+    <h3>GET vs POST — Detailed Comparison</h3>
+    <div class="comparison-grid">
+        <div class="col-header">GET Method</div>
+        <div class="col-header">POST Method</div>
+        <div class="cell">Data appended to URL as query string</div>
+        <div class="cell">Data sent in request body</div>
+        <div class="cell">Limited length (~2048 characters)</div>
+        <div class="cell">No practical size limit</div>
+        <div class="cell">Bookmarkable / shareable via URL</div>
+        <div class="cell">Not bookmarkable</div>
+        <div class="cell"><strong>Idempotent</strong> — safe to repeat</div>
+        <div class="cell"><strong>Not idempotent</strong> — may change state</div>
+        <div class="cell">Cached by browsers</div>
+        <div class="cell">Not cached by default</div>
+        <div class="cell">Use for: search queries, filters, pagination</div>
+        <div class="cell">Use for: login, registration, file uploads, data mutations</div>
+        <div class="cell">Visible in browser history</div>
+        <div class="cell">Not visible in history</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 14: INTERACTIVE ELEMENTS -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="interactive"><span class="section-number">§14</span> Interactive Elements</h2>
+    <div class="tag-grid">
+        <div class="tag-card">
+            <span class="category">Disclosure</span>
+            <h4>&lt;details&gt; &amp; &lt;summary&gt;</h4>
+            <code>&lt;details&gt;&lt;summary&gt;Click me&lt;/summary&gt;Hidden content&lt;/details&gt;</code>
+            <p>Native collapsible content widget. Add <code>open</code> attribute to show by default.</p>
+        </div>
+        <div class="tag-card">
+            <span class="category">Dialog</span>
+            <h4>&lt;dialog&gt;</h4>
+            <code>&lt;dialog open&gt;Modal content&lt;/dialog&gt;</code>
+            <p>Native modal dialog box. Use JavaScript <code>.showModal()</code> for backdrop behavior.</p>
+        </div>
+        <div class="tag-card">
+            <span class="category">Button</span>
+            <h4>&lt;button&gt;</h4>
+            <code>&lt;button type="button|submit|reset"&gt;</code>
+            <p>Clickable button. <strong>Always specify <code>type</code></strong> to avoid unexpected form submissions.</p>
+        </div>
+    </div>
+
+    <details style="margin:16px 0;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);">
+        <summary style="cursor:pointer;font-weight:600;color:var(--primary);"><strong>🔽 Live Example: Click to expand</strong></summary>
+        <p style="margin-top:12px;">This is a live <code>&lt;details&gt;</code> element! It's fully functional without any JavaScript. The <code>&lt;summary&gt;</code> acts as the toggle trigger.</p>
+    </details>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 15: HTML5 APIS -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="html5-apis"><span class="section-number">§15</span> HTML5 APIs &amp; Features</h2>
+    <p>HTML5 introduced powerful JavaScript APIs accessible through the DOM.</p>
+    <table class="ref-table">
+        <thead><tr><th>API / Feature</th><th>Description</th><th>Key Interface</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Canvas</strong></td><td>2D/3D drawing surface</td><td><code>&lt;canvas&gt;</code> + <code>CanvasRenderingContext2D</code></td></tr>
+            <tr><td><strong>SVG</strong></td><td>Scalable Vector Graphics inline</td><td><code>&lt;svg&gt;</code></td></tr>
+            <tr><td><strong>Web Storage</strong></td><td>Client-side key-value storage</td><td><code>localStorage</code>, <code>sessionStorage</code></td></tr>
+            <tr><td><strong>IndexedDB</strong></td><td>Client-side NoSQL database</td><td><code>indexedDB</code></td></tr>
+            <tr><td><strong>Geolocation</strong></td><td>Get user's physical location</td><td><code>navigator.geolocation</code></td></tr>
+            <tr><td><strong>Web Workers</strong></td><td>Background threads</td><td><code>new Worker()</code></td></tr>
+            <tr><td><strong>WebSocket</strong></td><td>Full-duplex communication</td><td><code>new WebSocket()</code></td></tr>
+            <tr><td><strong>Server-Sent Events</strong></td><td>Server push notifications</td><td><code>EventSource</code></td></tr>
+            <tr><td><strong>History API</strong></td><td>SPA navigation without reloads</td><td><code>history.pushState()</code>, <code>popstate</code></td></tr>
+            <tr><td><strong>Drag &amp; Drop</strong></td><td>Native drag-and-drop</td><td><code>draggable</code> attribute + events</td></tr>
+            <tr><td><strong>Notifications</strong></td><td>Desktop notifications</td><td><code>Notification.requestPermission()</code></td></tr>
+            <tr><td><strong>Fullscreen API</strong></td><td>Fullscreen mode</td><td><code>element.requestFullscreen()</code></td></tr>
+            <tr><td><strong>Clipboard API</strong></td><td>Async clipboard access</td><td><code>navigator.clipboard</code></td></tr>
+        </tbody>
+    </table>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 16: META & SEO -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="meta-seo"><span class="section-number">§16</span> Meta Tags &amp; SEO</h2>
+    <p>Meta tags live in the <code>&lt;head&gt;</code> and provide metadata about the document.</p>
+
+    <h3>Essential Meta Tags</h3>
+    <pre><code><span class="hl-comment">&lt;!-- Character encoding (MUST be first) --&gt;</span>
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">charset</span>=<span class="hl-str">"UTF-8"</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Responsive viewport --&gt;</span>
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"viewport"</span> <span class="hl-attr">content</span>=<span class="hl-str">"width=device-width, initial-scale=1.0"</span>&gt;
+
+        <span class="hl-comment">&lt;!-- SEO: Title (use &lt;title&gt; tag) and description --&gt;</span>
+        &lt;<span class="hl-tag">title</span>&gt;Page Title | Site Name&lt;/<span class="hl-tag">title</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"description"</span> <span class="hl-attr">content</span>=<span class="hl-str">"150-160 character page summary"</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"robots"</span> <span class="hl-attr">content</span>=<span class="hl-str">"index, follow"</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Open Graph (Facebook, LinkedIn, etc.) --&gt;</span>
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">property</span>=<span class="hl-str">"og:title"</span> <span class="hl-attr">content</span>=<span class="hl-str">"Page Title"</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">property</span>=<span class="hl-str">"og:description"</span> <span class="hl-attr">content</span>=<span class="hl-str">"..."</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">property</span>=<span class="hl-str">"og:image"</span> <span class="hl-attr">content</span>=<span class="hl-str">"https://example.com/thumb.jpg"</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">property</span>=<span class="hl-str">"og:url"</span> <span class="hl-attr">content</span>=<span class="hl-str">"https://example.com"</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Twitter Card --&gt;</span>
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"twitter:card"</span> <span class="hl-attr">content</span>=<span class="hl-str">"summary_large_image"</span>&gt;
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"twitter:title"</span> <span class="hl-attr">content</span>=<span class="hl-str">"..."</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Theme color for browsers --&gt;</span>
+        &lt;<span class="hl-tag">meta</span> <span class="hl-attr">name</span>=<span class="hl-str">"theme-color"</span> <span class="hl-attr">content</span>=<span class="hl-str">"#2563eb"</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Canonical URL (avoid duplicate content) --&gt;</span>
+    &lt;<span class="hl-tag">link</span> <span class="hl-attr">rel</span>=<span class="hl-str">"canonical"</span> <span class="hl-attr">href</span>=<span class="hl-str">"https://example.com/page"</span>&gt;</code></pre>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 17: ACCESSIBILITY -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="accessibility"><span class="section-number">§17</span> Accessibility &amp; ARIA</h2>
+    <p>Web accessibility ensures people with disabilities can perceive, understand, navigate, and interact with websites.</p>
+
+    <h3>Core Principles (WCAG)</h3>
+    <p><strong>POUR:</strong> <strong>P</strong>erceivable, <strong>O</strong>perable, <strong>U</strong>nderstandable, <strong>R</strong>obust.</p>
+
+    <h3>Essential Accessibility Practices</h3>
+    <table class="ref-table">
+        <thead><tr><th>Practice</th><th>Implementation</th></tr></thead>
+        <tbody>
+            <tr><td>Use semantic HTML</td><td>Prefer <code>&lt;button&gt;</code> over <code>&lt;div onclick&gt;</code>, use <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, etc.</td></tr>
+            <tr><td>Alt text for images</td><td>Descriptive <code>alt</code> attributes; <code>alt=""</code> for decorative images</td></tr>
+            <tr><td>Label form controls</td><td>Use <code>&lt;label for="id"&gt;</code> or wrap input in label</td></tr>
+            <tr><td>Keyboard navigation</td><td>Ensure <code>tabindex</code> order is logical; don't trap focus</td></tr>
+            <tr><td>Skip navigation link</td><td><code>&lt;a href="#main" class="skip-link"&gt;Skip to content&lt;/a&gt;</code></td></tr>
+            <tr><td>Color contrast</td><td>Minimum 4.5:1 ratio for normal text (AA standard)</td></tr>
+            <tr><td>ARIA landmarks</td><td><code>role="banner"</code>, <code>role="navigation"</code>, <code>role="main"</code></td></tr>
+        </tbody>
+    </table>
+
+    <h3>Common ARIA Attributes</h3>
+    <pre><code><span class="hl-comment">&lt;!-- Accessible tabs --&gt;</span>
+        &lt;<span class="hl-tag">div</span> <span class="hl-attr">role</span>=<span class="hl-str">"tablist"</span>&gt;
+        &lt;<span class="hl-tag">button</span> <span class="hl-attr">role</span>=<span class="hl-str">"tab"</span> <span class="hl-attr">aria-selected</span>=<span class="hl-str">"true"</span> <span class="hl-attr">aria-controls</span>=<span class="hl-str">"panel1"</span>&gt;Tab 1&lt;/<span class="hl-tag">button</span>&gt;
+        &lt;/<span class="hl-tag">div</span>&gt;
+        &lt;<span class="hl-tag">div</span> <span class="hl-attr">role</span>=<span class="hl-str">"tabpanel"</span> <span class="hl-attr">id</span>=<span class="hl-str">"panel1"</span> <span class="hl-attr">aria-labelledby</span>=<span class="hl-str">"tab1"</span>&gt;Content&lt;/<span class="hl-tag">div</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Live region for dynamic updates --&gt;</span>
+        &lt;<span class="hl-tag">div</span> <span class="hl-attr">aria-live</span>=<span class="hl-str">"polite"</span> <span class="hl-attr">aria-atomic</span>=<span class="hl-str">"true"</span>&gt;Status messages appear here&lt;/<span class="hl-tag">div</span>&gt;
+
+        <span class="hl-comment">&lt;!-- Accessible name override --&gt;</span>
+    &lt;<span class="hl-tag">button</span> <span class="hl-attr">aria-label</span>=<span class="hl-str">"Close dialog"</span>&gt;&times;&lt;/<span class="hl-tag">button</span>&gt;</code></pre>
+
+    <div class="info-box">
+        <strong>🌟 Golden Rule:</strong> <strong>No ARIA is better than bad ARIA.</strong> Always start with native semantic HTML. Use ARIA only when native elements don't provide the needed semantics.
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 18: BEST PRACTICES -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="best-practices"><span class="section-number">§18</span> HTML Best Practices</h2>
+    <ol>
+        <li><strong>Validate your HTML</strong> — Use the <a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Validator</a>.</li>
+        <li><strong>Use semantic elements</strong> over generic <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>.</li>
+        <li><strong>Write lowercase</strong> tag names and attribute names (convention, not requirement).</li>
+        <li><strong>Quote all attribute values</strong> — <code>class="foo"</code> not <code>class=foo</code>.</li>
+        <li><strong>Close all elements</strong> — even optional ones like <code>&lt;/li&gt;</code>, <code>&lt;/p&gt;</code>.</li>
+        <li><strong>Use proper heading hierarchy</strong> — Don't skip levels; one <code>&lt;h1&gt;</code> per page.</li>
+        <li><strong>Include <code>alt</code> attributes</strong> on all <code>&lt;img&gt;</code> elements.</li>
+        <li><strong>Add <code>lang</code> attribute</strong> to the <code>&lt;html&gt;</code> element.</li>
+        <li><strong>Use external CSS and JS files</strong> — avoid inline styles and scripts when possible.</li>
+        <li><strong>Optimize for performance:</strong> use <code>loading="lazy"</code> on images, <code>defer</code>/<code>async</code> on scripts.</li>
+        <li><strong>Test across browsers</strong> and devices.</li>
+        <li><strong>Keep accessibility in mind</strong> from the start — it's not an afterthought.</li>
+    </ol>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 19: KEY DIFFERENCES -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="differences"><span class="section-number">§19</span> Key Differences Between Concepts</h2>
+
+    <h3>Difference: <code>&lt;div&gt;</code> vs <code>&lt;span&gt;</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">&lt;div&gt;</div>
+        <div class="col-header">&lt;span&gt;</div>
+        <div class="cell">Block-level element</div>
+        <div class="cell">Inline element</div>
+        <div class="cell">Used for large content groupings / layout</div>
+        <div class="cell">Used for small inline text styling</div>
+        <div class="cell">Non-semantic block container</div>
+        <div class="cell">Non-semantic inline container</div>
+    </div>
+
+    <h3>Difference: <code>&lt;section&gt;</code> vs <code>&lt;article&gt;</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">&lt;section&gt;</div>
+        <div class="col-header">&lt;article&gt;</div>
+        <div class="cell">Groups thematically related content</div>
+        <div class="cell">Represents independent, self-contained content</div>
+        <div class="cell">Typically needs a heading</div>
+        <div class="cell">Should make sense on its own (e.g., RSS feed)</div>
+        <div class="cell">Use for chapters, tab panels, page sections</div>
+        <div class="cell">Use for blog posts, news articles, comments, widgets</div>
+    </div>
+
+    <h3>Difference: <code>&lt;strong&gt;</code> vs <code>&lt;b&gt;</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">&lt;strong&gt; (Semantic)</div>
+        <div class="col-header">&lt;b&gt; (Presentational)</div>
+        <div class="cell">Conveys <strong>importance/urgency</strong></div>
+        <div class="cell">Only makes text <b>visually bold</b></div>
+        <div class="cell">Screen readers may change tone</div>
+        <div class="cell">No special screen reader treatment</div>
+        <div class="cell">Use for warnings, key points</div>
+        <div class="cell">Use for styling keywords, product names</div>
+    </div>
+
+    <h3>Difference: <code>&lt;em&gt;</code> vs <code>&lt;i&gt;</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">&lt;em&gt; (Semantic)</div>
+        <div class="col-header">&lt;i&gt; (Presentational)</div>
+        <div class="cell">Adds <strong>stress emphasis</strong> to text</div>
+        <div class="cell">Italicizes text for stylistic offset</div>
+        <div class="cell">Screen readers emphasize the word</div>
+        <div class="cell">No vocal change</div>
+        <div class="cell">Use: "I <em>really</em> mean it."</div>
+        <div class="cell">Use: scientific names, foreign phrases, thoughts</div>
+    </div>
+
+    <h3>Difference: <code>&lt;button&gt;</code> vs <code>&lt;input type="button"&gt;</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">&lt;button&gt;</div>
+        <div class="col-header">&lt;input type="button"&gt;</div>
+        <div class="cell">Can contain HTML content (icons, images, styled text)</div>
+        <div class="cell">Only plain text via <code>value</code> attribute</div>
+        <div class="cell">Default type is <code>submit</code> (can be surprising)</div>
+        <div class="cell">Explicit type; no default submit behavior</div>
+        <div class="cell">More flexible and recommended</div>
+        <div class="cell">Legacy; less flexible</div>
+    </div>
+
+    <h3>Difference: <code>localStorage</code> vs <code>sessionStorage</code></h3>
+    <div class="comparison-grid">
+        <div class="col-header">localStorage</div>
+        <div class="col-header">sessionStorage</div>
+        <div class="cell">Persists across browser sessions</div>
+        <div class="cell">Cleared when tab/browser closes</div>
+        <div class="cell">Shared across all tabs (same origin)</div>
+        <div class="cell">Unique per tab/session</div>
+        <div class="cell">Use for: user preferences, themes, cached data</div>
+        <div class="cell">Use for: temporary form data, single-session state</div>
+    </div>
+
+    <h3>Difference: <code>defer</code> vs <code>async</code> (Script Loading)</h3>
+    <div class="comparison-grid">
+        <div class="col-header">defer</div>
+        <div class="col-header">async</div>
+        <div class="cell">Downloads in parallel, <strong>executes after HTML parsing</strong></div>
+        <div class="cell">Downloads in parallel, <strong>executes as soon as ready</strong></div>
+        <div class="cell">Guarantees execution order</div>
+        <div class="cell">No guaranteed order</div>
+        <div class="cell">Use for: scripts that need the full DOM</div>
+        <div class="cell">Use for: independent scripts (analytics, ads)</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SECTION 20: GLOSSARY -->
+    <!-- ═══════════════════════════════════════ -->
+    <h2 id="glossary"><span class="section-number">§20</span> Glossary of HTML Terms</h2>
+    <div class="definition-card">
+        <dl>
+            <dt>DOM (Document Object Model)</dt>
+            <dd>The tree-like representation of an HTML document in memory, allowing JavaScript to manipulate elements dynamically.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>DOCTYPE Declaration</dt>
+            <dd>The <code>&lt;!DOCTYPE html&gt;</code> instruction at the top of HTML documents that tells browsers to render in standards mode.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Semantics</dt>
+            <dd>The <em>meaning</em> conveyed by HTML elements. Semantic HTML uses elements that accurately describe their content's role.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Accessibility (a11y)</dt>
+            <dd>The practice of making websites usable by people of all abilities. The "a11y" abbreviation comes from "a" + 11 letters + "y".</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Viewport</dt>
+            <dd>The visible area of a web page within the browser window. The viewport meta tag controls responsive layout behavior.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Progressive Enhancement</dt>
+            <dd>A design philosophy where basic content is accessible to all browsers, while advanced features enhance the experience for capable browsers.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Graceful Degradation</dt>
+            <dd>Building for modern browsers first, then ensuring the site still functions (even if degraded) on older browsers.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Polyfill</dt>
+            <dd>A JavaScript library that replicates a modern API for older browsers that don't support it natively.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>Critical Rendering Path</dt>
+            <dd>The sequence of steps the browser takes to convert HTML, CSS, and JavaScript into pixels on the screen.</dd>
+        </dl>
+    </div>
+    <div class="definition-card">
+        <dl>
+            <dt>WHATWG</dt>
+            <dd>The Web Hypertext Application Technology Working Group — the organization that maintains the HTML Living Standard.</dd>
+        </dl>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════ -->
+    <hr style="margin:48px 0 24px;border-color:var(--border);">
+    <footer style="text-align:center;color:var(--text-secondary);font-size:0.85rem;">
+        <p><strong>📘 Complete HTML Reference Guide</strong> — A comprehensive educational resource.</p>
+        <p>Built with semantic HTML5. Covers elements, attributes, forms, media, APIs, accessibility, SEO, and best practices.</p>
+        <p style="margin-top:8px;"><small>Last updated: 2026 • For the latest spec, visit <a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener">WHATWG HTML Living Standard</a></small></p>
+    </footer>
+</main>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BACK TO TOP BUTTON -->
+<!-- ═══════════════════════════════════════════ -->
+<a href="#introduction" class="back-to-top" title="Back to top" aria-label="Back to top">↑</a>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCRIPTS -->
+<!-- ═══════════════════════════════════════════ -->
+<script>
+    // ── Sidebar toggle for mobile ──────────────
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // Close sidebar when clicking a link on mobile
+    document.querySelectorAll('#sidebarNav a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 900) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        });
+    });
+
+    // ── Sidebar search filter ──────────────────
+    function filterSidebar() {
+        const query = document.getElementById('sidebarSearch').value.toLowerCase();
+        const links = document.querySelectorAll('#sidebarNav li:not(.section-title)');
+        const titles = document.querySelectorAll('#sidebarNav .section-title');
+        links.forEach(li => {
+            const a = li.querySelector('a');
+            if (a) {
+                const text = a.textContent.toLowerCase();
+                li.style.display = text.includes(query) ? '' : 'none';
+            }
+        });
+        // Hide section titles if all their links are hidden
+        titles.forEach(title => {
+            let next = title.nextElementSibling;
+            let allHidden = true;
+            while (next && !next.classList.contains('section-title')) {
+                if (next.style.display !== 'none') { allHidden = false; break; }
+                next = next.nextElementSibling;
+            }
+            title.style.display = query && allHidden ? 'none' : '';
+        });
+    }
+
+    // ── Active sidebar link highlighting ────────
+    const sidebarLinks = document.querySelectorAll('#sidebarNav a');
+    const sections = [];
+    sidebarLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+            const target = document.getElementById(href.substring(1));
+            if (target) sections.push({ link, target });
+        }
+    });
+
+    function updateActiveLink() {
+        let currentId = '';
+        const scrollY = window.scrollY + 120;
+        for (const { link, target } of sections) {
+            if (target.offsetTop <= scrollY) {
+                currentId = link.getAttribute('href');
+            }
+        }
+        sidebarLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === currentId);
+        });
+    }
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    // ── Close sidebar on outside click (mobile) ──
+    document.addEventListener('click', (e) => {
+        const sidebar = document.getElementById('sidebar');
+        const btn = document.querySelector('.mobile-menu-btn');
+        if (window.innerWidth <= 900 &&
+            !sidebar.contains(e.target) &&
+            e.target !== btn &&
+            !btn.contains(e.target)) {
+            sidebar.classList.remove('open');
+        }
+    });
+</script>
+</body>
+</html>

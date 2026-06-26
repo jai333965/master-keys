@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bootstrap, Git &amp; GitHub Masterclass Reference (2026)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+  :root{
+    --bs-purple:#7952B3;
+    --bs-purple-dark:#563d7c;
+    --git-orange:#F05133;
+    --gh-dark:#181717;
+    --ink:#1f2430;
+    --muted:#5b6573;
+    --line:#e3e6eb;
+    --bg-soft:#f7f8fa;
+    --card:#ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html, body{
+    margin:0; padding:0;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.55;
+    background: #ffffff;
+  }
+
+  h1,h2,h3,h4{ font-family: Arial, Helvetica, sans-serif; margin: 0; }
+
+  a { color: var(--bs-purple-dark); text-decoration: none; }
+
+  /* ---------- COVER PAGE ---------- */
+  .cover{
+    min-height: 335mm;
+    height: 335mm;
+    width: 100%;
+    margin: -18mm -16mm -85mm -16mm;
+    padding: 18mm 16mm 20mm 16mm;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: linear-gradient(160deg, #2b1654 0%, #5a2e91 35%, #7952B3 60%, #b35a31 100%);
+    color:#fff;
+    page-break-after: always;
+    box-sizing: border-box;
+  }
+  .cover .logos-row{ display:flex; gap:28px; align-items:center; margin-bottom: 26px; }
+  .cover .logos-row .logo-chip{
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cover h1{
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    max-width: 480px;
+    line-height:1.3;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+  .cover .edition-pill{
+    margin-top:18px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .cover .subtitle{
+    margin-top: 22px;
+    font-size: 14px;
+    max-width: 420px;
+    color: rgba(255,255,255,0.9);
+  }
+  .cover .cover-footer{
+    margin-top: 50px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{ page-break-after: always; }
+  .toc h2{ font-size: 22px; color: var(--bs-purple-dark); border-bottom: 3px solid var(--bs-purple); padding-bottom:8px; margin-bottom:18px; }
+  .toc-section{ margin-bottom: 16px; }
+  .toc-section .part-label{
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; font-weight:700;
+    color:#fff; padding: 4px 10px; border-radius: 5px; display:inline-block; margin-bottom:8px;
+  }
+  .part-label.bs{ background: var(--bs-purple); }
+  .part-label.git{ background: var(--git-orange); }
+  .part-label.gh{ background: var(--gh-dark); }
+  .toc ul{ margin: 0 0 0 4px; padding-left: 18px; columns: 2; column-gap: 24px; }
+  .toc li{ margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+
+  /* ---------- GENERIC SECTION/PART ---------- */
+  .part-divider{
+    page-break-before: always;
+    height: 60mm;
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding: 0 8mm;
+    border-radius:6px;
+    color:#fff;
+    margin-bottom: 10mm;
+  }
+  .part-divider.bs{ background: linear-gradient(120deg, var(--bs-purple-dark), var(--bs-purple)); }
+  .part-divider.git{ background: linear-gradient(120deg, #8a1f0e, var(--git-orange)); }
+  .part-divider.gh{ background: linear-gradient(120deg, #000000, var(--gh-dark)); }
+  .part-divider .eyebrow{ font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity:0.85; margin-bottom:8px; }
+  .part-divider h1{ font-size: 26px; }
+  .part-divider .logo-inline{ position:absolute; }
+
+  section.module{ margin-bottom: 22px; page-break-inside: avoid; }
+
+  h2.h-section{
+    font-size: 18px;
+    color:#fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.h-section.bs{ background: var(--bs-purple); }
+  h2.h-section.git{ background: var(--git-orange); }
+  h2.h-section.gh{ background: var(--gh-dark); }
+  h2.h-section .num{
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 24px; height:24px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 12px; font-weight:700;
+  }
+
+  h3.h-sub{ font-size: 14px; color: var(--ink); margin: 14px 0 6px 0; border-left: 4px solid var(--bs-purple); padding-left: 8px; }
+  h3.h-sub.git{ border-left-color: var(--git-orange); }
+  h3.h-sub.gh{ border-left-color: var(--gh-dark); }
+
+  p{ margin: 4px 0 8px 0; color: var(--ink); }
+  .definition{
+    background: var(--bg-soft);
+    border-left: 4px solid var(--bs-purple);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 8px 0 12px 0;
+    font-size: 12px;
+  }
+  .definition.git{ border-left-color: var(--git-orange); }
+  .definition.gh{ border-left-color: var(--gh-dark); }
+  .definition b{ color: var(--bs-purple-dark); }
+  .definition.git b{ color: #b8401d; }
+  .definition.gh b{ color: var(--gh-dark); }
+
+  .types-grid{
+    display:flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px 0;
+  }
+  .type-chip{
+    background:#fff; border:1px solid var(--line); border-radius:6px;
+    padding:8px 10px; flex: 1 1 220px; font-size: 11.5px;
+  }
+  .type-chip .t-name{ font-weight:700; color: var(--bs-purple-dark); display:block; margin-bottom:2px; font-size:12px;}
+  .type-chip.git .t-name{ color:#b8401d; }
+  .type-chip.gh .t-name{ color: var(--gh-dark); }
+
+  table.types-table{ width:100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 11.5px; }
+  table.types-table th{
+    background: var(--bs-purple); color:#fff; text-align:left; padding:7px 9px; font-size:11.5px;
+  }
+  table.types-table.git th{ background: var(--git-orange); }
+  table.types-table.gh th{ background: var(--gh-dark); }
+  table.types-table td{ padding:6px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.types-table tr:nth-child(even) td{ background: var(--bg-soft); }
+
+  pre{
+    background: #1e1e2e;
+    color: #d7dae0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 6px 0 12px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+  pre .cmt{ color:#8a93a3; }
+  pre .str{ color:#a8d08d; }
+  pre .tag{ color:#79b8ff; }
+  pre .attr{ color:#ffab70; }
+  code.inline{
+    background: #eef0f3; padding: 1px 5px; border-radius:4px;
+    font-family: 'Consolas','Courier New', monospace; font-size: 11px; color:#b8401d;
+  }
+
+  .example-label{
+    display:inline-block; background: var(--ink); color:#fff; font-size:10px;
+    text-transform:uppercase; letter-spacing:0.6px; padding:3px 8px; border-radius:4px 4px 0 0;
+    font-weight:700;
+  }
+  .example-wrap{ margin: 8px 0 14px 0; }
+
+  .callout-tip{
+    background:#eaf6ec; border:1px solid #bfe3c4; border-radius:6px;
+    padding: 8px 12px; font-size: 11.5px; margin: 8px 0 12px 0;
+  }
+  .callout-tip b{ color:#2c7a39; }
+  .callout-warn{
+    background:#fdf0e6; border:1px solid #f0c9a0; border-radius:6px;
+    padding: 8px 12px; font-size: 11.5px; margin: 8px 0 12px 0;
+  }
+  .callout-warn b{ color:#a85a14; }
+
+  .interview-box{
+    background: #fff; border: 1px dashed var(--bs-purple); border-radius:6px;
+    padding: 10px 14px; margin: 10px 0; font-size:11.5px;
+  }
+  .interview-box.git{ border-color: var(--git-orange); }
+  .interview-box.gh{ border-color: var(--gh-dark); }
+  .interview-box .iq-title{ font-weight:700; font-size:12px; margin-bottom:6px; display:block; }
+  .interview-box ol{ margin:0; padding-left:18px; }
+  .interview-box li{ margin-bottom:4px; }
+
+  .img-figure{ text-align:center; margin: 10px 0 14px 0; }
+  .img-figure img{ max-width: 100%; max-height: 95px; }
+  .img-figure .cap{ font-size: 10.5px; color: var(--muted); margin-top:4px; }
+
+  .roadmap-wrap{ margin: 10px 0 20px 0; }
+  .roadmap-step{
+    display:flex; align-items:flex-start; gap:12px; margin-bottom: 4px;
+    position: relative; padding-bottom: 14px;
+  }
+  .roadmap-step:not(:last-child)::before{
+    content:""; position:absolute; left:15px; top:32px; bottom:-6px; width:2px; background: var(--line);
+  }
+  .roadmap-step .step-num{
+    flex: 0 0 32px; height:32px; border-radius:50%;
+    background: var(--bs-purple); color:#fff; font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center; z-index:2;
+  }
+  .roadmap-step.git .step-num{ background: var(--git-orange); }
+  .roadmap-step.gh .step-num{ background: var(--gh-dark); }
+  .roadmap-step .step-body{ padding-top:4px; }
+  .roadmap-step .step-title{ font-weight:700; font-size:13px; color: var(--ink); }
+  .roadmap-step .step-desc{ font-size:11.5px; color: var(--muted); margin-top:2px; }
+
+  .badge-row{ display:flex; gap:6px; flex-wrap:wrap; margin: 4px 0 10px 0; }
+  .badge{ background: var(--bs-purple); color:#fff; font-size:10px; padding:3px 9px; border-radius:999px; font-weight:600; }
+  .badge.git{ background: var(--git-orange); }
+  .badge.gh{ background: var(--gh-dark); }
+  .badge.outline{ background:#fff; border:1px solid var(--line); color: var(--muted); }
+
+  .grid-2col{ display:flex; gap:14px; }
+  .grid-2col > div{ flex:1; }
+
+  footer.page-footer{ font-size:10px; color: var(--muted); text-align:center; margin-top: 24px; border-top:1px solid var(--line); padding-top:8px; }
+
+  .final-roadmap-title{ text-align:center; font-size:22px; color: var(--bs-purple-dark); margin: 6px 0 4px 0; }
+  .final-roadmap-sub{ text-align:center; font-size:12px; color: var(--muted); margin-bottom: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover">
+  <div class="logos-row">
+    <div class="logo-chip">
+      <svg width="46" height="46" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="6" fill="#ffffff"/>
+        <path d="M9 7h7.8c2.9 0 4.9 1.5 4.9 4 0 1.8-1.1 3-2.4 3.4v.1c1.8.3 3.1 1.7 3.1 3.7 0 2.8-2.2 4.3-5.4 4.3H9V7zm5.9 6.4c1.8 0 2.8-.8 2.8-2.2 0-1.4-1-2.1-2.7-2.1h-2.9v4.3h2.8zm.3 6.5c2 0 3.1-.9 3.1-2.5 0-1.6-1.1-2.4-3.2-2.4h-3v4.9h3.1z" fill="#7952B3"/>
+      </svg>
+    </div>
+    <div class="logo-chip">
+      <svg width="46" height="46" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="16" fill="#F05133"/>
+        <circle cx="16" cy="16" r="2.3" fill="#fff"/>
+        <circle cx="9" cy="9" r="2" fill="#fff"/>
+        <circle cx="23" cy="9" r="2" fill="#fff"/>
+        <circle cx="23" cy="23" r="2" fill="#fff"/>
+        <path d="M16 16 L9 9 M16 16 L23 9 M16 16 L23 23" stroke="#fff" stroke-width="1.6" fill="none"/>
+      </svg>
+    </div>
+    <div class="logo-chip">
+      <svg width="46" height="46" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect width="16" height="16" rx="3" fill="#ffffff"/>
+        <path transform="translate(0.2,0.2) scale(0.86)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" fill="#181717"/>
+      </svg>
+    </div>
+  </div>
+  <h1>Complete Bootstrap, Git &amp; GitHub Masterclass</h1>
+  <div class="edition-pill">Beginner to Advanced &middot; 2026 Edition</div>
+  <p class="subtitle">A concise visual reference: roadmaps, definitions, types, and practical examples for Bootstrap, Git, and GitHub &mdash; built for learners and interview preparation.</p>
+  <div class="cover-footer">Quick-Reference Guide &nbsp;|&nbsp; Compiled 2026</div>
+</div>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+
+  <div class="toc-section">
+    <span class="part-label bs">Part 1 &middot; Bootstrap</span>
+    <ul>
+      <li>1. What is Bootstrap?</li>
+      <li>2. Versions &amp; History</li>
+      <li>3. Grid System</li>
+      <li>4. Typography &amp; Colors</li>
+      <li>5. Buttons</li>
+      <li>6. Forms</li>
+      <li>7. Tables &amp; Navigation</li>
+      <li>8. Components (Cards, Alerts, Modals)</li>
+      <li>9. Carousel, Accordion</li>
+      <li>10. Utilities &amp; Flexbox</li>
+      <li>11. Responsive Design</li>
+      <li>12. Bootstrap Roadmap</li>
+    </ul>
+  </div>
+
+  <div class="toc-section">
+    <span class="part-label git">Part 2 &middot; Git</span>
+    <ul>
+      <li>13. What is Git?</li>
+      <li>14. Git Setup &amp; Config</li>
+      <li>15. Repository Basics</li>
+      <li>16. Branching</li>
+      <li>17. Merge &amp; Conflicts</li>
+      <li>18. History (log/reflog)</li>
+      <li>19. Undo Operations</li>
+      <li>20. Git Stash</li>
+      <li>21. Advanced Git (Rebase/Cherry-pick)</li>
+      <li>22. Git Roadmap</li>
+    </ul>
+  </div>
+
+  <div class="toc-section">
+    <span class="part-label gh">Part 3 &middot; GitHub</span>
+    <ul>
+      <li>23. What is GitHub?</li>
+      <li>24. Repositories &amp; Cloning</li>
+      <li>25. Push, Pull, Fetch</li>
+      <li>26. Branch Workflow &amp; PRs</li>
+      <li>27. Issues &amp; Project Boards</li>
+      <li>28. GitHub Actions (CI/CD)</li>
+      <li>29. Open Source Contribution</li>
+      <li>30. Professional Workflow</li>
+      <li>31. GitHub Roadmap</li>
+      <li>32. Interview Question Bank</li>
+      <li>33. Final 2026 Frontend Roadmap</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PART 1: BOOTSTRAP ============ -->
+<div class="part-divider bs">
+  <div class="eyebrow">Part 1 of 3</div>
+  <h1>🅱️ Bootstrap Masterclass</h1>
+  <p style="max-width:380px;font-size:12.5px;margin-top:8px;opacity:0.92;">The world's most popular CSS framework for building responsive, mobile-first websites.</p>
+</div>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">1</span> What is Bootstrap?</h2>
+
+  <div class="img-figure">
+    <svg width="120" height="60" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="6" fill="#7952B3"/>
+      <path d="M9 7h7.8c2.9 0 4.9 1.5 4.9 4 0 1.8-1.1 3-2.4 3.4v.1c1.8.3 3.1 1.7 3.1 3.7 0 2.8-2.2 4.3-5.4 4.3H9V7zm5.9 6.4c1.8 0 2.8-.8 2.8-2.2 0-1.4-1-2.1-2.7-2.1h-2.9v4.3h2.8zm.3 6.5c2 0 3.1-.9 3.1-2.5 0-1.6-1.1-2.4-3.2-2.4h-3v4.9h3.1z" fill="#fff"/>
+    </svg>
+    <div class="cap">Official Bootstrap mark</div>
+  </div>
+
+  <div class="definition bs">
+    <b>Definition:</b> Bootstrap is a free, open-source front-end framework containing pre-built HTML, CSS, and JavaScript components for developing responsive, mobile-first websites quickly and consistently.
+  </div>
+
+  <h3 class="h-sub">History &amp; Versions</h3>
+  <p>Bootstrap was created at Twitter in 2010 by Mark Otto and Jacob Thornton, originally named "Twitter Blueprint." It was open-sourced in 2011 and has since become the most-starred CSS framework on GitHub.</p>
+
+  <table class="types-table bs">
+    <tr><th>Version</th><th>Release</th><th>Key Change</th></tr>
+    <tr><td>Bootstrap 2</td><td>2012</td><td>Responsive design introduced</td></tr>
+    <tr><td>Bootstrap 3</td><td>2013</td><td>Mobile-first approach</td></tr>
+    <tr><td>Bootstrap 4</td><td>2018</td><td>Flexbox-based grid, Sass</td></tr>
+    <tr><td>Bootstrap 5</td><td>2021</td><td>Dropped jQuery, added utilities API</td></tr>
+    <tr><td>Bootstrap 5.3+</td><td>2023&ndash;2026</td><td>Built-in dark mode, refined CSS variables</td></tr>
+  </table>
+
+  <h3 class="h-sub">Why Use Bootstrap? &mdash; Advantages vs Disadvantages</h3>
+  <div class="grid-2col">
+    <div>
+      <div class="callout-tip"><b>Advantages:</b> Fast development, consistent design, responsive by default, large community, extensive documentation, cross-browser compatible.</div>
+    </div>
+    <div>
+      <div class="callout-warn"><b>Disadvantages:</b> Larger file size if unused CSS isn't purged, sites can look generic without customization, occasional override complexity with specificity.</div>
+    </div>
+  </div>
+
+  <h3 class="h-sub">Installation Methods</h3>
+  <table class="types-table bs">
+    <tr><th>Method</th><th>Use Case</th></tr>
+    <tr><td>CDN Link</td><td>Fastest setup &mdash; no build tools needed</td></tr>
+    <tr><td>NPM Install</td><td>Best for projects using bundlers (Webpack, Vite)</td></tr>
+    <tr><td>Download Source</td><td>Offline use or custom Sass compilation</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; First Bootstrap Page (CDN)</span>
+    <pre>&lt;<span class="tag">!DOCTYPE html</span>&gt;
+&lt;<span class="tag">html</span>&gt;
+&lt;<span class="tag">head</span>&gt;
+  &lt;<span class="tag">link</span> <span class="attr">href</span>=<span class="str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span>&gt;
+&lt;/<span class="tag">head</span>&gt;
+&lt;<span class="tag">body</span>&gt;
+  &lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="str">"text-primary text-center mt-5"</span>&gt;Hello, Bootstrap!&lt;/<span class="tag">h1</span>&gt;
+  &lt;<span class="tag">script</span> <span class="attr">src</span>=<span class="str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"</span>&gt;&lt;/<span class="tag">script</span>&gt;
+&lt;/<span class="tag">body</span>&gt;
+&lt;/<span class="tag">html</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What is Bootstrap?</b> A CSS/JS framework offering pre-built, responsive UI components.</li>
+      <li><b>Why is Bootstrap popular?</b> It dramatically speeds up development with a consistent, mobile-first, well-documented component library.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">2</span> Bootstrap Grid System</h2>
+
+  <div class="definition bs">
+    <b>Definition:</b> A 12-column, flexbox-based layout system that uses <code class="inline">containers</code>, <code class="inline">rows</code>, and <code class="inline">columns</code> to build responsive layouts that adapt across screen sizes.
+  </div>
+
+  <h3 class="h-sub">Types of Containers</h3>
+  <div class="types-grid">
+    <div class="type-chip"><span class="t-name">.container</span>Fixed max-width, responsive at each breakpoint</div>
+    <div class="type-chip"><span class="t-name">.container-fluid</span>Always 100% width of viewport</div>
+    <div class="type-chip"><span class="t-name">.container-{breakpoint}</span>100% wide until specified breakpoint</div>
+  </div>
+
+  <h3 class="h-sub">Grid Breakpoints</h3>
+  <table class="types-table bs">
+    <tr><th>Breakpoint</th><th>Class infix</th><th>Min width</th></tr>
+    <tr><td>Extra small</td><td>(none)</td><td>&lt;576px</td></tr>
+    <tr><td>Small</td><td>sm</td><td>&ge;576px</td></tr>
+    <tr><td>Medium</td><td>md</td><td>&ge;768px</td></tr>
+    <tr><td>Large</td><td>lg</td><td>&ge;992px</td></tr>
+    <tr><td>Extra large</td><td>xl</td><td>&ge;1200px</td></tr>
+    <tr><td>Extra extra large</td><td>xxl</td><td>&ge;1400px</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; 3-Column Responsive Layout</span>
+    <pre>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"container"</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"row"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"col-md-4"</span>&gt;Column 1&lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"col-md-4"</span>&gt;Column 2&lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"col-md-4"</span>&gt;Column 3&lt;/<span class="tag">div</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+<span class="cmt">&lt;!-- Stacks vertically below 768px, 3 columns above it --&gt;</span></pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What is the Bootstrap Grid System?</b> A 12-column flexbox layout engine for responsive page structure.</li>
+      <li><b>Explain Bootstrap breakpoints.</b> Predefined viewport widths (sm, md, lg, xl, xxl) that trigger layout changes via responsive classes.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">3</span> Typography, Colors &amp; Backgrounds</h2>
+
+  <div class="definition bs">
+    <b>Definition:</b> Utility classes that control text appearance (size, weight, color, alignment) and background styling without writing custom CSS.
+  </div>
+
+  <h3 class="h-sub">Types of Typography Utilities</h3>
+  <table class="types-table bs">
+    <tr><th>Category</th><th>Example Classes</th><th>Purpose</th></tr>
+    <tr><td>Headings</td><td><code class="inline">h1</code>&ndash;<code class="inline">h6</code>, <code class="inline">.display-1</code>&ndash;<code class="inline">.display-6</code></td><td>Standard &amp; large hero headings</td></tr>
+    <tr><td>Text color</td><td><code class="inline">.text-primary</code>, <code class="inline">.text-danger</code></td><td>Semantic text coloring</td></tr>
+    <tr><td>Background color</td><td><code class="inline">.bg-success</code>, <code class="inline">.bg-dark</code></td><td>Semantic background coloring</td></tr>
+    <tr><td>Alignment</td><td><code class="inline">.text-center</code>, <code class="inline">.text-end</code></td><td>Text alignment</td></tr>
+    <tr><td>Opacity</td><td><code class="inline">.text-opacity-75</code></td><td>Adjust color transparency</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Product Card with Color Utilities</span>
+    <pre>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"card bg-light text-center p-3"</span>&gt;
+  &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="str">"text-primary"</span>&gt;Wireless Headphones&lt;/<span class="tag">h5</span>&gt;
+  &lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="str">"text-muted"</span>&gt;$49.99&lt;/<span class="tag">p</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What are Bootstrap utility classes?</b> Single-purpose helper classes (e.g. spacing, color, display) that style elements without custom CSS.</li>
+      <li><b>How are Bootstrap colors implemented?</b> Via CSS custom properties (variables) mapped to semantic names like primary, success, danger.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">4</span> Buttons</h2>
+  <div class="definition bs"><b>Definition:</b> Pre-styled, accessible button components with semantic color variants, sizes, and states (solid, outline, disabled).</div>
+
+  <h3 class="h-sub">Types of Buttons</h3>
+  <div class="types-grid">
+    <div class="type-chip"><span class="t-name">Solid</span>.btn-primary, .btn-danger, .btn-success</div>
+    <div class="type-chip"><span class="t-name">Outline</span>.btn-outline-primary &mdash; transparent fill, colored border</div>
+    <div class="type-chip"><span class="t-name">Sizes</span>.btn-lg, .btn-sm</div>
+    <div class="type-chip"><span class="t-name">Button Group</span>.btn-group wraps multiple buttons</div>
+    <div class="type-chip"><span class="t-name">Toggle Button</span>data-bs-toggle="button" for active states</div>
+  </div>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Action Toolbar</span>
+    <pre>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"btn-group"</span>&gt;
+  &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="str">"btn btn-primary"</span>&gt;Save&lt;/<span class="tag">button</span>&gt;
+  &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="str">"btn btn-outline-secondary"</span>&gt;Cancel&lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between btn-primary and btn-outline-primary?</b> btn-primary is a solid filled button; btn-outline-primary has a transparent background with a colored border and text, filling in only on hover/focus.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">5</span> Forms</h2>
+  <div class="definition bs"><b>Definition:</b> Styled form controls (inputs, selects, checkboxes) with built-in layout, validation states, and input groups for combining elements like icons or buttons with fields.</div>
+
+  <table class="types-table bs">
+    <tr><th>Component</th><th>Class</th><th>Use</th></tr>
+    <tr><td>Text Input</td><td>.form-control</td><td>Single-line text entry</td></tr>
+    <tr><td>Select Menu</td><td>.form-select</td><td>Dropdown choice list</td></tr>
+    <tr><td>Checkbox</td><td>.form-check-input</td><td>Multiple selection</td></tr>
+    <tr><td>Radio Button</td><td>.form-check-input type="radio"</td><td>Single selection from a set</td></tr>
+    <tr><td>Input Group</td><td>.input-group</td><td>Combine input with icon/button</td></tr>
+    <tr><td>Validation</td><td>.is-valid / .is-invalid</td><td>Visual feedback on input state</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Login Form</span>
+    <pre>&lt;<span class="tag">form</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"mb-3"</span>&gt;
+    &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="str">"form-label"</span>&gt;Email&lt;/<span class="tag">label</span>&gt;
+    &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="str">"email"</span> <span class="attr">class</span>=<span class="str">"form-control"</span> <span class="attr">required</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"mb-3"</span>&gt;
+    &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="str">"form-label"</span>&gt;Password&lt;/<span class="tag">label</span>&gt;
+    &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="str">"password"</span> <span class="attr">class</span>=<span class="str">"form-control"</span> <span class="attr">required</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+  &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="str">"btn btn-primary"</span>&gt;Log In&lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">form</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>How does Bootstrap form validation work?</b> By pairing HTML5 constraint attributes (required, pattern) with .was-validated on the form and .valid-feedback / .invalid-feedback messages, styled via .is-valid / .is-invalid classes.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">6</span> Tables &amp; Navigation</h2>
+
+  <h3 class="h-sub">Table Types</h3>
+  <div class="types-grid">
+    <div class="type-chip"><span class="t-name">.table</span>Basic styled table</div>
+    <div class="type-chip"><span class="t-name">.table-striped</span>Alternating row colors</div>
+    <div class="type-chip"><span class="t-name">.table-hover</span>Highlights row on mouse hover</div>
+    <div class="type-chip"><span class="t-name">.table-responsive</span>Horizontal scroll on small screens</div>
+  </div>
+
+  <h3 class="h-sub">Navigation Types</h3>
+  <div class="types-grid">
+    <div class="type-chip"><span class="t-name">Navbar</span>Top-level responsive site navigation bar</div>
+    <div class="type-chip"><span class="t-name">Nav</span>Generic flexible navigation links</div>
+    <div class="type-chip"><span class="t-name">Tabs</span>Nav styled as tabbed sections (.nav-tabs)</div>
+    <div class="type-chip"><span class="t-name">Pills</span>Nav styled as rounded pill buttons (.nav-pills)</div>
+  </div>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Responsive Navbar</span>
+    <pre>&lt;<span class="tag">nav</span> <span class="attr">class</span>=<span class="str">"navbar navbar-expand-lg navbar-dark bg-dark"</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"container-fluid"</span>&gt;
+    &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="str">"navbar-brand"</span> <span class="attr">href</span>=<span class="str">"#"</span>&gt;Brand&lt;/<span class="tag">a</span>&gt;
+    &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="str">"navbar-toggler"</span> <span class="attr">data-bs-toggle</span>=<span class="str">"collapse"</span> <span class="attr">data-bs-target</span>=<span class="str">"#nav1"</span>&gt;
+      &lt;<span class="tag">span</span> <span class="attr">class</span>=<span class="str">"navbar-toggler-icon"</span>&gt;&lt;/<span class="tag">span</span>&gt;
+    &lt;/<span class="tag">button</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"collapse navbar-collapse"</span> <span class="attr">id</span>=<span class="str">"nav1"</span>&gt;
+      &lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="str">"navbar-nav ms-auto"</span>&gt;
+        &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="str">"nav-item"</span>&gt;&lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="str">"nav-link"</span> <span class="attr">href</span>=<span class="str">"#"</span>&gt;Home&lt;/<span class="tag">a</span>&gt;&lt;/<span class="tag">li</span>&gt;
+      &lt;/<span class="tag">ul</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">nav</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What is a responsive table?</b> A table wrapped in .table-responsive that becomes horizontally scrollable on small screens instead of breaking the layout.</li>
+      <li><b>How do you create a responsive navbar?</b> Using .navbar-expand-{breakpoint} with a .navbar-toggler button that collapses links into a hamburger menu below that breakpoint.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">7</span> Components: Cards, Alerts, Modals</h2>
+
+  <div class="definition bs"><b>Definition:</b> Reusable, self-contained UI blocks &mdash; cards for content containers, alerts for contextual messages, badges/progress bars for status, and modals for dialog overlays.</div>
+
+  <table class="types-table bs">
+    <tr><th>Component</th><th>Purpose</th></tr>
+    <tr><td>Card</td><td>Flexible content container (image, title, text, actions)</td></tr>
+    <tr><td>Alert</td><td>Contextual feedback message (success, warning, danger)</td></tr>
+    <tr><td>Badge</td><td>Small count or status label</td></tr>
+    <tr><td>Breadcrumb</td><td>Shows page hierarchy/navigation path</td></tr>
+    <tr><td>Progress Bar</td><td>Visual indicator of task completion</td></tr>
+    <tr><td>Spinner</td><td>Loading indicator</td></tr>
+    <tr><td>Modal</td><td>Dialog box overlay for focused interactions (e.g. login popup)</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Login Modal</span>
+    <pre>&lt;<span class="tag">button</span> <span class="attr">data-bs-toggle</span>=<span class="str">"modal"</span> <span class="attr">data-bs-target</span>=<span class="str">"#loginModal"</span>&gt;Login&lt;/<span class="tag">button</span>&gt;
+
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"modal fade"</span> <span class="attr">id</span>=<span class="str">"loginModal"</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"modal-dialog"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"modal-content p-3"</span>&gt;
+      &lt;<span class="tag">h5</span>&gt;Login&lt;/<span class="tag">h5</span>&gt;
+      &lt;<span class="tag">input</span> <span class="attr">class</span>=<span class="str">"form-control mb-2"</span> <span class="attr">placeholder</span>=<span class="str">"Email"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What are Bootstrap components?</b> Pre-built, styled UI blocks (cards, modals, alerts) combining HTML structure, CSS, and sometimes JS behavior.</li>
+      <li><b>What is a modal?</b> A dialog box that overlays the page content, used for focused tasks like login forms or confirmations, toggled via data attributes or JS.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">8</span> Carousel &amp; Accordion</h2>
+
+  <div class="types-grid">
+    <div class="type-chip"><span class="t-name">Carousel</span>Slideshow component for cycling images/content with indicators &amp; controls</div>
+    <div class="type-chip"><span class="t-name">Accordion</span>Vertically stacked collapsible panels &mdash; only one open at a time by default</div>
+    <div class="type-chip"><span class="t-name">Collapse</span>Generic show/hide toggle for any content block</div>
+  </div>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; FAQ Accordion</span>
+    <pre>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"accordion"</span> <span class="attr">id</span>=<span class="str">"faq"</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"accordion-item"</span>&gt;
+    &lt;<span class="tag">h2</span> <span class="attr">class</span>=<span class="str">"accordion-header"</span>&gt;
+      &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="str">"accordion-button"</span> <span class="attr">data-bs-toggle</span>=<span class="str">"collapse"</span> <span class="attr">data-bs-target</span>=<span class="str">"#q1"</span>&gt;
+        What is Bootstrap?
+      &lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">h2</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">id</span>=<span class="str">"q1"</span> <span class="attr">class</span>=<span class="str">"accordion-collapse collapse"</span>&gt;
+      &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="str">"accordion-body"</span>&gt;A CSS framework for responsive design.&lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</pre>
+  </div>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between Accordion and Collapse?</b> Collapse is the base show/hide mechanism for a single element; Accordion is built on top of Collapse to manage a group of panels where typically only one stays open at a time.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">9</span> Utilities, Flexbox &amp; Responsive Design</h2>
+
+  <div class="definition bs"><b>Definition:</b> Utility classes are single-property helper classes (spacing, display, position, shadow) that let you style elements directly in HTML. Bootstrap's grid and many components are themselves built on CSS Flexbox.</div>
+
+  <table class="types-table bs">
+    <tr><th>Utility Category</th><th>Example</th></tr>
+    <tr><td>Spacing</td><td><code class="inline">.m-3</code> (margin), <code class="inline">.p-2</code> (padding)</td></tr>
+    <tr><td>Display</td><td><code class="inline">.d-flex</code>, <code class="inline">.d-none</code>, <code class="inline">.d-md-block</code></td></tr>
+    <tr><td>Flexbox</td><td><code class="inline">.justify-content-center</code>, <code class="inline">.align-items-center</code></td></tr>
+    <tr><td>Position</td><td><code class="inline">.position-absolute</code>, <code class="inline">.fixed-top</code></td></tr>
+    <tr><td>Shadow</td><td><code class="inline">.shadow</code>, <code class="inline">.shadow-lg</code></td></tr>
+  </table>
+
+  <h3 class="h-sub">Mobile-First Responsive Design</h3>
+  <p>Bootstrap styles are written for the smallest screen first, then progressively enhanced for larger screens using min-width media queries (sm, md, lg, xl, xxl) &mdash; meaning unprefixed classes apply everywhere, and breakpoint-prefixed classes override from that size upward.</p>
+
+  <div class="interview-box bs">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>Why use utility classes?</b> They reduce custom CSS, speed up development, and keep styling consistent across a project.</li>
+      <li><b>Bootstrap Flex vs CSS Flexbox?</b> Bootstrap Flex utilities are just convenient class-based wrappers around native CSS Flexbox properties &mdash; no new behavior, just faster authoring.</li>
+      <li><b>Explain Bootstrap Responsive Design.</b> A mobile-first system where layouts adapt at defined breakpoints using the grid and responsive utility classes.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section bs"><span class="num">10</span> Bootstrap Projects &amp; Roadmap</h2>
+
+  <h3 class="h-sub">Practice Projects by Level</h3>
+  <div class="grid-2col">
+    <div>
+      <span class="badge bs">Beginner</span> <span class="badge outline">Landing Page</span> <span class="badge outline">Login Page</span><br><br>
+      <span class="badge bs">Intermediate</span> <span class="badge outline">Portfolio Site</span> <span class="badge outline">Blog Website</span>
+    </div>
+    <div>
+      <span class="badge bs">Advanced</span> <span class="badge outline">E-Commerce Site</span> <span class="badge outline">Admin Dashboard</span>
+    </div>
+  </div>
+
+  <h3 class="h-sub">Bootstrap Learning Roadmap</h3>
+  <div class="roadmap-wrap">
+    <div class="roadmap-step bs"><div class="step-num">1</div><div class="step-body"><div class="step-title">Basics &amp; Setup</div><div class="step-desc">CDN/NPM install, project structure</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">2</div><div class="step-body"><div class="step-title">Grid System</div><div class="step-desc">Containers, rows, columns, breakpoints</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">3</div><div class="step-body"><div class="step-title">Typography &amp; Colors</div><div class="step-desc">Text utilities, theming</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">4</div><div class="step-body"><div class="step-title">Components</div><div class="step-desc">Cards, navbars, modals, carousels</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">5</div><div class="step-body"><div class="step-title">Forms &amp; Validation</div><div class="step-desc">Inputs, input groups, feedback states</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">6</div><div class="step-body"><div class="step-title">Utilities &amp; Flexbox</div><div class="step-desc">Spacing, display, alignment</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">7</div><div class="step-body"><div class="step-title">Responsive Design</div><div class="step-desc">Mobile-first layouts across devices</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">8</div><div class="step-body"><div class="step-title">Real Projects</div><div class="step-desc">Portfolio &rarr; E-commerce &rarr; Dashboard</div></div></div>
+  </div>
+</section>
+
+<!-- ============ PART 2: GIT ============ -->
+<div class="part-divider git">
+  <div class="eyebrow">Part 2 of 3</div>
+  <h1>🔀 Git Masterclass</h1>
+  <p style="max-width:380px;font-size:12.5px;margin-top:8px;opacity:0.92;">A distributed version control system for tracking changes in source code during software development.</p>
+</div>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">11</span> What is Git?</h2>
+
+  <div class="img-figure">
+    <svg width="70" height="70" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="16" fill="#F05133"/>
+      <circle cx="16" cy="16" r="2.3" fill="#fff"/>
+      <circle cx="9" cy="9" r="2" fill="#fff"/>
+      <circle cx="23" cy="9" r="2" fill="#fff"/>
+      <circle cx="23" cy="23" r="2" fill="#fff"/>
+      <path d="M16 16 L9 9 M16 16 L23 9 M16 16 L23 23" stroke="#fff" stroke-width="1.6" fill="none"/>
+    </svg>
+    <div class="cap">Official Git logo</div>
+  </div>
+
+  <div class="definition git">
+    <b>Definition:</b> Git is a free, open-source <b>distributed version control system</b> created by Linus Torvalds in 2005 to track changes in source code, enabling multiple developers to collaborate without overwriting each other's work.
+  </div>
+
+  <h3 class="h-sub git">Centralized vs Distributed VCS</h3>
+  <table class="types-table git">
+    <tr><th>Type</th><th>Example</th><th>Key Trait</th></tr>
+    <tr><td>Centralized (CVCS)</td><td>SVN, CVS</td><td>Single central server holds history; requires network access</td></tr>
+    <tr><td>Distributed (DVCS)</td><td>Git, Mercurial</td><td>Every clone has the full history; works fully offline</td></tr>
+  </table>
+
+  <div class="callout-tip"><b>Why use Git?</b> Full offline history, fast branching/merging, data integrity via SHA-1/SHA-256 hashing, and it's the industry-standard backbone of nearly all modern software collaboration.</div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Questions</span>
+    <ol>
+      <li><b>What is Git?</b> A distributed version control system for tracking source code changes over time.</li>
+      <li><b>Why use Git?</b> It enables collaboration, full local history, easy branching/experimentation, and safe rollback of changes.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">12</span> Git Setup &amp; Configuration</h2>
+  <div class="definition git"><b>Definition:</b> Initial one-time setup that tells Git who you are, so every commit is correctly attributed to you.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands &middot; Setup</span>
+    <pre><span class="cmt"># Check installed version</span>
+git --version
+
+<span class="cmt"># Set your identity (used in every commit)</span>
+git config --global user.name <span class="str">"Your Name"</span>
+git config --global user.email <span class="str">"your@email.com"</span>
+
+<span class="cmt"># View all configuration</span>
+git config --list</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>How do you configure Git?</b> Using <code class="inline">git config --global</code> to set user.name and user.email, which Git attaches to every commit you make.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">13</span> Repository Basics</h2>
+  <div class="definition git"><b>Definition:</b> A repository ("repo") is a folder tracked by Git that stores your project's complete history of versioned snapshots (commits).</div>
+
+  <h3 class="h-sub git">The Three Git Areas</h3>
+  <table class="types-table git">
+    <tr><th>Area</th><th>Description</th></tr>
+    <tr><td>Working Directory</td><td>Your actual files on disk, as currently edited</td></tr>
+    <tr><td>Staging Area (Index)</td><td>Changes marked ready to be included in the next commit</td></tr>
+    <tr><td>Repository (.git)</td><td>Permanent, committed history of snapshots</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands &middot; First Local Repository</span>
+    <pre><span class="cmt"># Initialize a new Git repository</span>
+git init
+
+<span class="cmt"># Check current status of tracked/untracked files</span>
+git status
+
+<span class="cmt"># Stage all changes</span>
+git add .
+
+<span class="cmt"># Commit staged changes with a message</span>
+git commit -m <span class="str">"Initial Commit"</span></pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is a repository?</b> A directory tracked by Git that stores the complete version history of a project as a series of commits.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">14</span> Git Branching</h2>
+  <div class="definition git"><b>Definition:</b> A branch is a lightweight, movable pointer to a commit, allowing you to develop features, fix bugs, or experiment in isolation without affecting the main codebase.</div>
+
+  <h3 class="h-sub git">Branch Commands &amp; Types</h3>
+  <table class="types-table git">
+    <tr><th>Command</th><th>Purpose</th></tr>
+    <tr><td><code class="inline">git branch</code></td><td>List, create, or delete branches</td></tr>
+    <tr><td><code class="inline">git checkout &lt;branch&gt;</code></td><td>Switch to an existing branch (legacy)</td></tr>
+    <tr><td><code class="inline">git switch &lt;branch&gt;</code></td><td>Modern, dedicated command to switch branches</td></tr>
+    <tr><td><code class="inline">git merge &lt;branch&gt;</code></td><td>Integrate changes from another branch</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Feature Development Workflow</span>
+    <pre><span class="cmt"># Create and switch to a new feature branch</span>
+git switch -c feature/login-page
+
+<span class="cmt"># Make changes, then stage and commit</span>
+git add .
+git commit -m <span class="str">"Add login page UI"</span>
+
+<span class="cmt"># Switch back to main and merge the feature in</span>
+git switch main
+git merge feature/login-page</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is branching?</b> Creating an independent line of development from a commit, allowing isolated work that can later be merged back.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">15</span> Merge &amp; Conflict Resolution</h2>
+
+  <h3 class="h-sub git">Merge Strategies</h3>
+  <div class="types-grid">
+    <div class="type-chip git"><span class="t-name">Fast-forward</span>Moves the branch pointer forward when no divergent history exists</div>
+    <div class="type-chip git"><span class="t-name">3-way merge</span>Creates a new merge commit combining two diverged histories</div>
+    <div class="type-chip git"><span class="t-name">Squash merge</span>Combines all feature commits into a single commit on merge</div>
+  </div>
+
+  <div class="callout-warn"><b>Conflicts happen when:</b> the same lines of a file are changed differently on two branches being merged. Git pauses the merge and marks the file with <code class="inline">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code class="inline">=======</code> / <code class="inline">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> conflict markers for manual resolution.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Resolving a Conflict</span>
+    <pre><span class="cmt"># After a merge conflict is flagged, edit the file to resolve markers, then:</span>
+git add &lt;resolved-file&gt;
+git commit -m <span class="str">"Resolve merge conflict"</span></pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>How do you resolve merge conflicts?</b> Open the conflicted file, manually choose/combine the correct code between the conflict markers, remove the markers, then stage and commit the resolution.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">16</span> Git History</h2>
+  <div class="definition git"><b>Definition:</b> Git stores a navigable history of every commit, allowing you to inspect, compare, and recover past states of the project.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands</span>
+    <pre><span class="cmt"># View commit history</span>
+git log
+
+<span class="cmt"># Compact one-line view</span>
+git log --oneline --graph
+
+<span class="cmt"># View history of HEAD movements (including resets)</span>
+git reflog
+
+<span class="cmt"># Show details of a specific commit</span>
+git show &lt;commit-hash&gt;</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between git log and git reflog?</b> <code class="inline">git log</code> shows the commit history reachable from HEAD; <code class="inline">git reflog</code> shows a local log of where HEAD has pointed, including commits no longer reachable &mdash; useful for recovering "lost" work.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">17</span> Undo Operations</h2>
+
+  <table class="types-table git">
+    <tr><th>Command</th><th>Effect</th><th>Safety</th></tr>
+    <tr><td><code class="inline">git restore &lt;file&gt;</code></td><td>Discard uncommitted changes in working directory</td><td>Local only, irreversible for uncommitted work</td></tr>
+    <tr><td><code class="inline">git reset</code></td><td>Move HEAD/branch pointer; can unstage or rewrite history</td><td>Rewrites history &mdash; avoid on shared branches</td></tr>
+    <tr><td><code class="inline">git revert</code></td><td>Creates a new commit that undoes a previous commit</td><td>Safe for shared/public branches</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Recover Deleted Changes</span>
+    <pre><span class="cmt"># Undo last commit but keep changes staged</span>
+git reset --soft HEAD~1
+
+<span class="cmt"># Safely undo a public commit without rewriting history</span>
+git revert &lt;commit-hash&gt;</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between reset and revert?</b> <code class="inline">reset</code> moves the branch pointer and can rewrite/erase history (dangerous if shared); <code class="inline">revert</code> creates a brand-new commit that reverses changes, preserving history &mdash; making it safe for shared branches.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">18</span> Git Stash</h2>
+  <div class="definition git"><b>Definition:</b> Temporarily shelves (stashes) uncommitted changes so you can switch context (e.g. branches) and reapply them later.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands</span>
+    <pre><span class="cmt"># Save uncommitted changes for later</span>
+git stash
+
+<span class="cmt"># List all stashes</span>
+git stash list
+
+<span class="cmt"># Reapply the most recent stash and remove it from the list</span>
+git stash pop</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is Git Stash?</b> A way to temporarily save uncommitted work-in-progress changes without committing them, so you can switch branches cleanly and restore the changes later.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">19</span> Advanced Git</h2>
+
+  <table class="types-table git">
+    <tr><th>Technique</th><th>Use Case</th></tr>
+    <tr><td>Cherry-pick</td><td>Apply one specific commit from another branch onto the current branch</td></tr>
+    <tr><td>Rebase</td><td>Replay commits onto a new base, producing a linear history</td></tr>
+    <tr><td>Squash commits</td><td>Combine multiple commits into one, usually via interactive rebase</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands</span>
+    <pre><span class="cmt"># Apply a single commit from another branch</span>
+git cherry-pick &lt;commit-hash&gt;
+
+<span class="cmt"># Rebase current branch onto main</span>
+git rebase main
+
+<span class="cmt"># Interactive rebase to squash last 3 commits</span>
+git rebase -i HEAD~3</pre>
+  </div>
+
+  <div class="interview-box git">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Rebase vs Merge?</b> Merge preserves full history with a merge commit and is non-destructive; rebase rewrites commit history to create a cleaner, linear timeline but should be avoided on shared/public branches.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section git"><span class="num">20</span> Git Learning Roadmap</h2>
+  <div class="roadmap-wrap">
+    <div class="roadmap-step git"><div class="step-num">1</div><div class="step-body"><div class="step-title">Install &amp; Configure</div><div class="step-desc">git --version, user.name, user.email</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">2</div><div class="step-body"><div class="step-title">Repository Basics</div><div class="step-desc">init, status, add, commit</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">3</div><div class="step-body"><div class="step-title">Branching</div><div class="step-desc">branch, switch, checkout, merge</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">4</div><div class="step-body"><div class="step-title">Conflict Resolution</div><div class="step-desc">Manual merges on diverged branches</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">5</div><div class="step-body"><div class="step-title">History &amp; Undo</div><div class="step-desc">log, reflog, reset, restore, revert</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">6</div><div class="step-body"><div class="step-title">Stash</div><div class="step-desc">Shelve and restore in-progress work</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">7</div><div class="step-body"><div class="step-title">Advanced Git</div><div class="step-desc">Rebase, cherry-pick, squash</div></div></div>
+  </div>
+</section>
+
+<!-- ============ PART 3: GITHUB ============ -->
+<div class="part-divider gh">
+  <div class="eyebrow">Part 3 of 3</div>
+  <h1>🐙 GitHub Masterclass</h1>
+  <p style="max-width:380px;font-size:12.5px;margin-top:8px;opacity:0.92;">A cloud platform for hosting Git repositories and powering team collaboration, code review, and automation.</p>
+</div>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">21</span> What is GitHub?</h2>
+
+  <div class="img-figure">
+    <svg width="68" height="68" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+      <rect width="16" height="16" rx="3" fill="#181717"/>
+      <path transform="translate(0.2,0.2) scale(0.86)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" fill="#fff"/>
+    </svg>
+    <div class="cap">Official GitHub mark</div>
+  </div>
+
+  <div class="definition gh">
+    <b>Definition:</b> GitHub is a cloud-based hosting platform for Git repositories that adds collaboration tools &mdash; pull requests, issues, project boards, and CI/CD automation (GitHub Actions) &mdash; on top of Git's version control.
+  </div>
+
+  <h3 class="h-sub gh">Git vs GitHub</h3>
+  <table class="types-table gh">
+    <tr><th>Git</th><th>GitHub</th></tr>
+    <tr><td>A version control tool (software)</td><td>A hosting service/platform built around Git</td></tr>
+    <tr><td>Works fully offline, locally</td><td>Requires internet; stores repos in the cloud</td></tr>
+    <tr><td>No UI &mdash; command line based</td><td>Web UI, plus issues, PRs, Actions, project boards</td></tr>
+  </table>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between Git and GitHub?</b> Git is the underlying version control system; GitHub is a cloud platform that hosts Git repositories and adds collaboration features on top.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">22</span> Repositories &amp; Cloning</h2>
+  <div class="definition gh"><b>Definition:</b> Cloning creates a full local copy of a remote GitHub repository, including its entire commit history, on your machine.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Commands</span>
+    <pre><span class="cmt"># Clone a remote repository to your local machine</span>
+git clone https://github.com/username/repository-name.git
+
+<span class="cmt"># Navigate into the cloned project</span>
+cd repository-name</pre>
+  </div>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is cloning?</b> Downloading a complete copy of a remote repository &mdash; including all branches and history &mdash; to a local machine.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">23</span> Push, Pull, Fetch</h2>
+
+  <table class="types-table gh">
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code class="inline">git push</code></td><td>Uploads local commits to the remote repository</td></tr>
+    <tr><td><code class="inline">git fetch</code></td><td>Downloads remote changes without merging them into your branch</td></tr>
+    <tr><td><code class="inline">git pull</code></td><td>Equivalent to <code class="inline">fetch</code> + <code class="inline">merge</code> &mdash; downloads and integrates remote changes</td></tr>
+  </table>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Upload a Local Project</span>
+    <pre><span class="cmt"># Link a local repo to a remote GitHub repository</span>
+git remote add origin https://github.com/username/repo.git
+
+<span class="cmt"># Push your main branch and set it to track the remote</span>
+git push -u origin main</pre>
+  </div>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>Difference between pull and fetch?</b> <code class="inline">fetch</code> retrieves remote changes but leaves your local branch untouched until you merge manually; <code class="inline">pull</code> fetches and immediately merges in one step.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">24</span> Branch Workflow &amp; Pull Requests</h2>
+  <div class="definition gh"><b>Definition:</b> A Pull Request (PR) proposes merging changes from one branch into another, enabling code review, discussion, and automated checks before integration.</div>
+
+  <div class="roadmap-wrap">
+    <div class="roadmap-step gh"><div class="step-num">1</div><div class="step-body"><div class="step-title">Create a feature branch</div><div class="step-desc">git switch -c feature/x</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">2</div><div class="step-body"><div class="step-title">Commit &amp; push changes</div><div class="step-desc">git push -u origin feature/x</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">3</div><div class="step-body"><div class="step-title">Open a Pull Request</div><div class="step-desc">Propose merging feature/x into main on GitHub</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">4</div><div class="step-body"><div class="step-title">Code Review</div><div class="step-desc">Teammates comment, request changes, approve</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">5</div><div class="step-body"><div class="step-title">Merge &amp; Deploy</div><div class="step-desc">PR merged into main; CI/CD may auto-deploy</div></div></div>
+  </div>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is a Pull Request?</b> A request to merge changes from one branch (often a fork or feature branch) into another, with built-in review and discussion before integration.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">25</span> Issues &amp; Project Boards</h2>
+
+  <table class="types-table gh">
+    <tr><th>Feature</th><th>Purpose</th></tr>
+    <tr><td>Issues</td><td>Track bugs, tasks, or feature requests</td></tr>
+    <tr><td>Labels</td><td>Categorize issues (bug, enhancement, priority)</td></tr>
+    <tr><td>Milestones</td><td>Group issues/PRs toward a release or goal</td></tr>
+    <tr><td>Project Boards</td><td>Kanban-style visual tracking of work status</td></tr>
+  </table>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What are GitHub Issues?</b> A built-in tracker for reporting bugs, requesting features, or assigning tasks, with labels, assignees, and milestones for organization.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">26</span> GitHub Actions (CI/CD)</h2>
+  <div class="definition gh"><b>Definition:</b> GitHub Actions is a built-in automation platform that runs workflows (tests, builds, deployments) automatically in response to repository events like pushes or pull requests.</div>
+
+  <div class="example-wrap">
+    <span class="example-label">Example &middot; Auto-Deploy Workflow File (.github/workflows/deploy.yml)</span>
+    <pre><span class="cmt"># Triggered on every push to main</span>
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm install
+      - name: Build project
+        run: npm run build
+      - name: Deploy
+        run: npm run deploy</pre>
+  </div>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is GitHub Actions?</b> A native CI/CD automation tool that runs defined workflows (build, test, deploy) automatically based on repository events.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">27</span> Open Source Contribution</h2>
+
+  <div class="roadmap-wrap">
+    <div class="roadmap-step gh"><div class="step-num">1</div><div class="step-body"><div class="step-title">Fork the repository</div><div class="step-desc">Create your own copy under your GitHub account</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">2</div><div class="step-body"><div class="step-title">Clone your fork</div><div class="step-desc">git clone your-fork-url</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">3</div><div class="step-body"><div class="step-title">Make changes on a branch</div><div class="step-desc">Implement fix/feature, commit</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">4</div><div class="step-body"><div class="step-title">Open a Pull Request</div><div class="step-desc">Propose merging into the original repo</div></div></div>
+  </div>
+
+  <div class="interview-box gh">
+    <span class="iq-title">🎯 Interview Question</span>
+    <ol><li><b>What is Forking?</b> Creating your own personal copy of someone else's repository on GitHub, allowing you to freely experiment and later propose changes back via a Pull Request.</li></ol>
+  </div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">28</span> Professional Developer Workflow</h2>
+  <div class="definition gh"><b>Definition:</b> Industry teams typically follow a structured branching strategy (like Git Flow or Feature Branch Workflow) combined with code review and CI/CD to ship code safely and consistently.</div>
+
+  <table class="types-table gh">
+    <tr><th>Branch</th><th>Purpose</th></tr>
+    <tr><td>main / production</td><td>Always stable, deployable code</td></tr>
+    <tr><td>develop</td><td>Integration branch for completed features</td></tr>
+    <tr><td>feature/*</td><td>Isolated work for a single feature</td></tr>
+    <tr><td>hotfix/*</td><td>Urgent fixes branched directly from production</td></tr>
+  </table>
+
+  <div class="callout-tip"><b>Best practice:</b> Small, focused commits with clear messages; always pull/rebase before pushing; never force-push to shared branches; protect main with required PR reviews and passing CI checks.</div>
+</section>
+
+<section class="module">
+  <h2 class="h-section gh"><span class="num">29</span> GitHub Learning Roadmap</h2>
+  <div class="roadmap-wrap">
+    <div class="roadmap-step gh"><div class="step-num">1</div><div class="step-body"><div class="step-title">Account &amp; Repository Basics</div><div class="step-desc">Create repo, clone, push first project</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">2</div><div class="step-body"><div class="step-title">Push / Pull / Fetch</div><div class="step-desc">Sync local and remote work</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">3</div><div class="step-body"><div class="step-title">Branching &amp; Pull Requests</div><div class="step-desc">Feature branches, code review</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">4</div><div class="step-body"><div class="step-title">Issues &amp; Project Boards</div><div class="step-desc">Track and organize work</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">5</div><div class="step-body"><div class="step-title">GitHub Actions</div><div class="step-desc">Automate testing &amp; deployment</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">6</div><div class="step-body"><div class="step-title">Open Source Contribution</div><div class="step-desc">Fork, branch, PR to external projects</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">7</div><div class="step-body"><div class="step-title">Team Workflow at Scale</div><div class="step-desc">Git Flow, protected branches, CI/CD gates</div></div></div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW BANK ============ -->
+<section class="module" style="page-break-before: always;">
+  <h2 class="h-section bs"><span class="num">★</span> Quick Interview Recap &mdash; Top Questions by Topic</h2>
+
+  <h3 class="h-sub">Bootstrap</h3>
+  <div class="interview-box bs">
+    <ol>
+      <li>What is Bootstrap and why is it used?</li>
+      <li>Explain the 12-column grid system and breakpoints.</li>
+      <li>Difference between container and container-fluid?</li>
+      <li>What are utility classes, and why prefer them over custom CSS?</li>
+      <li>How does Bootstrap implement responsive, mobile-first design?</li>
+      <li>Difference between Accordion and Collapse?</li>
+      <li>How does Bootstrap form validation work?</li>
+    </ol>
+  </div>
+
+  <h3 class="h-sub git">Git</h3>
+  <div class="interview-box git">
+    <ol>
+      <li>What is Git, and how does it differ from a centralized VCS?</li>
+      <li>Explain the three areas: working directory, staging, repository.</li>
+      <li>Difference between git merge and git rebase?</li>
+      <li>Difference between git reset, git restore, and git revert?</li>
+      <li>What is git stash used for?</li>
+      <li>How do you resolve a merge conflict?</li>
+      <li>What's the difference between git log and git reflog?</li>
+      <li>Explain cherry-pick and when you'd use it.</li>
+    </ol>
+  </div>
+
+  <h3 class="h-sub gh">GitHub</h3>
+  <div class="interview-box gh">
+    <ol>
+      <li>Difference between Git and GitHub?</li>
+      <li>What is a Pull Request, and what's a typical review workflow?</li>
+      <li>Difference between git pull and git fetch?</li>
+      <li>What is Forking, and how is it different from cloning?</li>
+      <li>What is GitHub Actions, and how does CI/CD work?</li>
+      <li>How do Issues, Labels, and Milestones support project management?</li>
+      <li>Describe a professional branching strategy (e.g. Git Flow).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FINAL ROADMAP ============ -->
+<section class="module" style="page-break-before: always;">
+  <h2 class="final-roadmap-title">Complete Frontend Developer Roadmap &mdash; 2026</h2>
+  <p class="final-roadmap-sub">Bootstrap &rarr; Git &rarr; GitHub &rarr; Professional Workflow</p>
+
+  <div class="roadmap-wrap">
+    <div class="roadmap-step bs"><div class="step-num">1</div><div class="step-body"><div class="step-title">Bootstrap Basics &amp; Grid System</div><div class="step-desc">Setup, containers, rows, columns, breakpoints</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">2</div><div class="step-body"><div class="step-title">Bootstrap Components &amp; Forms</div><div class="step-desc">Cards, navbars, modals, validated forms</div></div></div>
+    <div class="roadmap-step bs"><div class="step-num">3</div><div class="step-body"><div class="step-title">Responsive Design &amp; Projects</div><div class="step-desc">Mobile-first builds: portfolio, e-commerce, dashboard</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">4</div><div class="step-body"><div class="step-title">Git Basics &amp; Repositories</div><div class="step-desc">init, add, commit, status</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">5</div><div class="step-body"><div class="step-title">Branching, Merge &amp; Conflict Resolution</div><div class="step-desc">branch, switch, merge, resolving conflicts</div></div></div>
+    <div class="roadmap-step git"><div class="step-num">6</div><div class="step-body"><div class="step-title">Advanced Git</div><div class="step-desc">Stash, rebase, cherry-pick, reset vs revert</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">7</div><div class="step-body"><div class="step-title">GitHub Basics &amp; Push/Pull</div><div class="step-desc">Repositories, cloning, syncing changes</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">8</div><div class="step-body"><div class="step-title">Pull Requests &amp; Code Review</div><div class="step-desc">Feature branch workflow, team collaboration</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">9</div><div class="step-body"><div class="step-title">GitHub Actions (CI/CD)</div><div class="step-desc">Automated testing and deployment</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">10</div><div class="step-body"><div class="step-title">Open Source &amp; Professional Workflow</div><div class="step-desc">Forking, contributing, Git Flow at scale</div></div></div>
+    <div class="roadmap-step gh"><div class="step-num">11</div><div class="step-body"><div class="step-title">Industry-Ready Frontend Developer</div><div class="step-desc">Build, version, host, and ship real projects confidently</div></div></div>
+  </div>
+
+  <footer class="page-footer">Complete Bootstrap, Git &amp; GitHub Masterclass &middot; 2026 Edition &middot; Quick-Reference Guide</footer>
+</section>
+
+</body>
+</html>

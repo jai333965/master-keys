@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Roadmap 2026 — The Complete Blueprint</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --paper:#F3F7FA;
+  --paper-line:#D7E6EF;
+  --ink:#15293D;
+  --ink-soft:#3D5468;
+  --blue:#2E6F9E;
+  --blue-deep:#0F3A57;
+  --navy:#0F2236;
+  --navy-text:#CFE8F5;
+  --accent:#FF7A45;
+  --accent-deep:#E15A23;
+  --teal:#2BB673;
+  --plum:#6C4AB6;
+  --white:#FFFFFF;
+  --r-sm:6px;
+  --r-md:10px;
+  --font-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"JetBrains Mono","Fira Code",Consolas,Monaco,monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:
+    linear-gradient(var(--paper-line) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg,var(--paper-line) 1px,transparent 1px) 0 0/40px 40px,
+    var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--blue-deep);letter-spacing:-0.01em;}
+p{color:var(--ink-soft);}
+code,pre{font-family:var(--font-mono);}
+a{color:var(--blue);text-decoration:none;}
+ul{list-style:none;}
+
+/* ============================================================
+   TITLE BLOCK / HEADER
+   ============================================================ */
+.titleblock{
+  background:var(--navy);
+  color:var(--navy-text);
+  padding:38px 5vw 28px;
+  border-bottom:6px solid var(--accent);
+  position:relative;
+  overflow:hidden;
+}
+.titleblock::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px) 0 0/30px 30px,
+    linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px) 0 0/30px 30px;
+  pointer-events:none;
+}
+.tb-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;flex-wrap:wrap;gap:18px;}
+.tb-eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+.tb-title{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:700;color:var(--white);}
+.tb-title em{font-style:normal;color:var(--accent);}
+.tb-sub{margin-top:10px;color:#9FC4DC;max-width:620px;font-size:15px;}
+.tb-meta{font-family:var(--font-mono);font-size:11px;color:#7FA8C2;text-align:right;line-height:1.9;}
+.tb-meta b{color:var(--navy-text);}
+.tb-meta .rule{display:block;width:140px;height:1px;background:#2C4D63;margin:6px 0 6px auto;}
+
+/* ============================================================
+   LAYOUT — SIDEBAR + MAIN
+   ============================================================ */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:0;max-width:1280px;margin:0 auto;align-items:start;}
+.sidebar{
+  position:sticky; top:0;
+  height:100vh;
+  overflow-y:auto;
+  padding:26px 16px 40px;
+  border-right:1px dashed var(--blue);
+  background:rgba(255,255,255,0.5);
+}
+.sidebar-title{font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;color:var(--blue);text-transform:uppercase;margin:0 8px 14px;}
+.sidebar nav a{
+  display:flex; gap:10px; align-items:baseline;
+  padding:8px 8px; border-radius:var(--r-sm);
+  font-size:13.5px; color:var(--ink-soft); font-weight:500;
+}
+.sidebar nav a .n{font-family:var(--font-mono);font-size:11px;color:var(--blue);width:18px;flex:none;}
+.sidebar nav a:hover, .sidebar nav a.active{background:var(--navy);color:#fff;}
+.sidebar nav a.active .n, .sidebar nav a:hover .n{color:var(--accent);}
+.progress-track{height:4px;background:var(--paper-line);border-radius:4px;margin:0 8px 18px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .15s ease;}
+
+main{padding:40px 5vw 80px;min-width:0;}
+
+/* ============================================================
+   SHEET (SECTION) STRUCTURE
+   ============================================================ */
+.sheet{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--paper-line);
+  border-radius:var(--r-md);
+  margin-bottom:46px;
+  box-shadow:0 1px 0 var(--paper-line);
+}
+.sheet::before,.sheet::after{
+  content:""; position:absolute; width:14px; height:14px;
+  border-color:var(--blue); opacity:0.55;
+}
+.sheet::before{top:-1px;left:-1px;border-top:2px solid var(--blue);border-left:2px solid var(--blue);}
+.sheet::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue);}
+.sheet-head{
+  display:flex; align-items:center; gap:18px;
+  padding:22px 28px; border-bottom:1px solid var(--paper-line);
+  background:linear-gradient(180deg,#FAFCFD,#F3F7FA);
+  border-radius:var(--r-md) var(--r-md) 0 0;
+}
+.sheet-num{
+  font-family:var(--font-mono); font-size:13px; color:var(--white);
+  background:var(--blue-deep); padding:10px 12px; border-radius:6px;
+  line-height:1; text-align:center; min-width:38px;
+}
+.sheet-num small{display:block;font-size:9px;opacity:0.7;letter-spacing:0.1em;margin-top:2px;}
+.sheet-head h2{font-size:25px;margin-bottom:3px;}
+.sheet-head .sub{font-size:13px;color:var(--ink-soft);}
+.sheet-body{padding:28px;}
+.sheet-body h3{font-size:17px;margin:26px 0 10px;color:var(--blue-deep);display:flex;align-items:center;gap:8px;}
+.sheet-body h3::before{content:"";width:8px;height:8px;background:var(--accent);border-radius:50%;}
+.sheet-body > h3:first-child{margin-top:0;}
+.sheet-body p{margin-bottom:12px;font-size:15px;}
+
+.def{
+  border-left:3px solid var(--blue); background:#F2F8FB;
+  padding:14px 18px; border-radius:0 var(--r-sm) var(--r-sm) 0; margin-bottom:16px;
+}
+.def p{margin-bottom:0;color:var(--ink);font-size:14.5px;}
+.tip{
+  border-left:3px solid var(--accent); background:#FFF4ED;
+  padding:14px 18px; border-radius:0 var(--r-sm) var(--r-sm) 0; margin:16px 0;
+}
+.tip p{margin-bottom:0;font-size:14px;color:var(--ink);}
+.tip b{color:var(--accent-deep);}
+
+/* tags */
+.tag{display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.05em;padding:3px 9px;border-radius:20px;font-weight:600;text-transform:uppercase;}
+.tag.beginner{background:#E3F8EE;color:#1E8F5A;}
+.tag.intermediate{background:#FFEADD;color:var(--accent-deep);}
+.tag.advanced{background:#EFE6FA;color:var(--plum);}
+.tag-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+
+/* types grid */
+.types-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0 18px;}
+.type-card{
+  border:1px solid var(--paper-line); border-radius:var(--r-sm); padding:14px 16px;
+  background:#FAFDFE;
+}
+.type-card h4{font-size:14px;margin-bottom:5px;color:var(--blue-deep);}
+.type-card p{font-size:12.5px;margin-bottom:0;}
+
+/* demo boxes */
+.demo{
+  border:1px dashed var(--blue); border-radius:var(--r-sm);
+  background:
+    linear-gradient(#E6F1F7 1px,transparent 1px) 0 0/16px 16px,
+    linear-gradient(90deg,#E6F1F7 1px,transparent 1px) 0 0/16px 16px,
+    #FBFEFF;
+  padding:22px; margin-bottom:6px; overflow:auto;
+}
+.demo-label{font-family:var(--font-mono);font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.demo-row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:24px;}
+.demo-row > .demo{flex:1;min-width:240px;}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+@media (max-width:720px){.cols-2{grid-template-columns:1fr;}}
+
+/* code blocks */
+.codeblock{margin-bottom:24px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--navy);}
+.codeblock .bar{
+  background:#0A1A2A;color:#7FA8C2;font-family:var(--font-mono);font-size:11px;
+  padding:7px 14px;display:flex;justify-content:space-between;letter-spacing:0.03em;
+}
+.codeblock .bar .dots span{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;}
+.codeblock pre{
+  background:var(--navy); color:var(--navy-text);
+  padding:16px 18px; font-size:12.6px; line-height:1.6; overflow-x:auto;
+}
+.codeblock .c1{color:#7FA8C2;}
+.codeblock .c2{color:#FF9D6C;}
+.codeblock .c3{color:#7EE6B8;}
+.codeblock .c4{color:#F2D77E;}
+
+.swatch{height:64px;border-radius:8px;display:flex;align-items:flex-end;padding:8px;font-family:var(--font-mono);font-size:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);}
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px;}
+.flex-box{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;}
+.grid-box{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;}
+
+table.compare{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13.5px;}
+table.compare th,table.compare td{border:1px solid var(--paper-line);padding:9px 12px;text-align:left;}
+table.compare th{background:var(--blue-deep);color:#fff;font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;}
+table.compare tr:nth-child(even) td{background:#F7FBFD;}
+
+footer{
+  background:var(--navy); color:#7FA8C2; text-align:center;
+  padding:34px 20px; font-family:var(--font-mono); font-size:12px;
+}
+footer b{color:var(--navy-text);}
+
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px dashed var(--blue);}
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  .sidebar{display:none;}
+  .layout{grid-template-columns:1fr;}
+  main{padding:0 4mm;}
+  .titleblock{padding:22px 8mm;}
+  .sheet{break-inside:avoid; box-shadow:none; margin-bottom:18px;}
+  .sheet-head, .sheet-body h3{break-after:avoid;}
+  .demo, .codeblock, .types-grid, .swatch-grid, .cols-2, .demo-row{break-inside:avoid;}
+  body{background:var(--paper);}
+}
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="tb-row">
+    <div>
+      <div class="tb-eyebrow">Drawing Set · Frontend</div>
+      <h1 class="tb-title">CSS <em>Blueprint</em><br>Roadmap 2026</h1>
+      <p class="tb-sub">A complete set of construction drawings for learning CSS — from the foundation (the box model) up to the finished structure (responsive, production-ready interfaces). Sixteen sheets, each with live-rendered examples and real code.</p>
+    </div>
+    <div class="tb-meta">
+      <span><b>DRAWING NO.</b> CSS-2026-R1</span><span class="rule"></span>
+      <span><b>SHEETS</b> 16 of 16</span><br>
+      <span><b>SCALE</b> 1:1 Beginner-Advanced</span><br>
+      <span><b>REV</b> 2026.06</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="sidebar-title">Drawing Index</p>
+    <nav id="sidebarNav">
+      <a href="#intro"><span class="n">01</span>Introduction to CSS</a>
+      <a href="#fundamentals"><span class="n">02</span>CSS Fundamentals</a>
+      <a href="#box-model"><span class="n">03</span>The Box Model</a>
+      <a href="#typography"><span class="n">04</span>Typography</a>
+      <a href="#positioning"><span class="n">05</span>Positioning</a>
+      <a href="#display"><span class="n">06</span>Display Properties</a>
+      <a href="#flexbox"><span class="n">07</span>Flexbox</a>
+      <a href="#grid"><span class="n">08</span>CSS Grid</a>
+      <a href="#colors-gradients"><span class="n">09</span>Colors &amp; Gradients</a>
+      <a href="#shadows"><span class="n">10</span>Shadows &amp; Glass</a>
+      <a href="#transforms"><span class="n">11</span>Transforms</a>
+      <a href="#transitions"><span class="n">12</span>Transitions</a>
+      <a href="#animations"><span class="n">13</span>Animations</a>
+      <a href="#responsive"><span class="n">14</span>Responsive Design</a>
+      <a href="#modern-css"><span class="n">15</span>Modern CSS &amp; Best Practices</a>
+      <a href="#roadmap"><span class="n">16</span>Final Roadmap 2026</a>
+    </nav>
+  </aside>
+
+  <main id="mainContent">
+
+    <!-- ================= SHEET 01 — INTRODUCTION ================= -->
+    <section class="sheet" id="intro">
+      <div class="sheet-head">
+        <div class="sheet-num">01<small>SHEET</small></div>
+        <div>
+          <h2>Introduction to CSS</h2>
+          <div class="sub">The language that styles the structure HTML builds.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag beginner">Beginner</span></div>
+
+        <h3>What is CSS?</h3>
+        <div class="def"><p><b>CSS (Cascading Style Sheets)</b> is the language used to describe how HTML elements should look — colors, spacing, fonts, layout, and motion. HTML builds the skeleton of a page; CSS is the architectural finish: paint, materials, proportions, and arrangement.</p></div>
+        <p>"Cascading" refers to the rules CSS uses to decide which style wins when several rules target the same element — based on source order, specificity, and importance.</p>
+
+        <h3>Types of CSS</h3>
+        <p>There are three ways to attach CSS to HTML, each suited to a different scale of project.</p>
+        <div class="types-grid">
+          <div class="type-card"><h4>Inline CSS</h4><p>Written directly on an element via the <code>style</code> attribute. Highest specificity, but hard to maintain — avoid for real projects.</p></div>
+          <div class="type-card"><h4>Internal CSS</h4><p>Placed inside a <code>&lt;style&gt;</code> tag in the document <code>&lt;head&gt;</code>. Good for single-page demos and prototypes.</p></div>
+          <div class="type-card"><h4>External CSS</h4><p>A separate <code>.css</code> file linked with <code>&lt;link&gt;</code>. The standard for real projects — cacheable, reusable, and easy to maintain.</p></div>
+        </div>
+
+        <div class="codeblock">
+          <div class="bar"><span>index.html</span><span>html</span></div>
+          <pre><span class="c1">&lt;!-- 1. Inline --&gt;</span>
+&lt;p <span class="c2">style</span>=<span class="c3">"color: teal;"</span>&gt;Hello&lt;/p&gt;
+
+<span class="c1">&lt;!-- 2. Internal --&gt;</span>
+&lt;head&gt;
+  &lt;style&gt;
+    p { <span class="c2">color</span>: <span class="c3">teal</span>; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+<span class="c1">&lt;!-- 3. External (preferred) --&gt;</span>
+&lt;head&gt;
+  &lt;link rel=<span class="c3">"stylesheet"</span> href=<span class="c3">"style.css"</span>&gt;
+&lt;/head&gt;</pre>
+        </div>
+
+        <h3>CSS Syntax</h3>
+        <p>Every CSS rule has the same shape: a <b>selector</b> points at HTML elements, and a block of <b>declarations</b> sets their properties.</p>
+        <div class="demo-row">
+          <div class="demo" style="flex:2;">
+            <div class="demo-label">Anatomy of a rule</div>
+            <div style="font-family:var(--font-mono);font-size:15px;line-height:2.4;">
+              <span style="color:#E15A23;font-weight:700;">.card</span>
+              <span style="color:var(--ink-soft);">{</span><br>
+              &nbsp;&nbsp;<span style="color:#2E6F9E;font-weight:700;">background-color</span><span style="color:var(--ink-soft);">:</span> <span style="color:#1E8F5A;font-weight:700;">white</span><span style="color:var(--ink-soft);">;</span><br>
+              &nbsp;&nbsp;<span style="color:#2E6F9E;font-weight:700;">padding</span><span style="color:var(--ink-soft);">:</span> <span style="color:#1E8F5A;font-weight:700;">16px</span><span style="color:var(--ink-soft);">;</span><br>
+              <span style="color:var(--ink-soft);">}</span>
+            </div>
+          </div>
+          <div class="demo" style="flex:1;">
+            <div class="demo-label">Legend</div>
+            <p style="font-size:12.5px;margin-bottom:6px;"><span style="color:#E15A23;font-weight:700;">Selector</span> — what to style</p>
+            <p style="font-size:12.5px;margin-bottom:6px;"><span style="color:#2E6F9E;font-weight:700;">Property</span> — what to change</p>
+            <p style="font-size:12.5px;margin-bottom:0;"><span style="color:#1E8F5A;font-weight:700;">Value</span> — the setting</p>
+          </div>
+        </div>
+
+        <h3>Selectors</h3>
+        <p>Selectors are how CSS finds the elements it should style. These are the ones used in almost every stylesheet.</p>
+        <table class="compare">
+          <tr><th>Selector</th><th>Example</th><th>Matches</th></tr>
+          <tr><td>Universal</td><td><code>*</code></td><td>Every element on the page</td></tr>
+          <tr><td>Type / Element</td><td><code>p</code></td><td>All <code>&lt;p&gt;</code> elements</td></tr>
+          <tr><td>Class</td><td><code>.card</code></td><td>Any element with <code>class="card"</code></td></tr>
+          <tr><td>ID</td><td><code>#header</code></td><td>The single element with <code>id="header"</code></td></tr>
+          <tr><td>Descendant</td><td><code>nav a</code></td><td>Any <code>&lt;a&gt;</code> inside a <code>&lt;nav&gt;</code></td></tr>
+          <tr><td>Pseudo-class</td><td><code>a:hover</code></td><td>An <code>&lt;a&gt;</code> while the mouse hovers it</td></tr>
+        </table>
+        <div class="tip"><p><b>Specificity tip:</b> an ID beats a class, a class beats an element selector, and inline styles beat all of them. When two rules tie, the one written later in the file wins.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 02 — FUNDAMENTALS ================= -->
+    <section class="sheet" id="fundamentals">
+      <div class="sheet-head">
+        <div class="sheet-num">02<small>SHEET</small></div>
+        <div>
+          <h2>CSS Fundamentals</h2>
+          <div class="sub">Colors, backgrounds, borders, spacing, and the units that measure them.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag beginner">Beginner</span></div>
+
+        <h3>Colors — HEX, RGB, RGBA, HSL</h3>
+        <p>CSS understands several color formats. They all describe the same color space, just with different controls.</p>
+        <div class="swatch-grid">
+          <div class="swatch" style="background:#2E6F9E;">#2E6F9E</div>
+          <div class="swatch" style="background:rgb(255,122,69);">rgb(255,122,69)</div>
+          <div class="swatch" style="background:rgba(108,74,182,0.85);">rgba(...,.85)</div>
+          <div class="swatch" style="background:hsl(152,64%,42%);">hsl(152,64%,42%)</div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>colors.css</span><span>css</span></div>
+          <pre><span class="c4">.hex</span>   { <span class="c2">color</span>: <span class="c3">#2E6F9E</span>; }      <span class="c1">/* hexadecimal */</span>
+<span class="c4">.rgb</span>   { <span class="c2">color</span>: <span class="c3">rgb(255, 122, 69)</span>; }
+<span class="c4">.rgba</span>  { <span class="c2">color</span>: <span class="c3">rgba(108, 74, 182, 0.85)</span>; } <span class="c1">/* + alpha */</span>
+<span class="c4">.hsl</span>   { <span class="c2">color</span>: <span class="c3">hsl(152, 64%, 42%)</span>; } <span class="c1">/* hue, sat, light */</span></pre>
+        </div>
+
+        <h3>Backgrounds</h3>
+        <div class="demo-row">
+          <div class="demo"><div class="demo-label">background-color</div><div style="height:60px;background:#FFEADD;border-radius:6px;"></div></div>
+          <div class="demo"><div class="demo-label">background-image (gradient)</div><div style="height:60px;background:linear-gradient(135deg,#2E6F9E,#6C4AB6);border-radius:6px;"></div></div>
+          <div class="demo"><div class="demo-label">background-repeat: no-repeat</div><div style="height:60px;background:radial-gradient(circle,#FF7A45 30%,transparent 31%) 10px 10px/30px 30px no-repeat,#FBFEFF;border-radius:6px;"></div></div>
+        </div>
+
+        <h3>Borders</h3>
+        <div class="demo-row">
+          <div class="demo"><div class="demo-label">solid</div><div style="height:50px;border:3px solid var(--blue);border-radius:4px;"></div></div>
+          <div class="demo"><div class="demo-label">dashed</div><div style="height:50px;border:3px dashed var(--accent);border-radius:4px;"></div></div>
+          <div class="demo"><div class="demo-label">dotted + radius</div><div style="height:50px;border:3px dotted var(--teal);border-radius:20px;"></div></div>
+        </div>
+
+        <h3>Margins &amp; Padding</h3>
+        <div class="def"><p><b>Margin</b> is the space <i>outside</i> an element's border, pushing other elements away. <b>Padding</b> is the space <i>inside</i> the border, between the border and the content.</p></div>
+        <div class="demo">
+          <div class="demo-label">margin vs padding, visualized</div>
+          <div style="background:#FFE9D6;padding:18px;display:inline-block;border-radius:4px;">
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent-deep);">margin (orange)</span>
+            <div style="background:#D7ECF7;padding:18px;margin-top:8px;border-radius:4px;">
+              <span style="font-family:var(--font-mono);font-size:10px;color:var(--blue);">padding (blue)</span>
+              <div style="background:#fff;padding:14px 22px;margin-top:8px;border:2px solid var(--ink);border-radius:4px;font-family:var(--font-mono);font-size:12px;">content</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Width, Height &amp; Units</h3>
+        <p>Sizes in CSS are written as a number plus a unit. Choosing the right unit is what makes a layout responsive instead of rigid.</p>
+        <div class="types-grid">
+          <div class="type-card"><h4>px</h4><p>Absolute pixels. Predictable, but doesn't scale with the user's settings.</p></div>
+          <div class="type-card"><h4>%</h4><p>Relative to the parent element's size.</p></div>
+          <div class="type-card"><h4>em</h4><p>Relative to the font-size of the current element.</p></div>
+          <div class="type-card"><h4>rem</h4><p>Relative to the root (<code>html</code>) font-size — predictable across nesting.</p></div>
+          <div class="type-card"><h4>vw / vh</h4><p>1% of the viewport's width / height. Great for full-screen sections.</p></div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>units.css</span><span>css</span></div>
+          <pre><span class="c4">.box</span> {
+  <span class="c2">width</span>: <span class="c3">320px</span>;       <span class="c1">/* fixed */</span>
+  <span class="c2">max-width</span>: <span class="c3">90%</span>;     <span class="c1">/* fluid, capped */</span>
+  <span class="c2">padding</span>: <span class="c3">1.5rem</span>;    <span class="c1">/* scales with root font-size */</span>
+  <span class="c2">min-height</span>: <span class="c3">40vh</span>;   <span class="c1">/* 40% of viewport height */</span>
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 03 — BOX MODEL ================= -->
+    <section class="sheet" id="box-model">
+      <div class="sheet-head">
+        <div class="sheet-num">03<small>SHEET</small></div>
+        <div>
+          <h2>The CSS Box Model</h2>
+          <div class="sub">Every element on a page is a rectangular box. This is its cross-section.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag beginner">Beginner</span></div>
+        <div class="def"><p>Every HTML element is rendered as a box made of four layers, from the inside out: <b>content</b>, <b>padding</b>, <b>border</b>, and <b>margin</b>. Understanding this cross-section explains almost every spacing bug you'll ever debug.</p></div>
+
+        <h3>The Four Layers</h3>
+        <div class="demo">
+          <div class="demo-label">Cross-section diagram</div>
+          <div style="background:#FFE4D1;padding:26px;border-radius:6px;position:relative;">
+            <span style="position:absolute;top:6px;left:10px;font-family:var(--font-mono);font-size:10px;color:var(--accent-deep);font-weight:600;">MARGIN</span>
+            <div style="background:#FFC79A;padding:22px;border-radius:6px;position:relative;">
+              <span style="position:absolute;top:6px;left:10px;font-family:var(--font-mono);font-size:10px;color:#8a4a12;font-weight:600;">BORDER</span>
+              <div style="background:#D7ECF7;padding:22px;border:6px solid #2E6F9E;border-radius:4px;position:relative;margin-top:6px;">
+                <span style="position:absolute;top:6px;left:10px;font-family:var(--font-mono);font-size:10px;color:var(--blue);font-weight:600;">PADDING</span>
+                <div style="background:#fff;padding:24px;text-align:center;border:1px dashed var(--ink);font-family:var(--font-mono);font-size:13px;margin-top:6px;border-radius:2px;">CONTENT<br><span style="font-size:10px;color:var(--ink-soft);">width × height</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="types-grid">
+          <div class="type-card"><h4>Content</h4><p>The actual text, image, or child elements. Sized with <code>width</code> / <code>height</code>.</p></div>
+          <div class="type-card"><h4>Padding</h4><p>Transparent cushion between content and border. Background color shows through it.</p></div>
+          <div class="type-card"><h4>Border</h4><p>A visible (or invisible) line wrapping the padding.</p></div>
+          <div class="type-card"><h4>Margin</h4><p>Transparent space outside the border, separating this box from its neighbors.</p></div>
+        </div>
+
+        <h3>box-sizing — the property that changes everything</h3>
+        <p>By default, <code>width</code> only sets the <i>content</i> box — padding and border are added on top, making the element bigger than the width you wrote. <code>box-sizing: border-box</code> fixes this by making <code>width</code> include padding and border.</p>
+        <div class="cols-2">
+          <div class="demo">
+            <div class="demo-label">content-box (default) — total width = 252px</div>
+            <div style="width:200px;padding:20px;border:6px solid var(--accent);background:#FFF4ED;box-sizing:content-box;font-family:var(--font-mono);font-size:11px;">width:200px</div>
+          </div>
+          <div class="demo">
+            <div class="demo-label">border-box — total width = 200px (exact)</div>
+            <div style="width:200px;padding:20px;border:6px solid var(--teal);background:#E3F8EE;box-sizing:border-box;font-family:var(--font-mono);font-size:11px;">width:200px</div>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>reset.css</span><span>css</span></div>
+          <pre><span class="c1">/* The single most common line in any stylesheet */</span>
+<span class="c4">*</span> {
+  <span class="c2">box-sizing</span>: <span class="c3">border-box</span>;
+}</pre>
+        </div>
+        <div class="tip"><p><b>Practical rule:</b> set <code>box-sizing: border-box</code> globally on day one of every project. It makes padding and borders predictable, and is the first line of almost every modern CSS reset.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 04 — TYPOGRAPHY ================= -->
+    <section class="sheet" id="typography">
+      <div class="sheet-head">
+        <div class="sheet-num">04<small>SHEET</small></div>
+        <div>
+          <h2>CSS Typography</h2>
+          <div class="sub">Fonts, text styling, and the rhythm of readable text.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag beginner">Beginner</span></div>
+
+        <h3>Fonts &amp; font-family</h3>
+        <div class="def"><p>The <code>font-family</code> property accepts a fallback <i>stack</i> — the browser uses the first font it has installed, falling back down the list. Always end the stack with a generic family like <code>sans-serif</code>.</p></div>
+        <div class="demo-row">
+          <div class="demo"><div class="demo-label">font-family: serif</div><p style="font-family:Georgia,serif;font-size:18px;margin:0;">The quick brown fox</p></div>
+          <div class="demo"><div class="demo-label">font-family: sans-serif</div><p style="font-family:Arial,sans-serif;font-size:18px;margin:0;">The quick brown fox</p></div>
+          <div class="demo"><div class="demo-label">font-family: monospace</div><p style="font-family:monospace;font-size:18px;margin:0;">The quick brown fox</p></div>
+        </div>
+
+        <h3>Google Fonts</h3>
+        <p>Google Fonts are loaded with a <code>&lt;link&gt;</code> tag (or <code>@import</code>) before they're referenced in CSS — this is exactly how the headings on this page load "Space Grotesk".</p>
+        <div class="codeblock">
+          <div class="bar"><span>head.html + style.css</span><span>html/css</span></div>
+          <pre><span class="c1">&lt;!-- in &lt;head&gt; --&gt;</span>
+&lt;link rel=<span class="c3">"preconnect"</span> href=<span class="c3">"https://fonts.googleapis.com"</span>&gt;
+&lt;link href=<span class="c3">"https://fonts.googleapis.com/css2?family=Space+Grotesk"</span> rel=<span class="c3">"stylesheet"</span>&gt;
+
+<span class="c1">/* in CSS */</span>
+<span class="c4">h1</span> { <span class="c2">font-family</span>: <span class="c3">'Space Grotesk', sans-serif</span>; }</pre>
+        </div>
+
+        <h3>Text Styling</h3>
+        <div class="swatch-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+          <div class="demo" style="padding:14px;"><p style="font-weight:700;margin:0;">font-weight: 700</p></div>
+          <div class="demo" style="padding:14px;"><p style="font-style:italic;margin:0;">font-style: italic</p></div>
+          <div class="demo" style="padding:14px;"><p style="text-transform:uppercase;margin:0;">text-transform</p></div>
+          <div class="demo" style="padding:14px;"><p style="text-decoration:underline wavy var(--accent);margin:0;">text-decoration</p></div>
+          <div class="demo" style="padding:14px;"><p style="text-align:center;margin:0;">text-align: center</p></div>
+        </div>
+
+        <h3>Line Height &amp; Letter Spacing</h3>
+        <div class="cols-2">
+          <div class="demo">
+            <div class="demo-label">line-height: 1.1 (tight)</div>
+            <p style="line-height:1.1;font-size:13.5px;margin:0;">Good typography is invisible. Tight line-height works for headlines but hurts long paragraphs.</p>
+          </div>
+          <div class="demo">
+            <div class="demo-label">line-height: 1.8 (relaxed)</div>
+            <p style="line-height:1.8;font-size:13.5px;margin:0;">Good typography is invisible. Relaxed line-height improves readability for body copy.</p>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-label">letter-spacing</div>
+          <p style="letter-spacing:0.25em;text-transform:uppercase;font-size:12px;color:var(--blue);font-weight:600;margin:0;">tracked-out heading text</p>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>typography.css</span><span>css</span></div>
+          <pre><span class="c4">body</span> {
+  <span class="c2">font-family</span>: <span class="c3">'Inter', sans-serif</span>;
+  <span class="c2">font-size</span>: <span class="c3">16px</span>;
+  <span class="c2">line-height</span>: <span class="c3">1.6</span>;
+}
+<span class="c4">.eyebrow</span> {
+  <span class="c2">text-transform</span>: <span class="c3">uppercase</span>;
+  <span class="c2">letter-spacing</span>: <span class="c3">0.15em</span>;
+  <span class="c2">font-size</span>: <span class="c3">0.75rem</span>;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 05 — POSITIONING ================= -->
+    <section class="sheet" id="positioning">
+      <div class="sheet-head">
+        <div class="sheet-num">05<small>SHEET</small></div>
+        <div>
+          <h2>CSS Positioning</h2>
+          <div class="sub">Five values that control exactly where a box sits on the page.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p>The <code>position</code> property decides whether an element flows normally with the page, or is pulled out and placed using <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p></div>
+
+        <div class="types-grid">
+          <div class="type-card"><h4>static</h4><p>The default. Follows normal document flow; offsets are ignored.</p></div>
+          <div class="type-card"><h4>relative</h4><p>Stays in flow, but offsets shift it from its <i>own</i> original spot. Also creates a positioning context for children.</p></div>
+          <div class="type-card"><h4>absolute</h4><p>Removed from flow; positioned relative to the nearest positioned ancestor.</p></div>
+          <div class="type-card"><h4>fixed</h4><p>Removed from flow; positioned relative to the browser viewport — stays put while scrolling.</p></div>
+          <div class="type-card"><h4>sticky</h4><p>Acts relative until a scroll threshold, then "sticks" like fixed within its parent.</p></div>
+        </div>
+
+        <h3>Visual comparison</h3>
+        <div class="demo">
+          <div class="demo-label">relative + absolute child</div>
+          <div style="position:relative;height:120px;background:#D7ECF7;border-radius:6px;border:1px solid var(--blue);">
+            <div style="position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);font-size:11px;">position: absolute<br>top:10px; right:10px;</div>
+            <div style="position:relative;top:30px;left:20px;display:inline-block;background:var(--blue);color:#fff;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);font-size:11px;">position: relative<br>top:30px; left:20px;</div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-label">sticky — stays pinned to the top of its scroll container while you scroll past it</div>
+          <div style="height:130px;overflow-y:auto;border:1px solid var(--blue);border-radius:6px;background:#fff;">
+            <div style="position:sticky;top:0;background:var(--navy);color:#fff;padding:8px 12px;font-family:var(--font-mono);font-size:11px;">position: sticky; top: 0;</div>
+            <div style="padding:12px;font-size:12.5px;color:var(--ink-soft);">Scroll this box ↓ — the sticky header above stays fixed at the top until its parent container ends. This pattern is used for table headers and section navigation.<br><br>More content below to enable scrolling…<br><br>Even more content to make this box scrollable so the sticky behavior is visible in a small demo area.</div>
+          </div>
+        </div>
+
+        <h3>z-index — stacking order</h3>
+        <p>When positioned elements overlap, <code>z-index</code> decides which one sits on top. Higher numbers stack above lower numbers — but only among elements that are positioned (not <code>static</code>).</p>
+        <div class="demo">
+          <div class="demo-label">z-index stacking</div>
+          <div style="position:relative;height:90px;">
+            <div style="position:absolute;top:10px;left:10px;width:90px;height:60px;background:var(--blue);border-radius:6px;z-index:1;color:#fff;font-family:var(--font-mono);font-size:10px;display:flex;align-items:center;justify-content:center;">z-index:1</div>
+            <div style="position:absolute;top:25px;left:55px;width:90px;height:60px;background:var(--accent);border-radius:6px;z-index:3;color:#fff;font-family:var(--font-mono);font-size:10px;display:flex;align-items:center;justify-content:center;">z-index:3</div>
+            <div style="position:absolute;top:40px;left:100px;width:90px;height:60px;background:var(--teal);border-radius:6px;z-index:2;color:#fff;font-family:var(--font-mono);font-size:10px;display:flex;align-items:center;justify-content:center;">z-index:2</div>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>position.css</span><span>css</span></div>
+          <pre><span class="c4">.navbar</span> { <span class="c2">position</span>: <span class="c3">fixed</span>; <span class="c2">top</span>: <span class="c3">0</span>; <span class="c2">left</span>: <span class="c3">0</span>; <span class="c2">width</span>: <span class="c3">100%</span>; <span class="c2">z-index</span>: <span class="c3">100</span>; }
+<span class="c4">.table-head</span> { <span class="c2">position</span>: <span class="c3">sticky</span>; <span class="c2">top</span>: <span class="c3">0</span>; }
+<span class="c4">.badge</span> { <span class="c2">position</span>: <span class="c3">absolute</span>; <span class="c2">top</span>: <span class="c3">-8px</span>; <span class="c2">right</span>: <span class="c3">-8px</span>; }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 06 — DISPLAY ================= -->
+    <section class="sheet" id="display">
+      <div class="sheet-head">
+        <div class="sheet-num">06<small>SHEET</small></div>
+        <div>
+          <h2>CSS Display Properties</h2>
+          <div class="sub">How an element behaves inside the document flow.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag beginner">Beginner</span></div>
+        <div class="def"><p>The <code>display</code> property is the single biggest switch in CSS — it decides whether an element starts a new line, sits inline with text, or disappears entirely.</p></div>
+
+        <div class="types-grid">
+          <div class="type-card"><h4>block</h4><p>Takes the full available width and starts on a new line. <code>div</code>, <code>p</code>, <code>section</code>.</p></div>
+          <div class="type-card"><h4>inline</h4><p>Flows with surrounding text; width/height are ignored. <code>span</code>, <code>a</code>, <code>strong</code>.</p></div>
+          <div class="type-card"><h4>inline-block</h4><p>Flows inline like text, but accepts width, height, padding like a block.</p></div>
+          <div class="type-card"><h4>none</h4><p>Removed entirely — takes up no space, as if it doesn't exist.</p></div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-label">block — each box claims the full row</div>
+          <div style="background:var(--blue);color:#fff;padding:8px;border-radius:4px;margin-bottom:4px;font-family:var(--font-mono);font-size:11px;">display: block</div>
+          <div style="background:var(--blue);color:#fff;padding:8px;border-radius:4px;font-family:var(--font-mono);font-size:11px;">display: block</div>
+        </div>
+        <div class="demo">
+          <div class="demo-label">inline vs inline-block — sitting side by side</div>
+          <span style="background:var(--accent);color:#fff;padding:4px 4px;border-radius:4px;font-family:var(--font-mono);font-size:11px;">display:inline (no padding box)</span>
+          <span style="display:inline-block;background:var(--teal);color:#fff;padding:8px 12px;border-radius:4px;font-family:var(--font-mono);font-size:11px;">display:inline-block (padding works)</span>
+        </div>
+        <div class="demo">
+          <div class="demo-label">display: none — the second box is fully removed from layout</div>
+          <span style="background:var(--blue);color:#fff;padding:8px 12px;border-radius:4px;font-family:var(--font-mono);font-size:11px;">visible box</span>
+          <span style="display:none;background:red;padding:8px;">hidden box</span>
+          <span style="background:var(--blue);color:#fff;padding:8px 12px;border-radius:4px;font-family:var(--font-mono);font-size:11px;">next box (no gap left behind)</span>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>display.css</span><span>css</span></div>
+          <pre><span class="c4">.alert</span>      { <span class="c2">display</span>: <span class="c3">block</span>; }
+<span class="c4">.highlight</span>  { <span class="c2">display</span>: <span class="c3">inline</span>; }
+<span class="c4">.chip</span>       { <span class="c2">display</span>: <span class="c3">inline-block</span>; <span class="c2">padding</span>: <span class="c3">4px 10px</span>; }
+<span class="c4">.is-hidden</span>  { <span class="c2">display</span>: <span class="c3">none</span>; }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 07 — FLEXBOX ================= -->
+    <section class="sheet" id="flexbox">
+      <div class="sheet-head">
+        <div class="sheet-num">07<small>SHEET</small></div>
+        <div>
+          <h2>Flexbox — Complete Guide</h2>
+          <div class="sub">A one-dimensional layout system for rows or columns.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p>Turn any element into a <b>flex container</b> with <code>display: flex</code>. Its direct children — the <b>flex items</b> — automatically line up in a row, and a handful of properties control how they're spaced, aligned, and sized.</p></div>
+
+        <h3>flex-direction</h3>
+        <div class="cols-2">
+          <div class="demo">
+            <div class="demo-label">flex-direction: row (default)</div>
+            <div style="display:flex;gap:8px;">
+              <div class="flex-box" style="width:60px;height:50px;">1</div>
+              <div class="flex-box" style="width:60px;height:50px;">2</div>
+              <div class="flex-box" style="width:60px;height:50px;">3</div>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="demo-label">flex-direction: column</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="flex-box" style="width:100%;height:36px;">1</div>
+              <div class="flex-box" style="width:100%;height:36px;">2</div>
+              <div class="flex-box" style="width:100%;height:36px;">3</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>justify-content — alignment along the main axis</h3>
+        <div class="demo"><div class="demo-label">justify-content: space-between</div>
+          <div style="display:flex;justify-content:space-between;">
+            <div class="flex-box" style="width:54px;height:44px;">A</div><div class="flex-box" style="width:54px;height:44px;">B</div><div class="flex-box" style="width:54px;height:44px;">C</div>
+          </div>
+        </div>
+        <div class="demo"><div class="demo-label">justify-content: center</div>
+          <div style="display:flex;justify-content:center;gap:10px;">
+            <div class="flex-box" style="width:54px;height:44px;">A</div><div class="flex-box" style="width:54px;height:44px;">B</div><div class="flex-box" style="width:54px;height:44px;">C</div>
+          </div>
+        </div>
+
+        <h3>align-items — alignment along the cross axis</h3>
+        <div class="demo"><div class="demo-label">align-items: center (container height 110px)</div>
+          <div style="display:flex;align-items:center;gap:10px;height:110px;background:#fff;">
+            <div class="flex-box" style="width:54px;height:36px;">sm</div><div class="flex-box" style="width:54px;height:64px;">tall</div><div class="flex-box" style="width:54px;height:48px;">md</div>
+          </div>
+        </div>
+
+        <h3>flex-wrap &amp; gap</h3>
+        <div class="demo">
+          <div class="demo-label">flex-wrap: wrap + gap: 10px (shrink the window to see items wrap)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <div class="flex-box" style="width:90px;height:44px;">1</div><div class="flex-box" style="width:90px;height:44px;">2</div>
+            <div class="flex-box" style="width:90px;height:44px;">3</div><div class="flex-box" style="width:90px;height:44px;">4</div>
+            <div class="flex-box" style="width:90px;height:44px;">5</div>
+          </div>
+        </div>
+
+        <h3>Real-world layout: a card footer</h3>
+        <div class="demo">
+          <div class="demo-label">Common pattern — logo left, actions right</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--paper-line);border-radius:8px;padding:12px 16px;">
+            <span style="font-weight:700;color:var(--blue-deep);font-family:var(--font-mono);font-size:13px;">NovaCart</span>
+            <div style="display:flex;gap:8px;">
+              <span style="background:var(--paper);border:1px solid var(--paper-line);padding:6px 12px;border-radius:6px;font-size:12px;">Cancel</span>
+              <span style="background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;">Add to Cart</span>
+            </div>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>flexbox.css</span><span>css</span></div>
+          <pre><span class="c4">.card-footer</span> {
+  <span class="c2">display</span>: <span class="c3">flex</span>;
+  <span class="c2">flex-direction</span>: <span class="c3">row</span>;
+  <span class="c2">justify-content</span>: <span class="c3">space-between</span>;
+  <span class="c2">align-items</span>: <span class="c3">center</span>;
+  <span class="c2">flex-wrap</span>: <span class="c3">wrap</span>;
+  <span class="c2">gap</span>: <span class="c3">8px</span>;
+}</pre>
+        </div>
+        <div class="tip"><p><b>Mental model:</b> flexbox is for one direction at a time — a single row or a single column. The moment you need rows <i>and</i> columns to line up together, reach for Grid (next sheet).</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 08 — CSS GRID ================= -->
+    <section class="sheet" id="grid">
+      <div class="sheet-head">
+        <div class="sheet-num">08<small>SHEET</small></div>
+        <div>
+          <h2>CSS Grid — Complete Guide</h2>
+          <div class="sub">A two-dimensional layout system — rows and columns at once.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p><code>display: grid</code> turns an element into a <b>grid container</b>. Its children snap into a defined set of <code>grid-template-columns</code> and <code>grid-template-rows</code>, instead of flowing one after another.</p></div>
+
+        <h3>Grid Container &amp; Columns</h3>
+        <div class="demo">
+          <div class="demo-label">grid-template-columns: repeat(3, 1fr); gap: 10px;</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div class="grid-box" style="height:50px;">1</div><div class="grid-box" style="height:50px;">2</div><div class="grid-box" style="height:50px;">3</div>
+            <div class="grid-box" style="height:50px;">4</div><div class="grid-box" style="height:50px;">5</div><div class="grid-box" style="height:50px;">6</div>
+          </div>
+        </div>
+
+        <h3>Uneven columns &amp; rows</h3>
+        <div class="demo">
+          <div class="demo-label">grid-template-columns: 2fr 1fr 1fr;</div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;">
+            <div class="grid-box" style="height:46px;background:var(--accent);">2fr</div>
+            <div class="grid-box" style="height:46px;">1fr</div>
+            <div class="grid-box" style="height:46px;">1fr</div>
+          </div>
+        </div>
+
+        <h3>Grid Items spanning columns</h3>
+        <div class="demo">
+          <div class="demo-label">grid-column: span 2 — a "hero" item taking two columns</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div class="grid-box" style="grid-column:span 2;height:50px;background:var(--plum);">span 2</div>
+            <div class="grid-box" style="height:50px;">1</div>
+            <div class="grid-box" style="height:50px;">1</div>
+            <div class="grid-box" style="height:50px;">1</div>
+          </div>
+        </div>
+
+        <h3>Responsive Grid — auto-fit + minmax</h3>
+        <p>This single line is the most useful pattern in Grid: it creates as many columns as fit, each at least 120px, growing to share the leftover space — no media query required.</p>
+        <div class="demo">
+          <div class="demo-label">grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">
+            <div class="grid-box" style="height:46px;">A</div><div class="grid-box" style="height:46px;">B</div>
+            <div class="grid-box" style="height:46px;">C</div><div class="grid-box" style="height:46px;">D</div>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>grid.css</span><span>css</span></div>
+          <pre><span class="c4">.product-grid</span> {
+  <span class="c2">display</span>: <span class="c3">grid</span>;
+  <span class="c2">grid-template-columns</span>: <span class="c3">repeat(auto-fit, minmax(220px, 1fr))</span>;
+  <span class="c2">gap</span>: <span class="c3">20px</span>;
+}
+<span class="c4">.product-grid .featured</span> {
+  <span class="c2">grid-column</span>: <span class="c3">span 2</span>;
+  <span class="c2">grid-row</span>: <span class="c3">span 2</span>;
+}</pre>
+        </div>
+        <table class="compare">
+          <tr><th>Use Flexbox when…</th><th>Use Grid when…</th></tr>
+          <tr><td>Aligning items in a single row or column</td><td>Laying out a full page or card grid in rows <i>and</i> columns</td></tr>
+          <tr><td>Content size should drive layout</td><td>You want explicit, named tracks the content drops into</td></tr>
+          <tr><td>Navbars, button groups, card footers</td><td>Page shells, dashboards, image galleries</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 09 — COLORS & GRADIENTS ================= -->
+    <section class="sheet" id="colors-gradients">
+      <div class="sheet-head">
+        <div class="sheet-num">09<small>SHEET</small></div>
+        <div>
+          <h2>CSS Colors &amp; Gradients</h2>
+          <div class="sub">Blending colors, and the principles behind palettes that don't look generated.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+
+        <h3>Linear Gradients</h3>
+        <div class="swatch-grid">
+          <div class="swatch" style="background:linear-gradient(90deg,#2E6F9E,#6C4AB6);">90deg</div>
+          <div class="swatch" style="background:linear-gradient(135deg,#FF7A45,#E15A23);">135deg</div>
+          <div class="swatch" style="background:linear-gradient(to top,#0F2236,#2E6F9E);">to top</div>
+          <div class="swatch" style="background:linear-gradient(90deg,#2BB673,#2E6F9E,#6C4AB6);">3 stops</div>
+        </div>
+
+        <h3>Radial Gradients</h3>
+        <div class="swatch-grid">
+          <div class="swatch" style="background:radial-gradient(circle,#FF7A45,#0F2236);">circle</div>
+          <div class="swatch" style="background:radial-gradient(circle at top left,#2BB673,#0F3A57);">offset center</div>
+          <div class="swatch" style="background:radial-gradient(ellipse,#6C4AB6,#15293D);">ellipse</div>
+          <div class="swatch" style="background:conic-gradient(from 0deg,#2E6F9E,#6C4AB6,#FF7A45,#2E6F9E);">conic</div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>gradients.css</span><span>css</span></div>
+          <pre><span class="c4">.banner</span> { <span class="c2">background</span>: <span class="c3">linear-gradient(135deg, #2E6F9E, #6C4AB6)</span>; }
+<span class="c4">.spotlight</span> { <span class="c2">background</span>: <span class="c3">radial-gradient(circle at top left, #FF7A45, #0F2236)</span>; }
+<span class="c4">.wheel</span> { <span class="c2">background</span>: <span class="c3">conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red)</span>; }</pre>
+        </div>
+
+        <h3>Modern Color Palettes &amp; UI Design Principles</h3>
+        <p>A palette that reads as "designed" rather than "default" usually follows a simple structure:</p>
+        <div class="types-grid">
+          <div class="type-card"><h4>Ink</h4><p>One dark neutral for text. Avoid pure black (#000) — a deep navy or charcoal feels softer.</p></div>
+          <div class="type-card"><h4>Surface</h4><p>One or two near-white or near-dark backgrounds the content sits on.</p></div>
+          <div class="type-card"><h4>Primary</h4><p>The brand color — used for links, primary buttons, focus states.</p></div>
+          <div class="type-card"><h4>Accent</h4><p>One bold color used sparingly to draw the eye to the single most important action.</p></div>
+        </div>
+        <div class="tip"><p><b>Rule of thumb:</b> 60% neutral, 30% a supporting tone, 10% accent. If everything is colorful, nothing stands out.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 10 — SHADOWS ================= -->
+    <section class="sheet" id="shadows">
+      <div class="sheet-head">
+        <div class="sheet-num">10<small>SHEET</small></div>
+        <div>
+          <h2>CSS Shadows</h2>
+          <div class="sub">Depth, elevation, and the glassmorphism look.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+
+        <h3>Box Shadow</h3>
+        <p><code>box-shadow: offset-x offset-y blur spread color;</code> — adjust blur for softness and spread to grow the shadow's edge.</p>
+        <div class="swatch-grid">
+          <div style="height:64px;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(15,34,54,0.18);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);">subtle</div>
+          <div style="height:64px;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(15,34,54,0.28);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);">elevated</div>
+          <div style="height:64px;background:#fff;border-radius:8px;box-shadow:0 0 0 4px rgba(255,122,69,0.35);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);">spread / focus-ring</div>
+          <div style="height:64px;background:#fff;border-radius:8px;box-shadow:inset 0 0 0 3px var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);">inset</div>
+        </div>
+
+        <h3>Text Shadow</h3>
+        <div class="demo">
+          <div class="demo-label">text-shadow: 2px 2px 4px rgba(0,0,0,.3)</div>
+          <p style="font-size:26px;font-weight:700;color:var(--blue-deep);text-shadow:2px 2px 4px rgba(0,0,0,.3);margin:0;">Elevated Heading</p>
+        </div>
+
+        <h3>Glassmorphism Effect</h3>
+        <p>Glassmorphism combines transparency, a background blur, and a thin light border to mimic frosted glass over a colorful backdrop.</p>
+        <div class="demo" style="background:linear-gradient(135deg,#2E6F9E,#6C4AB6,#FF7A45);padding:30px;">
+          <div style="background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.35);border-radius:14px;padding:20px;color:#fff;max-width:280px;">
+            <strong style="font-family:var(--font-mono);font-size:12px;">Glass Card</strong>
+            <p style="color:#fff;opacity:.9;font-size:12.5px;margin-top:6px;">backdrop-filter: blur(12px) over a vivid gradient background.</p>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>glass.css</span><span>css</span></div>
+          <pre><span class="c4">.glass-card</span> {
+  <span class="c2">background</span>: <span class="c3">rgba(255, 255, 255, 0.18)</span>;
+  <span class="c2">backdrop-filter</span>: <span class="c3">blur(12px)</span>;
+  <span class="c2">border</span>: <span class="c3">1px solid rgba(255, 255, 255, 0.35)</span>;
+  <span class="c2">border-radius</span>: <span class="c3">14px</span>;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 11 — TRANSFORMS ================= -->
+    <section class="sheet" id="transforms">
+      <div class="sheet-head">
+        <div class="sheet-num">11<small>SHEET</small></div>
+        <div>
+          <h2>CSS Transformations</h2>
+          <div class="sub">Moving, spinning, scaling, and skewing — without affecting layout.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p>The <code>transform</code> property visually changes a box's position or shape without disturbing the page's layout flow — making it the foundation of almost every hover and animation effect.</p></div>
+
+        <div class="swatch-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+          <div class="demo" style="text-align:center;padding-top:34px;padding-bottom:34px;">
+            <div style="display:inline-block;width:54px;height:54px;background:var(--blue);border-radius:8px;transform:translate(12px,-8px);"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">translate(12px,-8px)</div>
+          </div>
+          <div class="demo" style="text-align:center;padding-top:34px;padding-bottom:34px;">
+            <div style="display:inline-block;width:54px;height:54px;background:var(--accent);border-radius:8px;transform:rotate(25deg);"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">rotate(25deg)</div>
+          </div>
+          <div class="demo" style="text-align:center;padding-top:34px;padding-bottom:34px;">
+            <div style="display:inline-block;width:54px;height:54px;background:var(--teal);border-radius:8px;transform:scale(1.35);"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">scale(1.35)</div>
+          </div>
+          <div class="demo" style="text-align:center;padding-top:34px;padding-bottom:34px;">
+            <div style="display:inline-block;width:54px;height:54px;background:var(--plum);border-radius:8px;transform:skew(-12deg,4deg);"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">skew(-12deg,4deg)</div>
+          </div>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span>transform.css</span><span>css</span></div>
+          <pre><span class="c4">.move</span>   { <span class="c2">transform</span>: <span class="c3">translate(12px, -8px)</span>; }
+<span class="c4">.spin</span>   { <span class="c2">transform</span>: <span class="c3">rotate(25deg)</span>; }
+<span class="c4">.grow</span>   { <span class="c2">transform</span>: <span class="c3">scale(1.35)</span>; }
+<span class="c4">.lean</span>   { <span class="c2">transform</span>: <span class="c3">skew(-12deg, 4deg)</span>; }
+<span class="c4">.combo</span>  { <span class="c2">transform</span>: <span class="c3">translateY(-4px) scale(1.05)</span>; } <span class="c1">/* stack multiple */</span></pre>
+        </div>
+        <div class="tip"><p><b>Performance tip:</b> animating <code>transform</code> and <code>opacity</code> is handled by the GPU, so it stays smooth. Animating <code>width</code>, <code>top</code>, or <code>margin</code> forces the browser to recalculate layout on every frame.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 12 — TRANSITIONS ================= -->
+    <section class="sheet" id="transitions">
+      <div class="sheet-head">
+        <div class="sheet-num">12<small>SHEET</small></div>
+        <div>
+          <h2>CSS Transitions</h2>
+          <div class="sub">Smoothly animating a property change — hover and hover off.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p><code>transition</code> tells the browser to animate a property's change over time, instead of jumping instantly. It needs a <b>property</b>, a <b>duration</b>, and optionally a <b>timing function</b> and <b>delay</b>.</p></div>
+
+        <h3>Hover Effects — try them live in your browser</h3>
+        <div class="swatch-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+          <div style="text-align:center;">
+            <button style="width:100%;padding:14px;border:none;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;transition:transform 0.25s ease, box-shadow 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 18px rgba(46,111,158,0.35)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">Lift on hover</button>
+          </div>
+          <div style="text-align:center;">
+            <button style="width:100%;padding:14px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:background 0.3s ease;" onmouseover="this.style.background='#E15A23'" onmouseout="this.style.background='var(--accent)'">Color fade</button>
+          </div>
+          <div style="text-align:center;">
+            <button style="width:100%;padding:14px;border:none;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;transition:transform 0.35s cubic-bezier(.34,1.56,.64,1);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">Bouncy scale</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-soft);">(In a printed PDF these buttons appear static — open the HTML file in a browser to feel the hover motion.)</p>
+        <div class="codeblock">
+          <div class="bar"><span>transitions.css</span><span>css</span></div>
+          <pre><span class="c4">.btn</span> {
+  <span class="c2">transition</span>: <span class="c3">transform 0.25s ease, box-shadow 0.25s ease</span>;
+}
+<span class="c4">.btn:hover</span> {
+  <span class="c2">transform</span>: <span class="c3">translateY(-4px)</span>;
+  <span class="c2">box-shadow</span>: <span class="c3">0 10px 18px rgba(46,111,158,0.35)</span>;
+}</pre>
+        </div>
+
+        <h3>Timing Functions</h3>
+        <table class="compare">
+          <tr><th>Function</th><th>Feel</th></tr>
+          <tr><td><code>ease</code></td><td>Default — gentle start and end (most common choice)</td></tr>
+          <tr><td><code>linear</code></td><td>Constant speed — robotic, good for spinners</td></tr>
+          <tr><td><code>ease-in-out</code></td><td>Slow → fast → slow, symmetrical</td></tr>
+          <tr><td><code>cubic-bezier(...)</code></td><td>Fully custom curve — used for "bouncy" or "snappy" feel</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 13 — ANIMATIONS ================= -->
+    <section class="sheet" id="animations">
+      <div class="sheet-head">
+        <div class="sheet-num">13<small>SHEET</small></div>
+        <div>
+          <h2>CSS Animations</h2>
+          <div class="sub">Multi-step motion with @keyframes — beyond a simple A-to-B transition.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag advanced">Advanced</span></div>
+        <div class="def"><p>While <code>transition</code> only animates between two states, <code>@keyframes</code> defines a named sequence of styles at any percentage of the timeline, which an element then plays via the <code>animation</code> property.</p></div>
+
+        <h3>@keyframes &amp; Loading Animations</h3>
+        <div class="swatch-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+          <div class="demo" style="text-align:center;">
+            <div style="display:inline-block;width:36px;height:36px;border:4px solid #D7ECF7;border-top-color:var(--blue);border-radius:50%;animation:spin 0.9s linear infinite;"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">Spinner</div>
+          </div>
+          <div class="demo" style="text-align:center;">
+            <div style="display:flex;gap:6px;justify-content:center;">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:bounce 1s ease-in-out infinite;"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:bounce 1s ease-in-out 0.15s infinite;"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:bounce 1s ease-in-out 0.3s infinite;"></span>
+            </div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">Bouncing dots</div>
+          </div>
+          <div class="demo" style="text-align:center;">
+            <div style="display:inline-block;width:80px;height:14px;border-radius:7px;background:linear-gradient(90deg,#E6F1F7 25%,#fff 50%,#E6F1F7 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;"></div>
+            <div class="demo-label" style="margin-top:10px;margin-bottom:0;">Skeleton shimmer</div>
+          </div>
+        </div>
+
+        <h3>Button Animation</h3>
+        <div class="demo" style="text-align:center;">
+          <button style="padding:12px 26px;border:none;border-radius:30px;background:var(--navy);color:#fff;font-weight:600;animation:pulse 2s ease-in-out infinite;">Pulsing CTA</button>
+        </div>
+
+        <div class="codeblock">
+          <div class="bar"><span>animations.css</span><span>css</span></div>
+          <pre><span class="c1">@keyframes</span> <span class="c4">spin</span> {
+  <span class="c3">from</span> { <span class="c2">transform</span>: <span class="c3">rotate(0deg)</span>; }
+  <span class="c3">to</span>   { <span class="c2">transform</span>: <span class="c3">rotate(360deg)</span>; }
+}
+<span class="c4">.spinner</span> {
+  <span class="c2">animation</span>: <span class="c3">spin 0.9s linear infinite</span>;
+  <span class="c1">/* name | duration | timing-function | iteration-count */</span>
+}
+
+<span class="c1">@keyframes</span> <span class="c4">pulse</span> {
+  <span class="c3">0%, 100%</span> { <span class="c2">box-shadow</span>: <span class="c3">0 0 0 0 rgba(15,34,54,0.4)</span>; }
+  <span class="c3">50%</span>      { <span class="c2">box-shadow</span>: <span class="c3">0 0 0 12px rgba(15,34,54,0)</span>; }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 14 — RESPONSIVE ================= -->
+    <section class="sheet" id="responsive">
+      <div class="sheet-head">
+        <div class="sheet-num">14<small>SHEET</small></div>
+        <div>
+          <h2>Responsive Web Design</h2>
+          <div class="sub">One codebase, every screen — from a phone to a desktop monitor.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag intermediate">Intermediate</span></div>
+        <div class="def"><p><b>Media queries</b> apply CSS rules conditionally, based on the viewport's width (or other features). Combined with a <b>mobile-first</b> strategy — writing the small-screen styles first, then layering on rules for bigger screens — they're how one stylesheet serves every device.</p></div>
+
+        <h3>Mobile, Tablet &amp; Desktop, side by side</h3>
+        <div class="demo">
+          <div class="demo-label">Same component, three breakpoints (illustrative scale)</div>
+          <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;justify-content:center;">
+            <div style="text-align:center;">
+              <div style="width:70px;height:130px;border:3px solid var(--blue);border-radius:10px;padding:8px 5px;background:#fff;">
+                <div style="background:var(--blue);height:8px;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="background:var(--paper-line);height:30px;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="background:var(--paper-line);height:30px;border-radius:2px;"></div>
+              </div>
+              <div class="demo-label" style="margin-top:8px;">Mobile &lt;600px</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:120px;height:130px;border:3px solid var(--accent);border-radius:10px;padding:8px;background:#fff;">
+                <div style="background:var(--accent);height:8px;border-radius:2px;margin-bottom:6px;"></div>
+                <div style="display:flex;gap:5px;">
+                  <div style="background:var(--paper-line);height:60px;border-radius:2px;flex:1;"></div>
+                  <div style="background:var(--paper-line);height:60px;border-radius:2px;flex:1;"></div>
+                </div>
+              </div>
+              <div class="demo-label" style="margin-top:8px;">Tablet 600–1024px</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:170px;height:130px;border:3px solid var(--teal);border-radius:10px;padding:8px;background:#fff;">
+                <div style="background:var(--teal);height:8px;border-radius:2px;margin-bottom:6px;"></div>
+                <div style="display:flex;gap:5px;">
+                  <div style="background:var(--paper-line);height:60px;border-radius:2px;flex:1;"></div>
+                  <div style="background:var(--paper-line);height:60px;border-radius:2px;flex:1;"></div>
+                  <div style="background:var(--paper-line);height:60px;border-radius:2px;flex:1;"></div>
+                </div>
+              </div>
+              <div class="demo-label" style="margin-top:8px;">Desktop &gt;1024px</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Mobile-First Media Queries</h3>
+        <div class="codeblock">
+          <div class="bar"><span>responsive.css</span><span>css</span></div>
+          <pre><span class="c1">/* Base styles = mobile, no media query needed */</span>
+<span class="c4">.grid</span> { <span class="c2">display</span>: <span class="c3">grid</span>; <span class="c2">grid-template-columns</span>: <span class="c3">1fr</span>; <span class="c2">gap</span>: <span class="c3">16px</span>; }
+
+<span class="c1">/* Tablet and up */</span>
+<span class="c1">@media</span> <span class="c3">(min-width: 600px)</span> {
+  <span class="c4">.grid</span> { <span class="c2">grid-template-columns</span>: <span class="c3">repeat(2, 1fr)</span>; }
+}
+
+<span class="c1">/* Desktop and up */</span>
+<span class="c1">@media</span> <span class="c3">(min-width: 1024px)</span> {
+  <span class="c4">.grid</span> { <span class="c2">grid-template-columns</span>: <span class="c3">repeat(3, 1fr)</span>; }
+}</pre>
+        </div>
+        <table class="compare">
+          <tr><th>Breakpoint</th><th>Typical width</th><th>Common layout choice</th></tr>
+          <tr><td>Mobile</td><td>&lt; 600px</td><td>Single column, stacked navigation</td></tr>
+          <tr><td>Tablet</td><td>600px – 1024px</td><td>2 columns, condensed nav</td></tr>
+          <tr><td>Desktop</td><td>&gt; 1024px</td><td>3+ columns, full nav bar</td></tr>
+        </table>
+        <div class="tip"><p><b>Why mobile-first:</b> writing the simplest layout first, then adding complexity with <code>min-width</code> queries, keeps the stylesheet smaller and matches how most traffic actually arrives — on a phone.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 15 — MODERN CSS & BEST PRACTICES ================= -->
+    <section class="sheet" id="modern-css">
+      <div class="sheet-head">
+        <div class="sheet-num">15<small>SHEET</small></div>
+        <div>
+          <h2>Modern CSS Techniques &amp; Best Practices</h2>
+          <div class="sub">Variables, fluid sizing, and the habits that keep a stylesheet maintainable.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="tag-row"><span class="tag advanced">Advanced</span></div>
+
+        <h3>CSS Variables (Custom Properties)</h3>
+        <div class="def"><p>Defined with <code>--name: value;</code> (usually on <code>:root</code> for global scope) and read with <code>var(--name)</code>. This entire page's color system is built from custom properties — change one value and every component updates.</p></div>
+        <div class="codeblock">
+          <div class="bar"><span>variables.css</span><span>css</span></div>
+          <pre><span class="c4">:root</span> {
+  <span class="c2">--brand</span>: <span class="c3">#2E6F9E</span>;
+  <span class="c2">--radius</span>: <span class="c3">10px</span>;
+}
+<span class="c4">.button</span> {
+  <span class="c2">background</span>: <span class="c3">var(--brand)</span>;
+  <span class="c2">border-radius</span>: <span class="c3">var(--radius)</span>;
+}</pre>
+        </div>
+
+        <h3>clamp() — fluid sizing with built-in limits</h3>
+        <p><code>clamp(min, preferred, max)</code> lets a value scale smoothly with the viewport while never shrinking below a minimum or growing past a maximum — no media query needed for font scaling.</p>
+        <div class="demo">
+          <div class="demo-label">font-size: clamp(1.1rem, 4vw, 2.4rem) — resize the browser to see it scale</div>
+          <p style="font-size:clamp(1.1rem,4vw,2.4rem);font-weight:700;color:var(--blue-deep);margin:0;">Fluid Headline</p>
+        </div>
+
+        <h3>calc() — mixed-unit math</h3>
+        <div class="demo">
+          <div class="demo-label">width: calc(100% - 80px) — full width minus a fixed sidebar</div>
+          <div style="display:flex;gap:8px;">
+            <div style="width:80px;height:40px;background:var(--navy);color:#fff;font-family:var(--font-mono);font-size:10px;display:flex;align-items:center;justify-content:center;border-radius:4px;">80px</div>
+            <div style="width:calc(100% - 88px);height:40px;background:var(--blue);color:#fff;font-family:var(--font-mono);font-size:10px;display:flex;align-items:center;justify-content:center;border-radius:4px;">calc(100% - 80px)</div>
+          </div>
+        </div>
+
+        <h3>aspect-ratio</h3>
+        <div class="demo">
+          <div class="demo-label">aspect-ratio: 16 / 9 — stays proportional at any width</div>
+          <div style="width:220px;aspect-ratio:16/9;background:linear-gradient(135deg,var(--blue),var(--plum));border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;">16:9</div>
+        </div>
+
+        <div class="codeblock">
+          <div class="bar"><span>modern.css</span><span>css</span></div>
+          <pre><span class="c4">h1</span>   { <span class="c2">font-size</span>: <span class="c3">clamp(1.5rem, 4vw, 3rem)</span>; }
+<span class="c4">.main</span> { <span class="c2">width</span>: <span class="c3">calc(100% - 280px)</span>; }
+<span class="c4">.thumb</span>{ <span class="c2">aspect-ratio</span>: <span class="c3">16 / 9</span>; <span class="c2">object-fit</span>: <span class="c3">cover</span>; }</pre>
+        </div>
+
+        <h3>CSS Best Practices</h3>
+        <div class="types-grid">
+          <div class="type-card"><h4>Clean Code</h4><p>One concern per rule. Avoid deeply nested selectors — three levels deep is usually a sign to add a class instead.</p></div>
+          <div class="type-card"><h4>Naming Conventions</h4><p>Pick a system (e.g. BEM: <code>.card</code>, <code>.card__title</code>, <code>.card--featured</code>) and use it everywhere, so class names describe intent, not just appearance.</p></div>
+          <div class="type-card"><h4>Performance</h4><p>Prefer <code>transform</code>/<code>opacity</code> for animation, minimize huge box-shadows, and avoid universal selectors in hot paths.</p></div>
+          <div class="type-card"><h4>Maintainability</h4><p>Centralize colors, spacing, and radii in custom properties so a redesign means changing values, not hunting through files.</p></div>
+        </div>
+        <div class="tip"><p><b> Online-Shop-style projects:</b> a <code>:root</code> block of variables for brand color, spacing scale, and radius, plus <code>box-sizing: border-box</code> globally, covers 90% of what "clean CSS" means in practice.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SHEET 16 — FINAL ROADMAP ================= -->
+    <section class="sheet" id="roadmap">
+      <div class="sheet-head">
+        <div class="sheet-num">16<small>SHEET</small></div>
+        <div>
+          <h2>Final Complete CSS Roadmap — 2026</h2>
+          <div class="sub">The full build sequence, sheet by sheet.</div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <p>Read top to bottom — each stage assumes the one before it. This is the same order used throughout this drawing set.</p>
+        <div style="position:relative;padding-left:26px;border-left:2px solid var(--paper-line);margin:20px 4px;">
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#2BB673;border:3px solid #fff;box-shadow:0 0 0 2px #2BB673;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#2BB673;font-weight:700;">SHEET 01</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Introduction to CSS</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Syntax, selectors, and how a stylesheet attaches to HTML.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#2BB673;border:3px solid #fff;box-shadow:0 0 0 2px #2BB673;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#2BB673;font-weight:700;">SHEET 02</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">CSS Fundamentals</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Colors, backgrounds, borders, spacing, and units.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#2BB673;border:3px solid #fff;box-shadow:0 0 0 2px #2BB673;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#2BB673;font-weight:700;">SHEET 03</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">The Box Model</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Content, padding, border, margin — and box-sizing.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#2BB673;border:3px solid #fff;box-shadow:0 0 0 2px #2BB673;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#2BB673;font-weight:700;">SHEET 04</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Typography</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Fonts, text styling, line-height, letter-spacing.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 05</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Positioning</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">static, relative, absolute, fixed, sticky, z-index.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#2BB673;border:3px solid #fff;box-shadow:0 0 0 2px #2BB673;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#2BB673;font-weight:700;">SHEET 06</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Display Properties</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">block, inline, inline-block, none.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 07</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Flexbox</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">One-dimensional layout — rows and columns.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 08</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">CSS Grid</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Two-dimensional layout for full page structure.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 09</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Colors &amp; Gradients</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Linear, radial, conic gradients and palette theory.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 10</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Shadows &amp; Glass</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Box/text shadow and glassmorphism.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 11</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Transforms</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">translate, rotate, scale, skew.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 12</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Transitions</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Smooth state changes on hover and focus.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#6C4AB6;border:3px solid #fff;box-shadow:0 0 0 2px #6C4AB6;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#6C4AB6;font-weight:700;">SHEET 13</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Animations</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">@keyframes for multi-step, looping motion.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF7A45;border:3px solid #fff;box-shadow:0 0 0 2px #FF7A45;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FF7A45;font-weight:700;">SHEET 14</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Responsive Design</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Media queries and mobile-first thinking.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#6C4AB6;border:3px solid #fff;box-shadow:0 0 0 2px #6C4AB6;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#6C4AB6;font-weight:700;">SHEET 15</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Modern CSS &amp; Best Practices</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Variables, clamp(), calc(), aspect-ratio, clean code.</p>
+          </div>
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#6C4AB6;border:3px solid #fff;box-shadow:0 0 0 2px #6C4AB6;"></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#6C4AB6;font-weight:700;">SHEET 16</span>
+            <h4 style="font-size:15px;margin:2px 0 3px;color:var(--blue-deep);">Ship It</h4>
+            <p style="font-size:13px;margin:0;color:var(--ink-soft);">Combine everything into a real, production project — like NovaCart.</p>
+          </div>        </div>
+
+        <h3>Quick checklist before calling a project "done"</h3>
+        <table class="compare">
+          <tr><th>Check</th><th>Why it matters</th></tr>
+          <tr><td><code>box-sizing: border-box</code> set globally</td><td>Predictable widths everywhere</td></tr>
+          <tr><td>Layout built with Flexbox/Grid, not floats</td><td>Easier to reason about and maintain</td></tr>
+          <tr><td>At least one mobile-first media query</td><td>Works on the device most users actually have</td></tr>
+          <tr><td>Colors and spacing pulled from CSS variables</td><td>One place to update the whole theme</td></tr>
+          <tr><td>Hover/focus states use <code>transition</code></td><td>Feels polished instead of abrupt</td></tr>
+          <tr><td>Images use <code>aspect-ratio</code> + <code>object-fit: cover</code></td><td>No layout shift while loading</td></tr>
+        </table>
+        <div class="tip"><p><b>Next step:</b> apply every sheet in this roadmap to one real build — a portfolio site, or a project like Online-shoping — rather than memorizing properties in isolation. CSS sticks fastest when it's solving an actual layout problem.</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <b>CSS Blueprint Roadmap 2026</b> — 16 sheets · Introduction through Modern CSS<br>
+  Built for hands-on, project-based learning.
+</footer>
+
+<script>
+  // Active link highlighting + reading progress
+  const sections = Array.from(document.querySelectorAll('.sheet'));
+  const links = Array.from(document.querySelectorAll('#sidebarNav a'));
+  const progressFill = document.getElementById('progressFill');
+
+  function onScroll(){
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if(progressFill && docHeight > 0){
+      progressFill.style.width = Math.min(100, (scrollY/docHeight)*100) + '%';
+    }
+    let currentId = sections[0] ? sections[0].id : null;
+    for(const sec of sections){
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 140){ currentId = sec.id; }
+    }
+    links.forEach(a=>{
+      a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+</script>
+
+</body>
+</html>

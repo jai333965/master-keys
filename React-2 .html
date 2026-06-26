@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A comprehensive React JS reference document covering all concepts, definitions, examples, types, and differences between key React concepts. A complete educational resource for front-end developers.">
+    <meta name="keywords" content="React, ReactJS, reference, guide, tutorial, components, hooks, JSX, state, props, context, router, lifecycle, performance">
+    <meta name="author" content="React Reference Guide">
+    <title>⚛️ Complete React JS Reference Guide — The Ultimate Educational Resource</title>
+    <style>
+        :root {
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --primary: #087ea4;
+            --primary-light: #e6f4f9;
+            --accent: #d97706;
+            --accent-light: #fff7ed;
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --warning: #b45309;
+            --warning-light: #fffbeb;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.05);
+            --font-mono: 'SF Mono', 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 40%, #1a365d 100%);
+            color: #fff;
+            padding: 48px 24px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: #61dafb;
+            border-radius: 3px;
+        }
+        header h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        header h1 span {
+            color: #61dafb;
+        }
+        header p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        header .badge-row {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        header .badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .main-wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 0;
+            position: relative;
+        }
+        .sidebar {
+            width: 280px;
+            min-width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 28px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .sidebar nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .sidebar nav ul li a {
+            display: block;
+            padding: 9px 14px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar nav ul li a:hover,
+        .sidebar nav ul li a:focus {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            outline: none;
+        }
+        .sidebar .section-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9ca3af;
+            margin-top: 20px;
+            margin-bottom: 6px;
+            padding-left: 14px;
+            font-weight: 700;
+        }
+        .content {
+            flex: 1;
+            padding: 32px 40px 60px;
+            min-width: 0;
+            max-width: 1100px;
+        }
+        section {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 32px 36px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            scroll-margin-top: 30px;
+        }
+        section h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        section h2 .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            font-size: 1.3rem;
+        }
+        .icon.blue { background: var(--primary-light); color: var(--primary); }
+        .icon.orange { background: var(--accent-light); color: var(--accent); }
+        .icon.green { background: var(--success-light); color: var(--success); }
+        .icon.red { background: var(--danger-light); color: var(--danger); }
+        .icon.yellow { background: var(--warning-light); color: var(--warning); }
+        section .section-intro {
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            font-size: 0.98rem;
+            border-left: 3px solid var(--border);
+            padding-left: 16px;
+        }
+        section h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 22px 0 10px;
+        }
+        section h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin: 16px 0 8px;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 14px 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #334155;
+        }
+        pre code {
+            font-family: inherit;
+        }
+        .hl-tag { color: #f472b6; }
+        .hl-attr { color: #a5b4fc; }
+        .hl-val { color: #fbbf24; }
+        .hl-comment { color: #64748b; font-style: italic; }
+        .hl-text { color: #d1d5db; }
+        .hl-keyword { color: #c084fc; }
+        .hl-func { color: #67e8f9; }
+        .hl-string { color: #fde68a; }
+        :not(pre) > code {
+            background: #f1f5f9;
+            color: #be123c;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            border: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+        table thead {
+            background: #f8fafc;
+        }
+        table thead th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        table tbody td {
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+        table tbody tr:hover {
+            background: #fafbfc;
+        }
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .callout {
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            margin: 16px 0;
+            font-size: 0.93rem;
+            border-left: 5px solid;
+            line-height: 1.6;
+        }
+        .callout.info { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+        .callout.tip { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+        .callout.warning { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+        .callout.danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .callout strong { display: block; margin-bottom: 4px; font-weight: 700; }
+        .diff-box {
+            display: flex;
+            gap: 16px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+        .diff-col {
+            flex: 1;
+            min-width: 240px;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        .diff-col h4 {
+            margin-top: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .diff-col h4 .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .diff-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        .diff-col ul li {
+            padding: 4px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .diff-col ul li::before {
+            content: '▸ ';
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .tag-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: var(--text);
+            transition: all 0.2s;
+            cursor: default;
+        }
+        .tag-item:hover {
+            background: var(--primary-light);
+            border-color: #7dd3fc;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        .tag-item .tag-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-mono);
+        }
+        .tag-item .tag-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            margin-top: 2px;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 50;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .back-to-top:hover {
+            background: #065f8c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(8, 126, 164, 0.35);
+        }
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 24px;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        footer a {
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 1024px) {
+            .sidebar { width: 230px; min-width: 200px; padding: 20px 14px; }
+            .content { padding: 24px 20px 40px; }
+            section { padding: 24px 20px; }
+            .diff-box { flex-direction: column; }
+        }
+        @media (max-width: 768px) {
+            .main-wrapper { flex-direction: column; }
+            .sidebar { position: relative; width: 100%; height: auto; max-height: 50vh; border-right: none; border-bottom: 1px solid var(--border); }
+            .content { padding: 20px 16px 40px; }
+            header { padding: 32px 16px 28px; }
+            section h2 { font-size: 1.35rem; }
+            pre { padding: 14px 16px; font-size: 0.8rem; }
+            table { font-size: 0.78rem; }
+            .tag-grid { grid-template-columns: 1fr; }
+            .back-to-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+        }
+        @media print {
+            .sidebar, .back-to-top, .skip-link { display: none !important; }
+            .content { padding: 0; max-width: 100%; }
+            section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+            body { font-size: 12px; background: #fff; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+    <header>
+        <h1>⚛️ <span>React</span> Complete Reference Guide</h1>
+        <p>A fully explained, comprehensive educational resource covering every major React concept — definitions, examples, types, hooks, patterns, and critical differences.</p>
+        <div class="badge-row">
+            <span class="badge">🧩 Components & JSX</span>
+            <span class="badge">🎣 Hooks API</span>
+            <span class="badge">📡 State & Props</span>
+            <span class="badge">🧭 Context & Routing</span>
+            <span class="badge">⚡ Performance</span>
+            <span class="badge">🔄 Lifecycle & Effects</span>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <aside class="sidebar" aria-label="Table of Contents">
+            <h3>📑 Table of Contents</h3>
+            <nav>
+                <ul>
+                    <li><a href="#what-is-react">1. What Is React?</a></li>
+                    <li><a href="#jsx">2. JSX — JavaScript XML</a></li>
+                    <li><a href="#components">3. Components (Functional & Class)</a></li>
+                    <li><a href="#props">4. Props</a></li>
+                    <li><a href="#state">5. State</a></li>
+                    <li><a href="#event-handling">6. Event Handling</a></li>
+                    <li><a href="#conditional-rendering">7. Conditional Rendering</a></li>
+                    <li><a href="#lists-keys">8. Lists & Keys</a></li>
+                    <li><a href="#forms">9. Forms (Controlled vs Uncontrolled)</a></li>
+                    <li><a href="#lifecycle">10. Class Component Lifecycle</a></li>
+                    <li><a href="#hooks">11. Hooks Deep Dive</a></li>
+                    <li><a href="#context">12. Context API</a></li>
+                    <li><a href="#router">13. React Router</a></li>
+                    <li><a href="#performance">14. Performance Optimization</a></li>
+                    <li><a href="#error-boundaries">15. Error Boundaries</a></li>
+                    <li><a href="#fragments-portals">16. Fragments & Portals</a></li>
+                    <li><a href="#patterns">17. Patterns (HOC, Render Props, Hooks)</a></li>
+                    <li><a href="#props-vs-state">18. Props vs State</a></li>
+                    <li><a href="#class-vs-functional">19. Class vs Functional Components</a></li>
+                    <li><a href="#controlled-vs-uncontrolled">20. Controlled vs Uncontrolled</a></li>
+                    <li><a href="#use-effect-vs-lifecycle">21. useEffect vs Lifecycle</a></li>
+                    <li><a href="#best-practices">22. Best Practices</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content" id="main-content">
+
+            <!-- 1. What Is React -->
+            <section id="what-is-react">
+                <h2><span class="icon blue">⚛️</span> What Is React?</h2>
+                <p class="section-intro">React is a <strong>JavaScript library</strong> for building user interfaces, primarily for single-page applications. It was developed by Facebook (now Meta) and is maintained by a large community.</p>
+                <h3>Core Definition</h3>
+                <p>React allows developers to create reusable <strong>UI components</strong> that manage their own state. It uses a <strong>declarative</strong> approach: you describe what the UI should look like for a given state, and React efficiently updates and renders the right components when data changes.</p>
+                <h3>Key Characteristics</h3>
+                <ul>
+                    <li><strong>Component-Based:</strong> UIs are built from encapsulated components that manage their own state.</li>
+                    <li><strong>Declarative:</strong> You design simple views for each state; React updates and renders components when data changes.</li>
+                    <li><strong>Virtual DOM:</strong> React keeps a lightweight representation of the real DOM in memory and syncs it efficiently (“reconciliation”).</li>
+                    <li><strong>Unidirectional Data Flow:</strong> Data flows from parent to child via props; state is owned by a single component.</li>
+                    <li><strong>JSX:</strong> A syntax extension that lets you write HTML-like code in JavaScript.</li>
+                </ul>
+                <div class="callout info">
+                    <strong>💡 Note:</strong> React is a <em>library</em> (not a framework) focused on the view layer. It can be used with other libraries for routing, state management, etc.
+                </div>
+            </section>
+
+            <!-- 2. JSX -->
+            <section id="jsx">
+                <h2><span class="icon orange">📝</span> JSX — JavaScript XML</h2>
+                <p class="section-intro">JSX is a syntax extension for JavaScript that looks similar to HTML. It is used with React to describe what the UI should look like.</p>
+                <h3>Definition & Rules</h3>
+                <ul>
+                    <li>JSX produces React “elements”.</li>
+                    <li>You can embed any JavaScript expression inside curly braces <code>{}</code>.</li>
+                    <li>JSX attributes use camelCase (e.g., <code>className</code>, <code>onClick</code>).</li>
+                    <li>Must have a single root element (or use <code>&lt;&gt;...&lt;/&gt;</code> fragments).</li>
+                    <li>Compiles to <code>React.createElement()</code> calls.</li>
+                </ul>
+                <pre><code><span class="hl-keyword">const</span> <span class="hl-func">element</span> = <span class="hl-tag">&lt;h1&gt;</span>Hello, <span class="hl-tag">{</span>user.name<span class="hl-tag">}</span><span class="hl-tag">&lt;/h1&gt;</span>;
+                <span class="hl-comment">// compiles to: React.createElement('h1', null, 'Hello, ', user.name);</span></code></pre>
+                <div class="callout tip">
+                    <strong>✅ Tip:</strong> JSX prevents injection attacks. Any values embedded in JSX are escaped before rendering.
+                </div>
+            </section>
+
+            <!-- 3. Components -->
+            <section id="components">
+                <h2><span class="icon blue">🧩</span> Components (Functional & Class)</h2>
+                <p class="section-intro">Components are the building blocks of a React application. They let you split the UI into independent, reusable pieces.</p>
+
+                <h3>Functional Components (Modern)</h3>
+                <p>Simpler way to write components as JavaScript functions. With hooks, they can manage state and side effects.</p>
+                <pre><code><span class="hl-keyword">function</span> <span class="hl-func">Welcome</span>(<span class="hl-attr">props</span>) {
+                    return <span class="hl-tag">&lt;h1&gt;</span>Hello, {props.name}<span class="hl-tag">&lt;/h1&gt;</span>;
+                }</code></pre>
+
+                <h3>Class Components (Legacy)</h3>
+                <p>ES6 classes that extend <code>React.Component</code>. They have a <code>render()</code> method and can hold local state and lifecycle methods.</p>
+                <pre><code><span class="hl-keyword">class</span> <span class="hl-func">Welcome</span> <span class="hl-keyword">extends</span> React.Component {
+                    <span class="hl-func">render</span>() {
+                    return <span class="hl-tag">&lt;h1&gt;</span>Hello, {this.props.name}<span class="hl-tag">&lt;/h1&gt;</span>;
+                    }
+                }</code></pre>
+            </section>
+
+            <!-- 4. Props -->
+            <section id="props">
+                <h2><span class="icon green">📨</span> Props</h2>
+                <p class="section-intro">Props (short for “properties”) are read-only data passed from a parent component to a child component. They are immutable within the child.</p>
+                <pre><code><span class="hl-keyword">function</span> <span class="hl-func">Greeting</span>(<span class="hl-attr">{ name, age }</span>) {
+                    return <span class="hl-tag">&lt;p&gt;</span>{name} is {age} years old.<span class="hl-tag">&lt;/p&gt;</span>;
+                }
+                <span class="hl-comment">// Usage: &lt;Greeting name="Alice" age={30} /&gt;</span></code></pre>
+                <p>Props can be any JavaScript value: strings, numbers, arrays, objects, functions (callbacks), or even other components (children).</p>
+                <div class="callout warning">
+                    <strong>⚠️ Never mutate props directly:</strong> A component must act like a pure function with respect to its props.
+                </div>
+            </section>
+
+            <!-- 5. State -->
+            <section id="state">
+                <h2><span class="icon orange">📦</span> State</h2>
+                <p class="section-intro">State is data that a component manages internally and can change over time. When state updates, the component re-renders.</p>
+
+                <h3>useState Hook (Functional)</h3>
+                <pre><code><span class="hl-keyword">import</span> { useState } <span class="hl-keyword">from</span> <span class="hl-string">'react'</span>;
+                <span class="hl-keyword">function</span> <span class="hl-func">Counter</span>() {
+                <span class="hl-keyword">const</span> [count, setCount] = <span class="hl-func">useState</span>(<span class="hl-val">0</span>);
+                return <span class="hl-tag">&lt;button</span> <span class="hl-attr">onClick</span>=<span class="hl-tag">{()</span> =&gt; <span class="hl-func">setCount</span>(count + 1)<span class="hl-tag">}&gt;</span>{count}<span class="hl-tag">&lt;/button&gt;</span>;
+            }</code></pre>
+
+            <h3>Class Component State</h3>
+            <pre><code><span class="hl-keyword">class</span> <span class="hl-func">Counter</span> <span class="hl-keyword">extends</span> React.Component {
+                <span class="hl-func">constructor</span>(props) { <span class="hl-keyword">super</span>(props); this.state = { count: <span class="hl-val">0</span> }; }
+                <span class="hl-func">render</span>() {
+                return <span class="hl-tag">&lt;button</span> <span class="hl-attr">onClick</span>={() =&gt; this.<span class="hl-func">setState</span>({ count: this.state.count + 1 })}<span class="hl-tag">&gt;</span>
+                {this.state.count}<span class="hl-tag">&lt;/button&gt;</span>;
+                }
+            }</code></pre>
+        </section>
+
+        <!-- 6. Event Handling -->
+        <section id="event-handling">
+            <h2><span class="icon red">🖱️</span> Event Handling</h2>
+            <p class="section-intro">React events are named using camelCase and passed as functions rather than strings. SyntheticEvent wraps the native browser event for cross-browser consistency.</p>
+            <pre><code><span class="hl-keyword">function</span> <span class="hl-func">Clicker</span>() {
+                <span class="hl-keyword">const</span> <span class="hl-func">handleClick</span> = (event) =&gt; { event.<span class="hl-func">preventDefault</span>(); alert(<span class="hl-string">'Clicked!'</span>); };
+                return <span class="hl-tag">&lt;button</span> <span class="hl-attr">onClick</span>={handleClick}<span class="hl-tag">&gt;</span>Click me<span class="hl-tag">&lt;/button&gt;</span>;
+            }</code></pre>
+            <p>Common events: <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onMouseEnter</code>, <code>onKeyDown</code>, etc.</p>
+        </section>
+
+        <!-- 7. Conditional Rendering -->
+        <section id="conditional-rendering">
+            <h2><span class="icon blue">🔀</span> Conditional Rendering</h2>
+            <p class="section-intro">React allows you to render different UI based on conditions using JavaScript operators like <code>if</code>, <code>&&</code>, and ternary <code>? :</code>.</p>
+            <pre><code><span class="hl-keyword">function</span> <span class="hl-func">Greeting</span>(<span class="hl-attr">{ isLoggedIn }</span>) {
+                return isLoggedIn ? <span class="hl-tag">&lt;h1&gt;</span>Welcome back<span class="hl-tag">&lt;/h1&gt;</span> : <span class="hl-tag">&lt;h1&gt;</span>Please sign in<span class="hl-tag">&lt;/h1&gt;</span>;
+            }
+            <span class="hl-comment">// Using && for inline condition:</span>
+            {unreadMessages.length &gt; <span class="hl-val">0</span> &amp;&amp; <span class="hl-tag">&lt;h2&gt;</span>You have {unreadMessages.length} unread messages.<span class="hl-tag">&lt;/h2&gt;</span>}</code></pre>
+        </section>
+
+        <!-- 8. Lists & Keys -->
+        <section id="lists-keys">
+            <h2><span class="icon green">📋</span> Lists & Keys</h2>
+            <p class="section-intro">You can render collections of elements using <code>map()</code>. Each element needs a unique <strong>key</strong> to help React identify which items changed.</p>
+            <pre><code><span class="hl-keyword">const</span> <span class="hl-func">TodoList</span> = (<span class="hl-attr">{ items }</span>) =&gt; (
+                <span class="hl-tag">&lt;ul&gt;</span>
+                {items.<span class="hl-func">map</span>(item =&gt; <span class="hl-tag">&lt;li</span> <span class="hl-attr">key</span>={item.id}<span class="hl-tag">&gt;</span>{item.text}<span class="hl-tag">&lt;/li&gt;</span>)}
+                <span class="hl-tag">&lt;/ul&gt;</span>
+            );</code></pre>
+            <div class="callout warning">
+                <strong>⚠️ Keys must be unique among siblings.</strong> Avoid using array index as key if the order of items may change.
+            </div>
+        </section>
+
+        <!-- 9. Forms -->
+        <section id="forms">
+            <h2><span class="icon red">📝</span> Forms (Controlled vs Uncontrolled)</h2>
+            <p class="section-intro">React forms typically use <strong>controlled components</strong> where form data is handled by React state.</p>
+            <h3>Controlled Component</h3>
+            <pre><code><span class="hl-keyword">function</span> <span class="hl-func">NameForm</span>() {
+                <span class="hl-keyword">const</span> [name, setName] = <span class="hl-func">useState</span>(<span class="hl-string">''</span>);
+                return <span class="hl-tag">&lt;input</span> <span class="hl-attr">value</span>={name} <span class="hl-attr">onChange</span>={e =&gt; <span class="hl-func">setName</span>(e.target.value)} <span class="hl-tag">/&gt;</span>;
+            }</code></pre>
+
+            <h3>Uncontrolled Component</h3>
+            <p>Uses a <code>ref</code> to read the value directly from the DOM.</p>
+            <pre><code><span class="hl-keyword">function</span> <span class="hl-func">NameForm</span>() {
+                <span class="hl-keyword">const</span> inputRef = <span class="hl-func">useRef</span>(<span class="hl-keyword">null</span>);
+                <span class="hl-keyword">const</span> <span class="hl-func">handleSubmit</span> = () =&gt; alert(inputRef.current.value);
+                return <span class="hl-tag">&lt;input</span> <span class="hl-attr">ref</span>={inputRef} <span class="hl-tag">/&gt;</span>;
+            }</code></pre>
+        </section>
+
+        <!-- 10. Lifecycle (Class) -->
+        <section id="lifecycle">
+            <h2><span class="icon yellow">🔄</span> Class Component Lifecycle</h2>
+            <p class="section-intro">Class components have lifecycle methods that run at specific times. These are largely replaced by hooks in functional components.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Phase</th><th>Method</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mounting</td><td><code>constructor()</code>, <code>render()</code>, <code>componentDidMount()</code></td><td>Initialize state, render, then fetch data or set up subscriptions.</td></tr>
+                        <tr><td>Updating</td><td><code>render()</code>, <code>componentDidUpdate(prevProps, prevState)</code></td><td>Respond to prop/state changes.</td></tr>
+                        <tr><td>Unmounting</td><td><code>componentWillUnmount()</code></td><td>Cleanup (remove timers, cancel network requests).</td></tr>
+                        <tr><td>Error</td><td><code>componentDidCatch()</code></td><td>Error boundary logic.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 11. Hooks Deep Dive -->
+        <section id="hooks">
+            <h2><span class="icon green">🎣</span> Hooks Deep Dive</h2>
+            <p class="section-intro">Hooks let you use state and other React features in functional components. They must be called at the top level, never inside loops or conditions.</p>
+
+            <h3>useState</h3>
+            <pre><code><span class="hl-keyword">const</span> [value, setValue] = <span class="hl-func">useState</span>(initialValue);</code></pre>
+            <h3>useEffect</h3>
+            <p>Performs side effects: data fetching, subscriptions, DOM manipulation. Returns a cleanup function.</p>
+            <pre><code><span class="hl-func">useEffect</span>(() =&gt; {
+                <span class="hl-comment">// Effect code</span>
+                <span class="hl-keyword">return</span> () =&gt; { <span class="hl-comment">/* cleanup */</span> };
+            }, [dependencies]);</code></pre>
+
+            <h3>useContext</h3>
+            <pre><code><span class="hl-keyword">const</span> theme = <span class="hl-func">useContext</span>(ThemeContext);</code></pre>
+
+            <h3>useReducer</h3>
+            <pre><code><span class="hl-keyword">const</span> [state, dispatch] = <span class="hl-func">useReducer</span>(reducer, initialState);</code></pre>
+
+            <h3>useRef</h3>
+            <pre><code><span class="hl-keyword">const</span> inputRef = <span class="hl-func">useRef</span>(<span class="hl-keyword">null</span>); <span class="hl-comment">// persists across renders, doesn't cause re-render</span></code></pre>
+
+            <h3>useMemo & useCallback</h3>
+            <pre><code><span class="hl-keyword">const</span> memoizedValue = <span class="hl-func">useMemo</span>(() =&gt; <span class="hl-func">computeExpensive</span>(a, b), [a, b]);
+            <span class="hl-keyword">const</span> memoizedCallback = <span class="hl-func">useCallback</span>(() =&gt; { <span class="hl-func">doSomething</span>(a); }, [a]);</code></pre>
+
+            <h3>Custom Hooks</h3>
+            <p>Reuse stateful logic by creating functions that start with <code>use</code>.</p>
+            <pre><code><span class="hl-keyword">function</span> <span class="hl-func">useWindowWidth</span>() {
+                <span class="hl-keyword">const</span> [width, setWidth] = <span class="hl-func">useState</span>(window.innerWidth);
+                <span class="hl-func">useEffect</span>(() =&gt; {
+                <span class="hl-keyword">const</span> handler = () =&gt; <span class="hl-func">setWidth</span>(window.innerWidth);
+                window.<span class="hl-func">addEventListener</span>(<span class="hl-string">'resize'</span>, handler);
+                <span class="hl-keyword">return</span> () =&gt; window.<span class="hl-func">removeEventListener</span>(<span class="hl-string">'resize'</span>, handler);
+                }, []);
+                <span class="hl-keyword">return</span> width;
+            }</code></pre>
+        </section>
+
+        <!-- 12. Context API -->
+        <section id="context">
+            <h2><span class="icon blue">🌐</span> Context API</h2>
+            <p class="section-intro">Context provides a way to share values like themes or user data between components without explicitly passing props through every level (prop drilling).</p>
+            <pre><code><span class="hl-keyword">const</span> ThemeContext = React.<span class="hl-func">createContext</span>(<span class="hl-string">'light'</span>);
+            <span class="hl-keyword">function</span> <span class="hl-func">App</span>() {
+                return (
+                <span class="hl-tag">&lt;ThemeContext.Provider</span> <span class="hl-attr">value</span>=<span class="hl-string">"dark"</span><span class="hl-tag">&gt;</span>
+                <span class="hl-tag">&lt;Toolbar /&gt;</span>
+                <span class="hl-tag">&lt;/ThemeContext.Provider&gt;</span>
+                );
+            }
+            <span class="hl-keyword">function</span> <span class="hl-func">Toolbar</span>() {
+                <span class="hl-keyword">const</span> theme = <span class="hl-func">useContext</span>(ThemeContext);
+                return <span class="hl-tag">&lt;div&gt;</span>Current theme: {theme}<span class="hl-tag">&lt;/div&gt;</span>;
+            }</code></pre>
+        </section>
+
+        <!-- 13. React Router -->
+        <section id="router">
+            <h2><span class="icon orange">🧭</span> React Router</h2>
+            <p class="section-intro">React Router is the standard library for routing in React applications. It enables navigation among views while keeping the URL in sync.</p>
+            <pre><code><span class="hl-keyword">import</span> { BrowserRouter, Routes, Route, Link } <span class="hl-keyword">from</span> <span class="hl-string">'react-router-dom'</span>;
+            <span class="hl-keyword">function</span> <span class="hl-func">App</span>() {
+                return (
+                <span class="hl-tag">&lt;BrowserRouter&gt;</span>
+                <span class="hl-tag">&lt;nav&gt;</span><span class="hl-tag">&lt;Link</span> <span class="hl-attr">to</span>=<span class="hl-string">"/"</span><span class="hl-tag">&gt;</span>Home<span class="hl-tag">&lt;/Link&gt;</span><span class="hl-tag">&lt;/nav&gt;</span>
+                <span class="hl-tag">&lt;Routes&gt;</span>
+                <span class="hl-tag">&lt;Route</span> <span class="hl-attr">path</span>=<span class="hl-string">"/"</span> <span class="hl-attr">element</span>={<span class="hl-tag">&lt;Home /&gt;</span>} <span class="hl-tag">/&gt;</span>
+                <span class="hl-tag">&lt;Route</span> <span class="hl-attr">path</span>=<span class="hl-string">"/about"</span> <span class="hl-attr">element</span>={<span class="hl-tag">&lt;About /&gt;</span>} <span class="hl-tag">/&gt;</span>
+                <span class="hl-tag">&lt;/Routes&gt;</span>
+                <span class="hl-tag">&lt;/BrowserRouter&gt;</span>
+                );
+            }</code></pre>
+        </section>
+
+        <!-- 14. Performance Optimization -->
+        <section id="performance">
+            <h2><span class="icon yellow">⚡</span> Performance Optimization</h2>
+            <p class="section-intro">React provides several APIs to avoid unnecessary re-renders and optimize performance.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Technique</th><th>Type</th><th>How it works</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>React.memo</code></td><td>HOC</td><td>Wraps a functional component to shallowly compare props and skip re-render if unchanged.</td></tr>
+                        <tr><td><code>PureComponent</code></td><td>Class</td><td>Implements <code>shouldComponentUpdate</code> with shallow prop & state comparison.</td></tr>
+                        <tr><td><code>useMemo</code></td><td>Hook</td><td>Memoizes a computed value; recalculates only when dependencies change.</td></tr>
+                        <tr><td><code>useCallback</code></td><td>Hook</td><td>Memoizes a function reference; useful when passing callbacks to optimized child components.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 15. Error Boundaries -->
+        <section id="error-boundaries">
+            <h2><span class="icon red">🛡️</span> Error Boundaries</h2>
+            <p class="section-intro">Error boundaries are React components that catch JavaScript errors in their child component tree, log those errors, and display a fallback UI.</p>
+            <p>They must be class components that implement <code>componentDidCatch(error, info)</code> or <code>static getDerivedStateFromError()</code>.</p>
+            <pre><code><span class="hl-keyword">class</span> <span class="hl-func">ErrorBoundary</span> <span class="hl-keyword">extends</span> React.Component {
+                <span class="hl-func">state</span> = { hasError: <span class="hl-keyword">false</span> };
+                <span class="hl-keyword">static</span> <span class="hl-func">getDerivedStateFromError</span>() { <span class="hl-keyword">return</span> { hasError: <span class="hl-keyword">true</span> }; }
+                <span class="hl-func">componentDidCatch</span>(error, info) { <span class="hl-func">logError</span>(error, info); }
+                <span class="hl-func">render</span>() {
+                <span class="hl-keyword">if</span> (this.state.hasError) <span class="hl-keyword">return</span> <span class="hl-tag">&lt;h1&gt;</span>Something went wrong.<span class="hl-tag">&lt;/h1&gt;</span>;
+                <span class="hl-keyword">return</span> this.props.children;
+                }
+            }</code></pre>
+        </section>
+
+        <!-- 16. Fragments & Portals -->
+        <section id="fragments-portals">
+            <h2><span class="icon blue">🧩</span> Fragments & Portals</h2>
+            <h3>Fragments</h3>
+            <p>Group a list of children without adding extra nodes to the DOM.</p>
+            <pre><code><span class="hl-tag">&lt;&gt;</span>
+                <span class="hl-tag">&lt;td&gt;</span>Cell 1<span class="hl-tag">&lt;/td&gt;</span>
+                <span class="hl-tag">&lt;td&gt;</span>Cell 2<span class="hl-tag">&lt;/td&gt;</span>
+                <span class="hl-tag">&lt;/&gt;</span></code></pre>
+                <h3>Portals</h3>
+                <p>Render children into a DOM node that exists outside the parent component's hierarchy.</p>
+                <pre><code><span class="hl-keyword">import</span> { createPortal } <span class="hl-keyword">from</span> <span class="hl-string">'react-dom'</span>;
+                <span class="hl-keyword">function</span> <span class="hl-func">Modal</span>(<span class="hl-attr">{ children }</span>) {
+                    <span class="hl-keyword">return</span> <span class="hl-func">createPortal</span>(children, document.<span class="hl-func">getElementById</span>(<span class="hl-string">'modal-root'</span>));
+                }</code></pre>
+            </section>
+
+            <!-- 17. Patterns -->
+            <section id="patterns">
+                <h2><span class="icon orange">🔄</span> Patterns (HOC, Render Props, Hooks)</h2>
+                <p class="section-intro">React offers several patterns for code reuse and logic sharing.</p>
+                <div class="diff-box">
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#087ea4;"></span> Higher-Order Component (HOC)</h4>
+                        <p>A function that takes a component and returns a new component with enhanced behavior.</p>
+                        <pre><code><span class="hl-keyword">const</span> <span class="hl-func">withLogger</span> = (WrappedComponent) =&gt; (props) =&gt; {
+                            <span class="hl-func">useEffect</span>(() =&gt; { <span class="hl-func">console</span>.log(<span class="hl-string">'rendered'</span>); });
+                            return <span class="hl-tag">&lt;WrappedComponent</span> {...props}<span class="hl-tag"> /&gt;</span>;
+                        };</code></pre>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#d97706;"></span> Render Props</h4>
+                        <p>A component with a prop whose value is a function that returns JSX, sharing logic.</p>
+                        <pre><code><span class="hl-tag">&lt;DataProvider</span> <span class="hl-attr">render</span>={data =&gt; <span class="hl-tag">&lt;Display</span> <span class="hl-attr">data</span>={data}<span class="hl-tag"> /&gt;</span>}<span class="hl-tag"> /&gt;</span></code></pre>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#059669;"></span> Hooks (Modern)</h4>
+                        <p>Custom hooks encapsulate stateful logic without changing the component tree.</p>
+                        <pre><code><span class="hl-keyword">const</span> data = <span class="hl-func">useData</span>(url); <span class="hl-comment">// custom hook</span></code></pre>
+                    </div>
+                </div>
+                <p>Today, hooks are the recommended way to share logic, avoiding “wrapper hell” from HOCs and render props.</p>
+            </section>
+
+            <!-- 18. Props vs State -->
+            <section id="props-vs-state">
+                <h2><span class="icon yellow">⚖️</span> Props vs State</h2>
+                <div class="diff-box">
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#087ea4;"></span> Props</h4>
+                        <ul>
+                            <li>Immutable (read-only) within the component.</li>
+                            <li>Passed from parent to child.</li>
+                            <li>Used to configure a component.</li>
+                            <li>Changes cause re-render when parent provides new props.</li>
+                        </ul>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#ea580c;"></span> State</h4>
+                        <ul>
+                            <li>Mutable, managed within the component.</li>
+                            <li>Private to the component (unless lifted up).</li>
+                            <li>Used for interactive, dynamic data.</li>
+                            <li>Updates via <code>setState</code> / <code>useState</code> trigger re-render.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 19. Class vs Functional Components -->
+            <section id="class-vs-functional">
+                <h2><span class="icon blue">🏛️</span> Class vs Functional Components</h2>
+                <div class="diff-box">
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#087ea4;"></span> Functional (Modern)</h4>
+                        <ul>
+                            <li>Plain JavaScript functions.</li>
+                            <li>Use hooks for state and effects.</li>
+                            <li>No <code>this</code> keyword.</li>
+                            <li>Easier to read, test, and optimize.</li>
+                            <li>Faster and with less boilerplate.</li>
+                        </ul>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#ea580c;"></span> Class (Legacy)</h4>
+                        <ul>
+                            <li>ES6 classes extending <code>React.Component</code>.</li>
+                            <li>Use <code>this.state</code> and lifecycle methods.</li>
+                            <li>Require binding of event handlers.</li>
+                            <li>More verbose, can be harder to manage.</li>
+                            <li>Still supported but not recommended for new code.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20. Controlled vs Uncontrolled -->
+            <section id="controlled-vs-uncontrolled">
+                <h2><span class="icon green">🕹️</span> Controlled vs Uncontrolled Components</h2>
+                <div class="diff-box">
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#059669;"></span> Controlled</h4>
+                        <ul>
+                            <li>Form data is handled by React state.</li>
+                            <li>Value is set via <code>value</code>/<code>checked</code> prop.</li>
+                            <li>Changes are handled by <code>onChange</code> handler.</li>
+                            <li>Single source of truth: React state.</li>
+                            <li>Easier to validate and manipulate.</li>
+                        </ul>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#d97706;"></span> Uncontrolled</h4>
+                        <ul>
+                            <li>Form data is handled by the DOM itself.</li>
+                            <li>Use <code>ref</code> to read values when needed.</li>
+                            <li>No <code>onChange</code> required.</li>
+                            <li>Closer to traditional HTML form behavior.</li>
+                            <li>Useful for simple forms or integrating non-React code.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 21. useEffect vs Lifecycle -->
+            <section id="use-effect-vs-lifecycle">
+                <h2><span class="icon orange">🔄</span> useEffect vs Class Lifecycle</h2>
+                <div class="diff-box">
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#087ea4;"></span> useEffect</h4>
+                        <ul>
+                            <li>Unified API: combines <code>componentDidMount</code>, <code>componentDidUpdate</code>, and <code>componentWillUnmount</code>.</li>
+                            <li>Runs after every render by default; controlled via dependency array.</li>
+                            <li>Cleanup function returned automatically runs before next effect or unmount.</li>
+                            <li>Multiple effects can be separated by concern.</li>
+                        </ul>
+                    </div>
+                    <div class="diff-col">
+                        <h4><span class="dot" style="background:#ea580c;"></span> Class Lifecycle</h4>
+                        <ul>
+                            <li>Separate methods: <code>componentDidMount</code>, <code>componentDidUpdate</code>, <code>componentWillUnmount</code>.</li>
+                            <li>Logic often duplicated across lifecycle methods.</li>
+                            <li>Cleanup must be manually placed in <code>componentWillUnmount</code>.</li>
+                            <li>More verbose and can lead to scattered, related code.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 22. Best Practices -->
+            <section id="best-practices">
+                <h2><span class="icon green">✅</span> React Best Practices</h2>
+                <ol>
+                    <li><strong>Use Functional Components & Hooks:</strong> They are the modern standard and simplify code.</li>
+                    <li><strong>Keep Components Small and Focused:</strong> Each component should ideally do one thing.</li>
+                    <li><strong>Avoid Inline Object/Function Creation in JSX Props</strong> when performance matters (use <code>useMemo</code>/<code>useCallback</code>).</li>
+                    <li><strong>Always Provide Keys When Rendering Lists:</strong> Use stable, unique identifiers.</li>
+                    <li><strong>Lift State Up</strong> when multiple components need to share it.</li>
+                    <li><strong>Use Context Sparingly</strong> for global data (theme, user), not for high-frequency updates.</li>
+                    <li><strong>Clean up Side Effects</strong> in <code>useEffect</code> to prevent memory leaks.</li>
+                    <li><strong>Write Custom Hooks</strong> to extract reusable logic.</li>
+                    <li><strong>Avoid Overusing Refs;</strong> prefer controlled components.</li>
+                    <li><strong>Use Error Boundaries</strong> to prevent the whole app from crashing.</li>
+                </ol>
+            </section>
+
+        </main>
+    </div>
+
+    <a href="#main-content" class="back-to-top" aria-label="Back to top" title="Back to top">⬆</a>
+
+    <footer>
+        <p>⚛️ <strong>React Complete Reference Guide</strong> — A comprehensive educational resource. &copy; 2026. Built with semantic HTML &amp; modern CSS. |
+            <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">Official React Docs</a>
+        </p>
+    </footer>
+</body>
+</html>

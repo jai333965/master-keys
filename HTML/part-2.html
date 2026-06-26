@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete HTML Masterclass — Beginner to Advanced (2026 Edition)</title>
+<style>
+:root{
+  --paper:#FAF7F1;
+  --paper-2:#F1ECE2;
+  --ink:#1C1A17;
+  --muted:#736B5E;
+  --line:#E3DCCC;
+  --panel:#15130F;
+  --panel-2:#1F1C16;
+  --accent:#E34F26;
+  --accent-2:#F49342;
+  --teal:#1F8A82;
+  --teal-light:#E3F2EF;
+  --amber:#A8731B;
+  --amber-light:#FBF0DC;
+  --code-text:#EDE6D6;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+h1,h2,h3,h4{
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  margin:0;
+}
+code,pre,.mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+
+/* progress bar */
+#progressBar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;z-index:999;transition:width .1s;}
+
+/* layout */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:268px;flex-shrink:0;background:var(--panel);color:var(--code-text);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:#3a352b;border-radius:4px;}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;border-bottom:1px solid #2c2820;margin-bottom:14px;}
+.brand-tag{
+  font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;
+  font-size:1.3rem;background:#221f18;padding:6px 9px;border-radius:8px;
+}
+.brand-title{margin:0;font-size:.95rem;font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif;}
+.brand-sub{margin:0;font-size:.72rem;color:#8d8470;letter-spacing:.04em;text-transform:uppercase;}
+.toc{display:flex;flex-direction:column;gap:1px;}
+.toc-group-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#7c735f;margin:16px 10px 6px;}
+.toc a{
+  display:flex;align-items:baseline;gap:8px;padding:7px 10px;border-radius:8px;font-size:.83rem;color:#bdb49d;
+}
+.toc a .n{font-family:'JetBrains Mono',monospace;color:#6f6650;font-size:.72rem;}
+.toc a:hover{background:#221f18;color:#fff;}
+.toc a.active{background:#241f15;color:var(--accent-2);}
+.toc a.active .n{color:var(--accent);}
+
+.content{flex:1;min-width:0;}
+.wrap{max-width:920px;margin:0 auto;padding:0 36px;}
+
+/* hero */
+.hero{padding:74px 0 50px;border-bottom:1px solid var(--line);}
+.eyebrow{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.82rem;margin:0 0 14px;letter-spacing:.02em;}
+.hero h1{font-size:2.7rem;line-height:1.08;max-width:760px;}
+.hero .hero-sub{font-size:1.15rem;color:var(--muted);margin-top:10px;font-weight:500;}
+.hero p.desc{max-width:680px;color:var(--muted);margin-top:18px;font-size:1.02rem;}
+.stat-row{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;margin-right:28px;}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;color:var(--ink);}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+/* sections */
+.section{padding:58px 0;border-bottom:1px solid var(--line);}
+.section.tight{padding:44px 0;}
+.section-kicker{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;}
+
+/* module header */
+.module{padding:64px 0;border-bottom:1px solid var(--line);}
+.module-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px;}
+.tag-num{
+  font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);
+  background:#FCEFE8;border:1px solid #F3D6C2;border-radius:9px;padding:6px 11px;
+  font-size:.92rem;white-space:nowrap;margin-top:4px;
+}
+.module-head h2{font-size:1.65rem;}
+.definition{font-size:1.05rem;color:var(--ink);margin:0 0 22px;max-width:740px;}
+.definition b{color:var(--accent);}
+
+/* topic cards / types grid */
+.grid{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 30px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;flex:1 1 208px;margin:5px;}
+.card h4{font-size:.92rem;font-family:'JetBrains Mono',monospace;color:var(--ink);margin-bottom:5px;}
+.card p{font-size:.85rem;color:var(--muted);margin:0;}
+
+/* code + preview demo */
+.demo{display:flex;flex-wrap:wrap;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:22px 0;box-shadow:0 8px 24px -16px rgba(0,0,0,.25);}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.code-pane{background:var(--panel);color:var(--code-text);min-width:0;flex:1 1 360px;}
+.pane-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel-2);font-size:.74rem;color:#9b9180;font-family:'JetBrains Mono',monospace;}
+.pane-bar .dots{display:flex;gap:5px;margin-right:6px;}
+.pane-bar .dots span{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.pane-bar .dots span:nth-child(1){background:#E0605A;}
+.pane-bar .dots span:nth-child(2){background:#E8B450;}
+.pane-bar .dots span:nth-child(3){background:#62C078;}
+pre.code{margin:0;padding:18px 16px;font-size:.82rem;overflow-x:auto;line-height:1.65;}
+pre.code .tag{color:var(--accent-2);}
+pre.code .attr{color:#7FC6BE;}
+pre.code .str{color:#D9B774;}
+pre.code .cmt{color:#6b6356;font-style:italic;}
+.preview-pane{background:#fff;display:flex;flex-direction:column;min-width:0;flex:1 1 360px;}
+.preview-pane .pane-bar{background:#EFEAE0;color:#8b8270;}
+.preview-pane .url{background:#fff;border:1px solid #ddd5c4;border-radius:6px;padding:2px 10px;font-size:.7rem;color:#9a9180;flex:1;}
+.preview-body{padding:18px 16px;font-size:.92rem;overflow:auto;flex:1;color:#222;}
+@media (max-width:760px){.demo{grid-template-columns:1fr;}}
+
+/* callouts */
+.callout{border-radius:10px;padding:14px 16px;margin:16px 0;font-size:.92rem;border-left:4px solid;}
+.callout.mistake{background:var(--amber-light);border-color:var(--amber);}
+.callout.tip{background:var(--teal-light);border-color:var(--teal);}
+.callout b{display:block;font-family:'Space Grotesk',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.callout.mistake b{color:var(--amber);}
+.callout.tip b{color:var(--teal);}
+
+/* interview box */
+.interview-box{background:var(--panel);color:var(--code-text);border-radius:var(--radius);padding:22px 24px;margin-top:24px;}
+.interview-box h4{color:#fff;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.interview-box h4:before{content:"</>";color:var(--accent);font-family:'JetBrains Mono',monospace;}
+.interview-box ol{margin:0;padding-left:22px;}
+.interview-box li{margin-bottom:8px;font-size:.9rem;color:#cfc6b1;}
+.interview-box li b{color:#fff;}
+
+/* projects */
+.proj-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.proj-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--paper-2);flex:1 1 220px;margin:6px;}
+.proj-level{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);}
+.proj-card h4{margin:6px 0 6px;font-size:1.02rem;}
+.proj-card p{margin:0;color:var(--muted);font-size:.86rem;}
+
+/* roadmap diagram */
+.roadmap-wrap{overflow-x:auto;padding:10px 0 4px;}
+
+/* career roadmap */
+.career-track{display:flex;flex-direction:column;gap:0;border-left:2px dashed var(--line);margin-left:10px;padding-left:30px;}
+.career-step{position:relative;padding:18px 0;}
+.career-step:before{content:"";position:absolute;left:-37px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);}
+.career-step h4{font-size:1rem;margin-bottom:4px;}
+.career-step p{margin:0;color:var(--muted);font-size:.9rem;}
+
+/* faq accordion-like list reused for top interview Qs */
+.qa-list{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.qa{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--paper-2);margin-bottom:8px;}
+.qa .q{font-weight:700;font-size:.92rem;margin-bottom:5px;}
+.qa .q .qn{color:var(--accent);font-family:'JetBrains Mono',monospace;margin-right:6px;}
+.qa .a{font-size:.87rem;color:var(--muted);margin:0;}
+
+.tag-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:var(--ink);margin:3px;}
+
+footer{padding:50px 0 80px;text-align:center;color:var(--muted);font-size:.85rem;}
+footer .brand-tag{display:inline-block;}
+
+table.ref{width:100%;border-collapse:collapse;margin:18px 0;font-size:.88rem;}
+table.ref th,table.ref td{border:1px solid var(--line);padding:9px 12px;text-align:left;}
+table.ref th{background:var(--paper-2);font-family:'Space Grotesk',sans-serif;font-size:.82rem;}
+
+.toggle-mobile{display:none;}
+@media (max-width:880px){
+  .sidebar{position:fixed;left:-280px;top:0;z-index:50;transition:left .25s;box-shadow:10px 0 30px rgba(0,0,0,.2);}
+  .sidebar.open{left:0;}
+  .toggle-mobile{display:flex;position:fixed;bottom:18px;right:18px;z-index:60;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:1.2rem;border:none;box-shadow:0 8px 20px rgba(227,79,38,.4);}
+  .wrap{padding:0 20px;}
+  .hero h1{font-size:2.1rem;}
+}
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-tag">&lt;/&gt;</span>
+      <div>
+        <p class="brand-title">HTML Masterclass</p>
+        <p class="brand-sub">2026 Edition</p>
+      </div>
+    </div>
+    <nav class="toc" id="toc">
+      <a href="#top" class="n">~</a>
+      <a href="#roadmap"><span class="n">::</span>Roadmap</a>
+      <p class="toc-group-label">Foundations</p>
+      <a href="#m1"><span class="n">01</span>Introduction to HTML</a>
+      <a href="#m2"><span class="n">02</span>Document Structure</a>
+      <a href="#m3"><span class="n">03</span>Tags, Elements, Attributes</a>
+      <a href="#m4"><span class="n">04</span>Headings &amp; Paragraphs</a>
+      <a href="#m5"><span class="n">05</span>Text Formatting</a>
+      <p class="toc-group-label">Content &amp; Media</p>
+      <a href="#m6"><span class="n">06</span>Links</a>
+      <a href="#m7"><span class="n">07</span>Images</a>
+      <a href="#m8"><span class="n">08</span>Lists</a>
+      <a href="#m9"><span class="n">09</span>Tables</a>
+      <a href="#m10"><span class="n">10</span>Forms</a>
+      <a href="#m11"><span class="n">11</span>Multimedia</a>
+      <a href="#m12"><span class="n">12</span>Graphics — SVG &amp; Canvas</a>
+      <p class="toc-group-label">Structure &amp; Modern HTML</p>
+      <a href="#m13"><span class="n">13</span>Semantic Elements</a>
+      <a href="#m14"><span class="n">14</span>Layout Techniques</a>
+      <a href="#m15"><span class="n">15</span>Iframes &amp; Embedding</a>
+      <a href="#m16"><span class="n">16</span>Meta Tags &amp; SEO</a>
+      <a href="#m17"><span class="n">17</span>Accessibility</a>
+      <a href="#m18"><span class="n">18</span>HTML APIs</a>
+      <a href="#m19"><span class="n">19</span>Best Practices</a>
+      <a href="#m20"><span class="n">20</span>Projects</a>
+      <p class="toc-group-label">Career</p>
+      <a href="#interview"><span class="n">::</span>Interview Prep (100 Qs)</a>
+      <a href="#career"><span class="n">::</span>Career Roadmap</a>
+    </nav>
+  </aside>
+
+  <button class="toggle-mobile" id="navToggle">≡</button>
+
+  <main class="content">
+    <div class="wrap">
+
+      <header class="hero" id="top">
+        <p class="eyebrow">&lt;html&gt; complete reference /</p>
+        <h1>Complete HTML Masterclass</h1>
+        <p class="hero-sub">Beginner to Advanced — 2026 Edition</p>
+        <p class="desc">Every tag, attribute, and pattern in modern HTML — explained with live, side-by-side code and rendered output, the way you'd see it in a real editor. Built as a self-contained reference: 20 modules, hands-on projects, and a 100-question interview prep section, all in one file you can open offline, study from, and revisit before interviews.</p>
+        <div class="stat-row">
+          <div class="stat"><b>20</b><span>Modules</span></div>
+          <div class="stat"><b>60+</b><span>Live Examples</span></div>
+          <div class="stat"><b>100</b><span>Interview Qs</span></div>
+          <div class="stat"><b>4</b><span>Real Projects</span></div>
+        </div>
+      </header>
+
+      <section class="section" id="roadmap">
+        <p class="section-kicker">Visual roadmap</p>
+        <h2 style="font-size:1.7rem;margin-bottom:6px;">The HTML Learning Path — 2026</h2>
+        <p style="color:var(--muted);max-width:680px;margin-top:8px;">Follow this path top to bottom. Each stage builds on the one before it — skipping ahead is how beginners end up with shaky fundamentals.</p>
+        <div class="roadmap-wrap">
+<svg viewBox="0 0 880 414" width="100%" style="min-width:760px;max-width:880px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E34F26"/>
+    </marker>
+  </defs>
+  <!-- row connectors row1 (L>R) -->
+  <line x1="200" y1="48" x2="232" y2="48" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="48" x2="452" y2="48" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="48" x2="672" y2="48" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- drop col4 row1->row2 -->
+  <line x1="770" y1="76" x2="770" y2="118" stroke="#1F8A82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- row2 (R>L) -->
+  <line x1="680" y1="154" x2="648" y2="154" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="154" x2="428" y2="154" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="240" y1="154" x2="208" y2="154" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- drop col1 row2->row3 -->
+  <line x1="110" y1="182" x2="110" y2="224" stroke="#1F8A82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- row3 (L>R) -->
+  <line x1="200" y1="260" x2="232" y2="260" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="260" x2="452" y2="260" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="260" x2="672" y2="260" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- drop col4 row3->row4 -->
+  <line x1="770" y1="288" x2="770" y2="330" stroke="#1F8A82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- row4 (R>L) -->
+  <line x1="680" y1="366" x2="648" y2="366" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="366" x2="428" y2="366" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="240" y1="366" x2="208" y2="366" stroke="#E34F26" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ROW 1 -->
+  <g font-family="JetBrains Mono, monospace">
+    <rect x="20" y="20" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="110" y="42" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">01</text>
+    <text x="110" y="60" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">HTML Basics</text>
+
+    <rect x="240" y="20" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="330" y="42" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">02</text>
+    <text x="330" y="60" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Tags &amp; Elements</text>
+
+    <rect x="460" y="20" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="550" y="42" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">03</text>
+    <text x="550" y="60" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Attributes</text>
+
+    <rect x="680" y="20" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="770" y="42" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">04</text>
+    <text x="770" y="60" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Text Formatting</text>
+
+    <!-- ROW 2 -->
+    <rect x="680" y="126" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="770" y="148" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">05</text>
+    <text x="770" y="166" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Links</text>
+
+    <rect x="460" y="126" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="550" y="148" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">06</text>
+    <text x="550" y="166" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Images</text>
+
+    <rect x="240" y="126" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="330" y="148" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">07</text>
+    <text x="330" y="166" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Lists</text>
+
+    <rect x="20" y="126" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="110" y="148" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">08</text>
+    <text x="110" y="166" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Tables</text>
+
+    <!-- ROW 3 -->
+    <rect x="20" y="232" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="110" y="254" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">09</text>
+    <text x="110" y="272" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Forms</text>
+
+    <rect x="240" y="232" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="330" y="254" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">10</text>
+    <text x="330" y="272" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Multimedia</text>
+
+    <rect x="460" y="232" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="550" y="254" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">11</text>
+    <text x="550" y="272" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Semantic HTML</text>
+
+    <rect x="680" y="232" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="770" y="254" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">12</text>
+    <text x="770" y="272" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">SEO &amp; Meta Tags</text>
+
+    <!-- ROW 4 -->
+    <rect x="680" y="338" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="770" y="360" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">13</text>
+    <text x="770" y="378" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Accessibility</text>
+
+    <rect x="460" y="338" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="550" y="360" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">14</text>
+    <text x="550" y="378" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">HTML APIs</text>
+
+    <rect x="240" y="338" width="180" height="56" rx="10" fill="#15130F"/>
+    <text x="330" y="360" fill="#E34F26" font-size="11" text-anchor="middle" font-weight="700">15</text>
+    <text x="330" y="378" fill="#EDE6D6" font-size="13" text-anchor="middle" font-weight="700">Projects</text>
+
+    <rect x="20" y="338" width="180" height="56" rx="10" fill="#E34F26"/>
+    <text x="110" y="360" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">16</text>
+    <text x="110" y="378" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Interview Prep</text>
+  </g>
+</svg>
+        </div>
+      </section>
+
+<!-- MODULE 1 -->
+<section class="module" id="m1">
+  <div class="module-head">
+    <span class="tag-num">&lt;01&gt;</span>
+    <h2>Introduction to HTML</h2>
+  </div>
+  <p class="definition"><b>HTML (HyperText Markup Language)</b> is the standard markup language used to structure content on the web. It isn't a programming language — it has no logic, loops, or variables. Instead, it tells the browser <i>what</i> each piece of content is: a heading, a paragraph, a list, an image — so the browser knows how to display and organize it.</p>
+
+  <h3 style="font-size:1.05rem;margin-bottom:8px;">A Brief History</h3>
+  <p style="color:var(--muted);max-width:700px;">HTML was created by <b>Tim Berners-Lee</b> in 1991 while working at CERN, as a way to share linked documents over the early internet. It has gone through major revisions ever since, each adding capabilities the web needed at the time.</p>
+
+  <table class="ref">
+    <thead><tr><th>Version</th><th>Year</th><th>Key Addition</th></tr></thead>
+    <tbody>
+      <tr><td>HTML 1.0</td><td>1993</td><td>Basic tags: headings, paragraphs, links</td></tr>
+      <tr><td>HTML 2.0</td><td>1995</td><td>Forms, first official spec (IETF)</td></tr>
+      <tr><td>HTML 3.2</td><td>1997</td><td>Tables, applets, text flow around images</td></tr>
+      <tr><td>HTML 4.01</td><td>1999</td><td>Stylesheets (CSS) support, scripting, accessibility</td></tr>
+      <tr><td>XHTML</td><td>2000</td><td>Stricter XML-based syntax rules</td></tr>
+      <tr><td>HTML5</td><td>2014 (living standard)</td><td>Semantic tags, audio/video, canvas, APIs — current standard</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip"><b>Good to know</b>HTML5 is a "living standard" maintained by WHATWG — it has no fixed final version. New elements and APIs are added incrementally rather than in big numbered releases like HTML 1 → 4.</div>
+
+  <h3 style="font-size:1.05rem;margin:26px 0 8px;">How Websites Work</h3>
+  <div class="grid">
+    <div class="card"><h4>1. Request</h4><p>Your browser sends an HTTP request to a server for a URL (e.g. example.com).</p></div>
+    <div class="card"><h4>2. Response</h4><p>The server sends back HTML (plus linked CSS, JS, images) as plain text.</p></div>
+    <div class="card"><h4>3. Parse</h4><p>The browser parses the HTML into a tree structure called the DOM.</p></div>
+    <div class="card"><h4>4. Render</h4><p>CSS is applied and the page is painted to the screen; JS adds interactivity.</p></div>
+  </div>
+
+  <h3 style="font-size:1.05rem;margin:26px 0 8px;">Frontend vs Backend</h3>
+  <table class="ref">
+    <thead><tr><th></th><th>Frontend</th><th>Backend</th></tr></thead>
+    <tbody>
+      <tr><td>Runs where?</td><td>User's browser (client)</td><td>Server</td></tr>
+      <tr><td>Languages</td><td>HTML, CSS, JavaScript</td><td>Python, Node.js, Java, PHP, etc.</td></tr>
+      <tr><td>Responsible for</td><td>Layout, styling, user interaction</td><td>Data, business logic, databases, auth</td></tr>
+      <tr><td>Visible to user?</td><td>Yes, directly</td><td>No, only through API responses</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:1.05rem;margin:26px 0 8px;">Setting Up Your Environment</h3>
+  <div class="grid">
+    <div class="card"><h4>Install VS Code</h4><p>Download from code.visualstudio.com — free, lightweight, and the industry-standard editor for web dev.</p></div>
+    <div class="card"><h4>Live Server extension</h4><p>Auto-reloads your browser every time you save a file — install from the Extensions tab.</p></div>
+    <div class="card"><h4>Create a folder</h4><p>Make one project folder, then an <code>index.html</code> file inside it to start.</p></div>
+    <div class="card"><h4>Open in browser</h4><p>Right-click the file → "Open with Live Server", or just double-click it.</p></div>
+  </div>
+
+  <h3 style="font-size:1.05rem;margin:26px 0 8px;">Your First HTML Page</h3>
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>index.html</div>
+      <pre class="code" data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;p&gt;This is my very first HTML page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">file:///index.html</span></div>
+      <div class="preview-body">
+        <h1 style="font-size:1.6rem;margin:0 0 8px;">Hello, World!</h1>
+        <p style="margin:0;">This is my very first HTML page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What is HTML?</b><br>A markup language (not a programming language) used to structure and present content on the web using elements made of tags.</li>
+      <li><b>What is the latest version of HTML?</b><br>HTML5, maintained as a "living standard" by WHATWG — it's continuously updated rather than released in fixed version numbers.</li>
+      <li><b>Is HTML case-sensitive?</b><br>No. <code>&lt;DIV&gt;</code> and <code>&lt;div&gt;</code> are treated the same, though lowercase is the universal convention.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 2 -->
+<section class="module" id="m2">
+  <div class="module-head">
+    <span class="tag-num">&lt;02&gt;</span>
+    <h2>HTML Document Structure</h2>
+  </div>
+  <p class="definition">Every valid HTML document follows the same skeleton. Browsers expect this structure to correctly interpret your page's language, character set, and content — getting it wrong can cause rendering quirks or broken encoding.</p>
+
+  <div class="grid">
+    <div class="card"><h4>&lt;!DOCTYPE html&gt;</h4><p>Tells the browser to render in standards mode using HTML5 rules. Must be the very first line.</p></div>
+    <div class="card"><h4>&lt;html&gt;</h4><p>The root element wrapping the entire page. Use the <code>lang</code> attribute for accessibility and SEO.</p></div>
+    <div class="card"><h4>&lt;head&gt;</h4><p>Metadata container — not visible on the page itself: title, charset, links to CSS, SEO tags.</p></div>
+    <div class="card"><h4>&lt;title&gt;</h4><p>Text shown in the browser tab and used as the default search-result headline.</p></div>
+    <div class="card"><h4>&lt;body&gt;</h4><p>Everything visible to the user lives here: text, images, forms, scripts.</p></div>
+    <div class="card"><h4>&lt;meta charset&gt;</h4><p>Declares character encoding — almost always <code>UTF-8</code> to support all languages and symbols.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>boilerplate.html</div>
+      <pre class="code" data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Document Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Visible page content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">about:blank</span></div>
+      <div class="preview-body" style="color:#999;display:flex;align-items:center;justify-content:center;font-size:.85rem;">Empty &lt;body&gt; → nothing renders yet</div>
+    </div>
+  </div>
+
+  <div class="callout mistake"><b>Common mistake</b>Forgetting the viewport meta tag. Without <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>, mobile browsers render a desktop-width page and shrink it — breaking responsive layouts entirely.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What is the purpose of DOCTYPE?</b><br>It tells the browser which HTML version/rendering mode to use, preventing it from falling into "quirks mode."</li>
+      <li><b>Difference between &lt;head&gt; and &lt;body&gt;?</b><br><code>&lt;head&gt;</code> holds non-visible metadata (title, links, meta tags); <code>&lt;body&gt;</code> holds everything the user actually sees.</li>
+      <li><b>Why is the charset meta tag important?</b><br>It ensures text — especially special characters and non-English languages — renders correctly instead of showing garbled symbols.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 3 -->
+<section class="module" id="m3">
+  <div class="module-head">
+    <span class="tag-num">&lt;03&gt;</span>
+    <h2>HTML Elements, Tags &amp; Attributes</h2>
+  </div>
+  <p class="definition">These three words are used loosely in everyday speech but mean precise, different things — a favorite interview distinction.</p>
+
+  <div class="grid">
+    <div class="card"><h4>Tag</h4><p>The markup itself, wrapped in angle brackets: <code>&lt;p&gt;</code> is the opening tag, <code>&lt;/p&gt;</code> the closing tag.</p></div>
+    <div class="card"><h4>Element</h4><p>The opening tag + content + closing tag together: <code>&lt;p&gt;Hello&lt;/p&gt;</code> is one element.</p></div>
+    <div class="card"><h4>Attribute</h4><p>Extra information added inside the opening tag: <code>&lt;img src="cat.jpg"&gt;</code> — <code>src</code> is the attribute.</p></div>
+    <div class="card"><h4>Empty / Void Tags</h4><p>Self-closing, no children or closing tag: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;hr&gt;</code>.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>nesting.html</div>
+      <pre class="code" data-lang="html">&lt;div class="card" id="profile" data-user="iyyappan"&gt;
+  &lt;h2&gt;Nested Elements&lt;/h2&gt;
+  &lt;p&gt;A &lt;strong&gt;child&lt;/strong&gt; element lives inside its parent.&lt;/p&gt;
+  &lt;img src="avatar.png" alt="User avatar" width="60"&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <div style="border:1px solid #ddd;border-radius:8px;padding:12px;">
+          <h2 style="font-size:1rem;margin:0 0 6px;">Nested Elements</h2>
+          <p style="margin:0 0 8px;font-size:.88rem;">A <strong>child</strong> element lives inside its parent.</p>
+          <div style="width:60px;height:60px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#999;">img</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip"><b>Best practice</b>Always close tags that need closing, even when browsers are lenient about it. Unclosed tags are a top source of layout bugs that "fix themselves" unpredictably as the DOM tries to recover.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Difference between tags and elements?</b><br>A tag is just the markup syntax (<code>&lt;p&gt;</code>); an element is the tag plus its content and closing tag.</li>
+      <li><b>What are attributes used for?</b><br>To configure or add metadata to an element — styling hooks (<code>class</code>, <code>id</code>), behavior (<code>disabled</code>), or data (<code>src</code>, <code>href</code>).</li>
+      <li><b>Can an element have multiple attributes?</b><br>Yes — any number, separated by spaces, in any order, inside the opening tag.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 4 -->
+<section class="module" id="m4">
+  <div class="module-head">
+    <span class="tag-num">&lt;04&gt;</span>
+    <h2>HTML Headings &amp; Paragraphs</h2>
+  </div>
+  <p class="definition">Headings (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) create a document's outline — used by screen readers and search engines to understand hierarchy, not just to make text big. Use exactly <b>one</b> <code>&lt;h1&gt;</code> per page.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>headings.html</div>
+      <pre class="code" data-lang="html">&lt;h1&gt;Heading Level 1&lt;/h1&gt;
+&lt;h2&gt;Heading Level 2&lt;/h2&gt;
+&lt;h3&gt;Heading Level 3&lt;/h3&gt;
+&lt;h4&gt;Heading Level 4&lt;/h4&gt;
+&lt;h5&gt;Heading Level 5&lt;/h5&gt;
+&lt;h6&gt;Heading Level 6&lt;/h6&gt;
+
+&lt;p&gt;A paragraph of body text.&lt;/p&gt;
+&lt;p&gt;Line one&lt;br&gt;Line two (line break, not a new paragraph)&lt;/p&gt;
+&lt;hr&gt;
+&lt;pre&gt;  Preformatted text
+  keeps    spacing
+  and line breaks.&lt;/pre&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <h1 style="font-size:1.5rem;margin:0 0 4px;">Heading Level 1</h1>
+        <h2 style="font-size:1.25rem;margin:0 0 4px;">Heading Level 2</h2>
+        <h3 style="font-size:1.1rem;margin:0 0 4px;">Heading Level 3</h3>
+        <h4 style="font-size:1rem;margin:0 0 4px;">Heading Level 4</h4>
+        <h5 style="font-size:.9rem;margin:0 0 4px;">Heading Level 5</h5>
+        <h6 style="font-size:.8rem;margin:0 0 8px;">Heading Level 6</h6>
+        <p style="margin:0 0 6px;font-size:.88rem;">A paragraph of body text.</p>
+        <p style="margin:0 0 8px;font-size:.88rem;">Line one<br>Line two (line break, not a new paragraph)</p>
+        <hr style="border:none;border-top:1px solid #ddd;margin:8px 0;">
+        <pre style="font-size:.78rem;background:#f4f4f4;padding:8px;border-radius:4px;margin:0;">  Preformatted text
+  keeps    spacing
+  and line breaks.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout mistake"><b>Common mistake</b>Choosing heading levels by font size instead of document outline — e.g. using <code>&lt;h3&gt;</code> just because it "looks right," skipping <code>&lt;h2&gt;</code>. Style size with CSS; choose heading level by hierarchy, not appearance.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Which heading has the highest priority?</b><br><code>&lt;h1&gt;</code> — it represents the most important heading and should appear once per page.</li>
+      <li><b>Difference between &lt;br&gt; and a new &lt;p&gt;?</b><br><code>&lt;br&gt;</code> is just a line break within the same block; a new <code>&lt;p&gt;</code> starts a separate paragraph with its own margin.</li>
+      <li><b>What does &lt;pre&gt; do?</b><br>Preserves whitespace and line breaks exactly as written, rendered in a monospace font — useful for code or ASCII content.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 5 -->
+<section class="module" id="m5">
+  <div class="module-head">
+    <span class="tag-num">&lt;05&gt;</span>
+    <h2>Text Formatting Tags</h2>
+  </div>
+  <p class="definition">HTML has both <b>semantic</b> formatting tags (meaning-based, like <code>&lt;strong&gt;</code> for importance) and purely <b>presentational</b> ones (visual-only, like <code>&lt;b&gt;</code>). Prefer semantic tags — they help screen readers and SEO, and you still style the visuals with CSS.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>formatting.html</div>
+      <pre class="code" data-lang="html">&lt;p&gt;
+  &lt;b&gt;Bold text&lt;/b&gt; vs &lt;strong&gt;Important text&lt;/strong&gt;&lt;br&gt;
+  &lt;i&gt;Italic text&lt;/i&gt; vs &lt;em&gt;Emphasized text&lt;/em&gt;&lt;br&gt;
+  &lt;u&gt;Underlined&lt;/u&gt; and &lt;mark&gt;highlighted&lt;/mark&gt; text&lt;br&gt;
+  Normal&lt;sub&gt;subscript&lt;/sub&gt; and Normal&lt;sup&gt;superscript&lt;/sup&gt;&lt;br&gt;
+  &lt;small&gt;Fine print text&lt;/small&gt;&lt;br&gt;
+  &lt;del&gt;Old price $40&lt;/del&gt; &lt;ins&gt;New price $25&lt;/ins&gt;
+&lt;/p&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body" style="font-size:.88rem;line-height:1.9;">
+        <b>Bold text</b> vs <strong>Important text</strong><br>
+        <i>Italic text</i> vs <em>Emphasized text</em><br>
+        <u>Underlined</u> and <mark>highlighted</mark> text<br>
+        Normal<sub>subscript</sub> and Normal<sup>superscript</sup><br>
+        <small>Fine print text</small><br>
+        <del>Old price $40</del> <ins>New price $25</ins>
+      </div>
+    </div>
+  </div>
+
+  <table class="ref">
+    <thead><tr><th>Tag</th><th>Type</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;b&gt;</code></td><td>Presentational</td><td>Visually bold, no extra importance implied</td></tr>
+      <tr><td><code>&lt;strong&gt;</code></td><td>Semantic</td><td>Strong importance — read with emphasis by screen readers</td></tr>
+      <tr><td><code>&lt;i&gt;</code></td><td>Presentational</td><td>Visually italic (e.g. foreign words, ship names)</td></tr>
+      <tr><td><code>&lt;em&gt;</code></td><td>Semantic</td><td>Stressed emphasis — changes the meaning of the sentence</td></tr>
+    </tbody>
+  </table>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Difference between &lt;b&gt; and &lt;strong&gt;?</b><br>Visually identical by default, but <code>&lt;strong&gt;</code> conveys semantic importance to assistive technology and search engines; <code>&lt;b&gt;</code> is purely stylistic.</li>
+      <li><b>Difference between &lt;i&gt; and &lt;em&gt;?</b><br><code>&lt;em&gt;</code> implies emphasis that changes meaning; <code>&lt;i&gt;</code> is for text that's stylistically offset (titles, terms) without added emphasis.</li>
+      <li><b>What does &lt;mark&gt; do?</b><br>Highlights text for reference, like a highlighter pen — commonly used to show search-term matches.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 6 -->
+<section class="module" id="m6">
+  <div class="module-head">
+    <span class="tag-num">&lt;06&gt;</span>
+    <h2>HTML Links</h2>
+  </div>
+  <p class="definition">The <code>&lt;a&gt;</code> (anchor) tag is what makes HTML "hypertext" — it connects documents together. The destination goes in the <code>href</code> attribute.</p>
+
+  <div class="grid">
+    <div class="card"><h4>Internal Link</h4><p><code>&lt;a href="about.html"&gt;</code> — points to another page in the same site.</p></div>
+    <div class="card"><h4>External Link</h4><p><code>&lt;a href="https://..."&gt;</code> — full URL pointing off-site.</p></div>
+    <div class="card"><h4>Email Link</h4><p><code>&lt;a href="mailto:hi@x.com"&gt;</code> — opens the user's email client.</p></div>
+    <div class="card"><h4>Telephone Link</h4><p><code>&lt;a href="tel:+911234567890"&gt;</code> — dials on mobile devices.</p></div>
+    <div class="card"><h4>Bookmark Link</h4><p><code>&lt;a href="#section2"&gt;</code> — jumps to an element with matching <code>id</code>.</p></div>
+    <div class="card"><h4>New Tab</h4><p><code>target="_blank"</code> opens in a new tab — pair with <code>rel="noopener"</code> for security.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>links.html</div>
+      <pre class="code" data-lang="html">&lt;nav&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+  &lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN Docs&lt;/a&gt;
+  &lt;a href="mailto:hello@example.com"&gt;Email Us&lt;/a&gt;
+  &lt;a href="tel:+919876543210"&gt;Call Us&lt;/a&gt;
+  &lt;a href="#pricing"&gt;Jump to Pricing&lt;/a&gt;
+&lt;/nav&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <nav style="display:flex;flex-direction:column;gap:8px;font-size:.88rem;">
+          <a style="color:#1F8A82;" href="#">Home</a>
+          <a style="color:#1F8A82;" href="#">MDN Docs ↗</a>
+          <a style="color:#1F8A82;" href="#">Email Us</a>
+          <a style="color:#1F8A82;" href="#">Call Us</a>
+          <a style="color:#1F8A82;" href="#">Jump to Pricing</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip"><b>Best practice</b>Relative URLs (<code>about.html</code>) are resolved against the current page's location and break if files move; absolute URLs (<code>https://site.com/about.html</code>) always point to the same place regardless of context.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Difference between relative and absolute URLs?</b><br>A relative URL is path-based from the current file (<code>../images/logo.png</code>); an absolute URL includes the full domain (<code>https://site.com/images/logo.png</code>).</li>
+      <li><b>What does target="_blank" do, and why add rel="noopener"?</b><br>It opens the link in a new tab; <code>rel="noopener"</code> prevents the new page from accessing <code>window.opener</code>, closing a security/performance loophole.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 7 -->
+<section class="module" id="m7">
+  <div class="module-head">
+    <span class="tag-num">&lt;07&gt;</span>
+    <h2>HTML Images</h2>
+  </div>
+  <p class="definition">The <code>&lt;img&gt;</code> tag embeds an image — it's a void element (no closing tag) and always needs <code>src</code> and a meaningful <code>alt</code>.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>images.html</div>
+      <pre class="code" data-lang="html">&lt;img src="mountain.jpg" alt="Snow-capped mountain at sunrise"
+     width="320" height="200" loading="lazy"&gt;
+
+&lt;!-- Responsive image: browser picks the best source --&gt;
+&lt;img src="photo-800.jpg"
+     srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1200.jpg 1200w"
+     sizes="(max-width: 600px) 400px, 800px"
+     alt="Responsive product photo"&gt;
+
+&lt;figure&gt;
+  &lt;img src="chart.png" alt="Sales chart for Q1"&gt;
+  &lt;figcaption&gt;Fig 1. Q1 sales growth by region&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <div style="width:100%;height:90px;background:repeating-linear-gradient(45deg,#eee,#eee 10px,#f6f6f6 10px,#f6f6f6 20px);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:.78rem;margin-bottom:10px;">🏞 mountain.jpg</div>
+        <figure style="margin:0;text-align:center;">
+          <div style="width:100%;height:60px;background:#eef0f3;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:.75rem;">📊 chart.png</div>
+          <figcaption style="font-size:.75rem;color:#888;margin-top:5px;">Fig 1. Q1 sales growth by region</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <table class="ref">
+    <thead><tr><th>Attribute</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>src</code></td><td>Path to the image file (required)</td></tr>
+      <tr><td><code>alt</code></td><td>Text shown if the image fails to load, and read by screen readers (required)</td></tr>
+      <tr><td><code>width</code> / <code>height</code></td><td>Reserves space before the image loads, preventing layout shift</td></tr>
+      <tr><td><code>loading="lazy"</code></td><td>Defers loading until the image nears the viewport</td></tr>
+      <tr><td><code>srcset</code> / <code>sizes</code></td><td>Lets the browser pick the right image size for the screen — true responsive images</td></tr>
+    </tbody>
+  </table>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What is the alt attribute for?</b><br>It provides a text alternative for screen readers and shows when the image can't load — also weighted by search engines for image SEO.</li>
+      <li><b>What's the difference between img and figure/figcaption?</b><br><code>&lt;img&gt;</code> just embeds the image; <code>&lt;figure&gt;</code> groups an image with a caption as one semantic unit.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 8 -->
+<section class="module" id="m8">
+  <div class="module-head">
+    <span class="tag-num">&lt;08&gt;</span>
+    <h2>HTML Lists</h2>
+  </div>
+  <p class="definition">Three kinds of lists: <b>ordered</b> (numbered, sequence matters), <b>unordered</b> (bulleted, sequence doesn't matter), and <b>description</b> (term/definition pairs, like a glossary).</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>menu.html</div>
+      <pre class="code" data-lang="html">&lt;h3&gt;Steps&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;li&gt;Preheat the oven&lt;/li&gt;
+  &lt;li&gt;Mix the batter&lt;/li&gt;
+  &lt;li&gt;Bake for 25 minutes&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Menu&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Coffee
+    &lt;ul&gt;
+      &lt;li&gt;Espresso&lt;/li&gt;
+      &lt;li&gt;Latte&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body" style="font-size:.86rem;">
+        <b>Steps</b>
+        <ol style="margin:4px 0 12px;padding-left:20px;"><li>Preheat the oven</li><li>Mix the batter</li><li>Bake for 25 minutes</li></ol>
+        <b>Menu</b>
+        <ul style="margin:4px 0 12px;padding-left:20px;"><li>Coffee<ul style="padding-left:18px;"><li>Espresso</li><li>Latte</li></ul></li><li>Tea</li></ul>
+        <dl style="margin:0;"><dt style="font-weight:700;">HTML</dt><dd style="margin:0 0 0 16px;color:#555;">HyperText Markup Language</dd></dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Difference between ul and ol?</b><br><code>&lt;ul&gt;</code> renders bullets for unordered items; <code>&lt;ol&gt;</code> auto-numbers items where sequence matters.</li>
+      <li><b>Can lists be nested?</b><br>Yes — a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> can be placed inside an <code>&lt;li&gt;</code> to create sub-lists.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 9 -->
+<section class="module" id="m9">
+  <div class="module-head">
+    <span class="tag-num">&lt;09&gt;</span>
+    <h2>HTML Tables</h2>
+  </div>
+  <p class="definition">Tables display tabular data in rows and columns. Use them for actual data grids — never for page layout (that's what CSS Grid/Flexbox are for).</p>
+
+  <div class="grid">
+    <div class="card"><h4>&lt;table&gt;</h4><p>The container for the whole grid.</p></div>
+    <div class="card"><h4>&lt;tr&gt;</h4><p>Table row.</p></div>
+    <div class="card"><h4>&lt;th&gt; / &lt;td&gt;</h4><p>Header cell (bold, centered by default) / standard data cell.</p></div>
+    <div class="card"><h4>&lt;thead&gt;&lt;tbody&gt;&lt;tfoot&gt;</h4><p>Groups rows semantically — header, body, and footer sections.</p></div>
+    <div class="card"><h4>rowspan / colspan</h4><p>Merge a cell across multiple rows or columns.</p></div>
+    <div class="card"><h4>&lt;caption&gt;</h4><p>A title for the table, read first by screen readers.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>marksheet.html</div>
+      <pre class="code" data-lang="html">&lt;table border="1"&gt;
+  &lt;caption&gt;Student Marksheet&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th colspan="2"&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Maths&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;td&gt;/50&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Science&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;/50&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td colspan="2"&gt;87/100&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <table style="width:100%;border-collapse:collapse;font-size:.82rem;">
+          <caption style="font-size:.78rem;color:#888;margin-bottom:6px;">Student Marksheet</caption>
+          <thead><tr style="background:#f1ece2;"><th style="border:1px solid #ddd;padding:5px;">Subject</th><th colspan="2" style="border:1px solid #ddd;padding:5px;">Marks</th></tr></thead>
+          <tbody>
+            <tr><td style="border:1px solid #ddd;padding:5px;">Maths</td><td style="border:1px solid #ddd;padding:5px;">45</td><td style="border:1px solid #ddd;padding:5px;">/50</td></tr>
+            <tr><td style="border:1px solid #ddd;padding:5px;">Science</td><td style="border:1px solid #ddd;padding:5px;">42</td><td style="border:1px solid #ddd;padding:5px;">/50</td></tr>
+          </tbody>
+          <tfoot><tr style="font-weight:700;"><td style="border:1px solid #ddd;padding:5px;">Total</td><td colspan="2" style="border:1px solid #ddd;padding:5px;">87/100</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Difference between rowspan and colspan?</b><br><code>rowspan</code> merges a cell vertically across rows; <code>colspan</code> merges it horizontally across columns.</li>
+      <li><b>Why shouldn't tables be used for layout?</b><br>Tables are semantically for data; using them for page layout hurts accessibility, responsiveness, and SEO. CSS Grid/Flexbox is the correct modern tool.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 10 -->
+<section class="module" id="m10">
+  <div class="module-head">
+    <span class="tag-num">&lt;10&gt;</span>
+    <h2>HTML Forms (Complete)</h2>
+  </div>
+  <p class="definition">Forms collect user input and submit it to a server. They're the most attribute-heavy part of HTML — and a favorite deep-dive topic in interviews.</p>
+
+  <div class="grid">
+    <div class="card"><h4>&lt;form&gt;</h4><p>Wraps all inputs; <code>action</code> sets the URL, <code>method</code> sets GET or POST.</p></div>
+    <div class="card"><h4>&lt;label&gt;</h4><p>Names a field; clicking it focuses the matching input via <code>for</code>/<code>id</code>.</p></div>
+    <div class="card"><h4>&lt;input&gt;</h4><p>The core field — its behavior changes entirely based on <code>type</code>.</p></div>
+    <div class="card"><h4>&lt;textarea&gt;</h4><p>Multi-line free text input.</p></div>
+    <div class="card"><h4>&lt;select&gt; / &lt;option&gt;</h4><p>A dropdown of predefined choices.</p></div>
+    <div class="card"><h4>&lt;button&gt;</h4><p><code>type="submit"</code> sends the form; <code>type="button"</code> does nothing on its own.</p></div>
+    <div class="card"><h4>&lt;datalist&gt;</h4><p>Gives an input autocomplete suggestions while still allowing free text.</p></div>
+    <div class="card"><h4>&lt;fieldset&gt; / &lt;legend&gt;</h4><p>Groups related fields visually and semantically, with a caption.</p></div>
+  </div>
+
+  <h3 style="font-size:1.05rem;margin:20px 0 6px;">Input Types</h3>
+  <div class="tag-pills">
+    <span class="pill">text</span><span class="pill">password</span><span class="pill">email</span><span class="pill">number</span>
+    <span class="pill">date</span><span class="pill">radio</span><span class="pill">checkbox</span><span class="pill">file</span>
+    <span class="pill">color</span><span class="pill">range</span><span class="pill">search</span><span class="pill">url</span>
+  </div>
+
+  <h3 style="font-size:1.05rem;margin:26px 0 8px;">Project: Registration Form</h3>
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>register.html</div>
+      <pre class="code" data-lang="html">&lt;form action="/register" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Create Account&lt;/legend&gt;
+
+    &lt;label for="name"&gt;Full Name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="pass"&gt;Password&lt;/label&gt;
+    &lt;input type="password" id="pass" name="password" minlength="8" required&gt;
+
+    &lt;label for="dob"&gt;Date of Birth&lt;/label&gt;
+    &lt;input type="date" id="dob" name="dob"&gt;
+
+    &lt;p&gt;Gender:
+      &lt;label&gt;&lt;input type="radio" name="gender" value="m"&gt; Male&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="gender" value="f"&gt; Female&lt;/label&gt;
+    &lt;/p&gt;
+
+    &lt;label&gt;&lt;input type="checkbox" name="terms" required&gt; I agree to the terms&lt;/label&gt;
+
+    &lt;button type="submit"&gt;Create Account&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <form style="font-size:.82rem;display:flex;flex-direction:column;gap:8px;" onsubmit="return false;">
+          <fieldset style="border:1px solid #ddd;border-radius:8px;padding:12px;">
+            <legend style="font-size:.78rem;color:#555;padding:0 6px;">Create Account</legend>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label>Full Name<br><input type="text" placeholder="Iyyappan" style="width:100%;padding:5px;border:1px solid #ccc;border-radius:5px;margin-top:2px;"></label>
+              <label>Email<br><input type="email" placeholder="you@example.com" style="width:100%;padding:5px;border:1px solid #ccc;border-radius:5px;margin-top:2px;"></label>
+              <label>Password<br><input type="password" placeholder="••••••••" style="width:100%;padding:5px;border:1px solid #ccc;border-radius:5px;margin-top:2px;"></label>
+              <label>Date of Birth<br><input type="date" style="width:100%;padding:5px;border:1px solid #ccc;border-radius:5px;margin-top:2px;"></label>
+              <div>Gender:
+                <label style="margin-left:6px;"><input type="radio" name="g"> Male</label>
+                <label style="margin-left:6px;"><input type="radio" name="g"> Female</label>
+              </div>
+              <label><input type="checkbox"> I agree to the terms</label>
+              <button style="margin-top:4px;padding:7px;background:#E34F26;color:#fff;border:none;border-radius:6px;cursor:pointer;">Create Account</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <table class="ref">
+    <thead><tr><th></th><th>GET</th><th>POST</th></tr></thead>
+    <tbody>
+      <tr><td>Data location</td><td>Appended to the URL as a query string</td><td>Sent in the request body, hidden from the URL</td></tr>
+      <tr><td>Visibility</td><td>Visible, bookmarkable, cacheable</td><td>Not visible in the URL</td></tr>
+      <tr><td>Data limit</td><td>Limited by URL length (~2000 chars)</td><td>No practical size limit</td></tr>
+      <tr><td>Best for</td><td>Search, filters — non-sensitive reads</td><td>Logins, sensitive or large data, file uploads</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout mistake"><b>Common mistake</b>Forgetting <code>for</code>/<code>id</code> pairing on labels. Without it, clicking the label text doesn't focus the input — a small thing that meaningfully hurts usability and accessibility.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>GET vs POST?</b><br>GET sends data via the URL (visible, size-limited, cacheable); POST sends it in the request body (hidden, no real size limit) — use POST for sensitive or large data.</li>
+      <li><b>Difference between radio and checkbox?</b><br>Radio buttons sharing the same <code>name</code> allow only one selection; checkboxes allow multiple independent selections.</li>
+      <li><b>What does the required attribute do?</b><br>Triggers built-in browser validation, blocking submission until the field is filled — no JavaScript needed for the basic check.</li>
+      <li><b>Difference between &lt;input type="button"&gt; and &lt;button type="submit"&gt;?</b><br>A plain button does nothing by default (needs JS); a submit button triggers the form's submission automatically.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 11 -->
+<section class="module" id="m11">
+  <div class="module-head">
+    <span class="tag-num">&lt;11&gt;</span>
+    <h2>Multimedia Tags</h2>
+  </div>
+  <p class="definition">HTML5 added native audio/video playback — no plugins (like the old Flash) required.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>player.html</div>
+      <pre class="code" data-lang="html">&lt;video width="320" controls poster="cover.jpg"&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.webm" type="video/webm"&gt;
+  &lt;track src="captions.vtt" kind="subtitles" srclang="en" label="English"&gt;
+  Your browser doesn't support video.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  Your browser doesn't support audio.
+&lt;/audio&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <div style="width:100%;height:90px;background:#222;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:10px;">▶</div>
+        <div style="background:#f1ece2;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:#666;">▶ <div style="flex:1;height:4px;background:#ddd;border-radius:2px;"><div style="width:30%;height:100%;background:#1F8A82;border-radius:2px;"></div></div> 1:02</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip"><b>Best practice</b>Always provide multiple <code>&lt;source&gt;</code> formats (MP4 + WebM) — browser codec support varies, and the browser picks the first one it can play.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What video formats does HTML5 support?</b><br>MP4 (H.264) has the widest support, plus WebM and Ogg — browsers differ, so multiple <code>&lt;source&gt;</code> tags are recommended.</li>
+      <li><b>What does the &lt;track&gt; tag do?</b><br>Adds subtitle/caption files (WebVTT format) to a video for accessibility and multi-language support.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 12 -->
+<section class="module" id="m12">
+  <div class="module-head">
+    <span class="tag-num">&lt;12&gt;</span>
+    <h2>HTML Graphics — SVG &amp; Canvas</h2>
+  </div>
+  <p class="definition">Two ways to draw graphics directly in the browser: <b>SVG</b> describes shapes declaratively as XML (scales perfectly, editable in the DOM); <b>Canvas</b> is a pixel-based surface you draw on imperatively with JavaScript.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>shapes.html</div>
+      <pre class="code" data-lang="html">&lt;!-- SVG: declarative, part of the DOM --&gt;
+&lt;svg width="120" height="120"&gt;
+  &lt;circle cx="60" cy="60" r="50" fill="#E34F26"/&gt;
+  &lt;rect x="10" y="10" width="40" height="40" fill="#1F8A82"/&gt;
+&lt;/svg&gt;
+
+&lt;!-- Canvas: imperative, drawn with JS --&gt;
+&lt;canvas id="myCanvas" width="120" height="120"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('myCanvas').getContext('2d');
+  ctx.fillStyle = '#1F8A82';
+  ctx.fillRect(10, 10, 60, 60);
+&lt;/script&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body" style="display:flex;gap:18px;align-items:center;">
+        <svg width="100" height="100"><circle cx="50" cy="50" r="42" fill="#E34F26"/><rect x="8" y="8" width="34" height="34" fill="#1F8A82"/></svg>
+        <div style="width:100px;height:100px;background:#fafafa;border:1px dashed #ccc;position:relative;">
+          <div style="position:absolute;top:8px;left:8px;width:50px;height:50px;background:#1F8A82;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="ref">
+    <thead><tr><th></th><th>SVG</th><th>Canvas</th></tr></thead>
+    <tbody>
+      <tr><td>Type</td><td>Vector (XML-based)</td><td>Raster (pixel-based)</td></tr>
+      <tr><td>Scaling</td><td>Stays sharp at any size</td><td>Pixelates when scaled up</td></tr>
+      <tr><td>DOM access</td><td>Each shape is an element — styleable with CSS, clickable</td><td>One opaque element — shapes aren't individually addressable</td></tr>
+      <tr><td>Best for</td><td>Icons, logos, charts, diagrams</td><td>Games, image editing, heavy real-time animation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>SVG vs Canvas?</b><br>SVG is a vector, DOM-based format that stays sharp when scaled and supports CSS/event handling per shape; Canvas is a raster, JS-drawn surface better suited to dynamic, pixel-heavy graphics like games.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 13 -->
+<section class="module" id="m13">
+  <div class="module-head">
+    <span class="tag-num">&lt;13&gt;</span>
+    <h2>HTML Semantic Elements</h2>
+  </div>
+  <p class="definition">Semantic tags describe the <i>role</i> of content, not just its appearance. A <code>&lt;div&gt;</code> tells the browser nothing about meaning; <code>&lt;nav&gt;</code> tells it this is navigation.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>blog-layout.html</div>
+      <pre class="code" data-lang="html">&lt;header&gt;
+  &lt;h1&gt;My Blog&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="#"&gt;Home&lt;/a&gt; &lt;a href="#"&gt;About&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Post Title&lt;/h2&gt;
+    &lt;section&gt;
+      &lt;p&gt;Post content goes here...&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;details&gt;
+      &lt;summary&gt;Read more&lt;/summary&gt;
+      &lt;p&gt;Extra hidden content, expandable.&lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;Related posts sidebar&lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;&copy; 2026 My Blog&lt;/footer&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body" style="font-size:.8rem;">
+        <div style="border-bottom:1px solid #ddd;padding-bottom:6px;margin-bottom:8px;"><b>My Blog</b><div style="color:#1F8A82;">Home &nbsp; About</div></div>
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;"><b>Post Title</b><p style="margin:4px 0;color:#555;">Post content goes here...</p>
+            <details><summary style="cursor:pointer;color:#1F8A82;">Read more</summary><p style="margin:4px 0;color:#777;">Extra hidden content, expandable.</p></details>
+          </div>
+          <div style="width:90px;background:#f1ece2;border-radius:6px;padding:6px;color:#888;font-size:.72rem;">Related posts</div>
+        </div>
+        <div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;color:#999;font-size:.75rem;">© 2026 My Blog</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h4>&lt;header&gt;</h4><p>Intro content — logo, title, nav for a page or section.</p></div>
+    <div class="card"><h4>&lt;nav&gt;</h4><p>A block of navigation links.</p></div>
+    <div class="card"><h4>&lt;main&gt;</h4><p>The page's primary content — one per page.</p></div>
+    <div class="card"><h4>&lt;article&gt;</h4><p>Self-contained content that makes sense on its own (a post, a card).</p></div>
+    <div class="card"><h4>&lt;section&gt;</h4><p>A thematic grouping of content, usually with its own heading.</p></div>
+    <div class="card"><h4>&lt;aside&gt;</h4><p>Tangentially related content — sidebars, pull-quotes.</p></div>
+    <div class="card"><h4>&lt;footer&gt;</h4><p>Closing content — copyright, links, contact info.</p></div>
+    <div class="card"><h4>&lt;details&gt;/&lt;summary&gt;</h4><p>Native expand/collapse widget — no JS required.</p></div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What are semantic tags?</b><br>Elements whose name describes their meaning/role (<code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>) rather than generic containers like <code>&lt;div&gt;</code>.</li>
+      <li><b>Advantages of semantic HTML?</b><br>Better accessibility (screen readers understand structure), better SEO, and more readable/maintainable code for other developers.</li>
+      <li><b>Difference between article and section?</b><br><code>&lt;article&gt;</code> is independently distributable content (a blog post); <code>&lt;section&gt;</code> is just a thematic chunk within the page, not necessarily standalone.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 14 -->
+<section class="module" id="m14">
+  <div class="module-head">
+    <span class="tag-num">&lt;14&gt;</span>
+    <h2>HTML Layout Techniques</h2>
+  </div>
+  <p class="definition"><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are the generic, meaning-free containers used to build layout structure when no semantic tag fits.</p>
+
+  <div class="grid">
+    <div class="card"><h4>&lt;div&gt;</h4><p>Block-level generic container — takes its own line, used for layout sections.</p></div>
+    <div class="card"><h4>&lt;span&gt;</h4><p>Inline generic container — sits within a line of text, used to style a fragment.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>layout.html</div>
+      <pre class="code" data-lang="html">&lt;div class="page"&gt;
+  &lt;div class="sidebar"&gt;Sidebar&lt;/div&gt;
+  &lt;div class="main-content"&gt;
+    &lt;p&gt;This word is &lt;span class="highlight"&gt;highlighted&lt;/span&gt; inline.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <div style="display:flex;gap:8px;font-size:.82rem;">
+          <div style="width:70px;background:#1F8A82;color:#fff;border-radius:6px;padding:8px;text-align:center;">Sidebar</div>
+          <div style="flex:1;background:#f7f4ee;border-radius:6px;padding:8px;">This word is <span style="background:#FBF0DC;padding:0 4px;border-radius:3px;">highlighted</span> inline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip"><b>Planning a layout</b>Sketch the structure before writing markup: header → nav → main (with sidebar + content) → footer. Use semantic tags for the structural pieces, and reach for <code>&lt;div&gt;</code> only where no semantic element fits.</div>
+</section>
+<!-- MODULE 15 -->
+<section class="module" id="m15">
+  <div class="module-head">
+    <span class="tag-num">&lt;15&gt;</span>
+    <h2>HTML Iframes &amp; Embedding</h2>
+  </div>
+  <p class="definition">An <code>&lt;iframe&gt;</code> embeds another full HTML document inside the current page — commonly used for maps, videos, and payment widgets.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>embed.html</div>
+      <pre class="code" data-lang="html">&lt;iframe
+  src="https://www.google.com/maps/embed?..."
+  width="100%" height="200"
+  loading="lazy"
+  title="Office location map"&gt;
+&lt;/iframe&gt;
+
+&lt;iframe
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  width="100%" height="200"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">preview</span></div>
+      <div class="preview-body">
+        <div style="width:100%;height:80px;background:#e8ece6;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#999;font-size:.78rem;margin-bottom:8px;">📍 Embedded Map</div>
+        <div style="width:100%;height:80px;background:#222;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;">▶</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout mistake"><b>Common mistake</b>Embedding untrusted third-party content without a <code>sandbox</code> attribute. Always scope permissions explicitly for embedded content you don't control.</div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What is an iframe?</b><br>An inline frame that embeds another HTML document within the current page, rendered as if it were a separate browser window.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 16 -->
+<section class="module" id="m16">
+  <div class="module-head">
+    <span class="tag-num">&lt;16&gt;</span>
+    <h2>HTML Meta Tags &amp; SEO</h2>
+  </div>
+  <p class="definition">Meta tags live in <code>&lt;head&gt;</code> and feed information to browsers, search engines, and social platforms — invisible to the visitor, but critical for discoverability.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>seo-head.html</div>
+      <pre class="code" data-lang="html">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Learn HTML from scratch with live examples."&gt;
+  &lt;meta name="keywords" content="HTML, web development, tutorial"&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+
+  &lt;!-- Open Graph: how the page looks when shared on social media --&gt;
+  &lt;meta property="og:title" content="HTML Masterclass 2026"&gt;
+  &lt;meta property="og:description" content="Beginner to advanced HTML, in one guide."&gt;
+  &lt;meta property="og:image" content="/preview.jpg"&gt;
+&lt;/head&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">google.com/search</span></div>
+      <div class="preview-body">
+        <div style="font-size:.85rem;color:#1a0dab;font-weight:600;">HTML Masterclass 2026</div>
+        <div style="font-size:.72rem;color:#006621;margin:2px 0;">yoursite.com</div>
+        <div style="font-size:.78rem;color:#545454;">Learn HTML from scratch with live examples.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Why is SEO important?</b><br>Good HTML structure and meta tags directly affect how well search engines understand and rank a page, driving organic (free) traffic.</li>
+      <li><b>What does the robots meta tag control?</b><br>Whether search engine crawlers should index the page and follow its links — useful for hiding draft or private pages.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 17 -->
+<section class="module" id="m17">
+  <div class="module-head">
+    <span class="tag-num">&lt;17&gt;</span>
+    <h2>HTML Accessibility</h2>
+  </div>
+  <p class="definition">Accessibility (a11y) means a site works for everyone — including people using screen readers, keyboard-only navigation, or low vision. Most of it is just disciplined, semantic HTML.</p>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>a11y.html</div>
+      <pre class="code" data-lang="html">&lt;button aria-label="Close dialog"&gt;&times;&lt;/button&gt;
+
+&lt;img src="logo.png" alt="Company logo"&gt;
+
+&lt;nav aria-label="Main navigation"&gt;...&lt;/nav&gt;
+
+&lt;div role="alert"&gt;Form submitted successfully.&lt;/div&gt;
+
+&lt;label for="search"&gt;Search&lt;/label&gt;
+&lt;input id="search" type="search"&gt;</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">screen reader output</span></div>
+      <div class="preview-body" style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#444;">
+        "Button: Close dialog"<br>"Image: Company logo"<br>"Navigation: Main navigation"<br>"Alert: Form submitted successfully."<br>"Edit text: Search"
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h4>ARIA roles</h4><p>Attributes like <code>role</code>, <code>aria-label</code> add meaning when no native semantic tag covers a custom widget.</p></div>
+    <div class="card"><h4>Alt text</h4><p>Describes images for users who can't see them — keep it concise and meaningful.</p></div>
+    <div class="card"><h4>Labels</h4><p>Every input needs an associated, visible label for screen readers and click-to-focus.</p></div>
+    <div class="card"><h4>Semantic structure</h4><p>Proper heading order and landmark tags (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>) let users navigate by structure, not just scrolling.</p></div>
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What is accessibility in web development?</b><br>Designing and building so people with disabilities — visual, motor, auditory, cognitive — can perceive, navigate, and interact with a site.</li>
+      <li><b>What is ARIA used for?</b><br>It supplements HTML semantics for custom interactive components that don't have a native equivalent tag, like custom dropdowns or tabs.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 18 -->
+<section class="module" id="m18">
+  <div class="module-head">
+    <span class="tag-num">&lt;18&gt;</span>
+    <h2>HTML APIs Overview</h2>
+  </div>
+  <p class="definition">HTML5 ships with browser APIs accessible through JavaScript that go beyond markup — letting pages access device features and persist data.</p>
+
+  <div class="grid">
+    <div class="card"><h4>Geolocation API</h4><p>Asks the user's permission to read their device location.</p></div>
+    <div class="card"><h4>Drag and Drop API</h4><p>Native dragging of elements — file uploads, sortable lists.</p></div>
+    <div class="card"><h4>Web Storage API</h4><p><code>localStorage</code> and <code>sessionStorage</code> save key-value data in the browser.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="code-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span>storage-demo.js</div>
+      <pre class="code" data-lang="js">// localStorage — persists even after closing the browser
+localStorage.setItem('theme', 'dark');
+const theme = localStorage.getItem('theme');
+
+// sessionStorage — cleared when the tab closes
+sessionStorage.setItem('formDraft', 'Hello');
+
+// Geolocation
+navigator.geolocation.getCurrentPosition(pos =&gt; {
+  console.log(pos.coords.latitude, pos.coords.longitude);
+});</pre>
+    </div>
+    <div class="preview-pane">
+      <div class="pane-bar"><span class="dots"><span></span><span></span><span></span></span><span class="url">console</span></div>
+      <div class="preview-body" style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#444;">
+        &gt; localStorage.getItem('theme')<br>"dark"<br><br>&gt; navigator.geolocation...<br>13.0827, 80.2707
+      </div>
+    </div>
+  </div>
+
+  <table class="ref">
+    <thead><tr><th></th><th>localStorage</th><th>sessionStorage</th></tr></thead>
+    <tbody>
+      <tr><td>Lifetime</td><td>Until explicitly cleared</td><td>Until the tab/window closes</td></tr>
+      <tr><td>Scope</td><td>Shared across all tabs of the same origin</td><td>Isolated per tab</td></tr>
+    </tbody>
+  </table>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>Local Storage vs Session Storage?</b><br>Both store key-value pairs client-side with no expiry mechanism built in, but <code>localStorage</code> persists across browser sessions while <code>sessionStorage</code> is cleared when the tab closes.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 19 -->
+<section class="module" id="m19">
+  <div class="module-head">
+    <span class="tag-num">&lt;19&gt;</span>
+    <h2>HTML Best Practices</h2>
+  </div>
+  <p class="definition">Writing HTML that's clean, valid, and maintainable matters just as much as making it "work" — especially in a team or interview setting.</p>
+
+  <div class="grid">
+    <div class="card"><h4>Indent consistently</h4><p>2 spaces is the common convention — makes nesting depth obvious at a glance.</p></div>
+    <div class="card"><h4>Lowercase tags &amp; attributes</h4><p>Universal convention, improves readability and consistency.</p></div>
+    <div class="card"><h4>Always quote attributes</h4><p><code>class="card"</code>, not <code>class=card</code> — avoids ambiguity with multi-word values.</p></div>
+    <div class="card"><h4>Validate your markup</h4><p>Run pages through the W3C Validator to catch unclosed tags and invalid nesting.</p></div>
+    <div class="card"><h4>Meaningful class/id names</h4><p><code>class="product-card"</code>, not <code>class="div1"</code>.</p></div>
+    <div class="card"><h4>One &lt;h1&gt; per page</h4><p>Preserves a clean document outline for SEO and accessibility.</p></div>
+  </div>
+
+  <div class="callout mistake"><b>Common HTML mistakes</b>
+    Unclosed tags · Missing <code>alt</code> attributes · Using <code>&lt;div&gt;</code> for everything instead of semantic tags · Skipping heading levels · Inline styles everywhere instead of a stylesheet · Forgetting the viewport meta tag · Multiple <code>&lt;h1&gt;</code> tags on one page.
+  </div>
+
+  <div class="interview-box">
+    <h4>Interview Questions</h4>
+    <ol>
+      <li><b>What are common HTML mistakes?</b><br>Unclosed tags, missing <code>alt</code> text, overusing <code>&lt;div&gt;</code> instead of semantic elements, and broken heading hierarchy are the most frequently cited.</li>
+    </ol>
+  </div>
+</section>
+<!-- MODULE 20 -->
+<section class="module" id="m20">
+  <div class="module-head">
+    <span class="tag-num">&lt;20&gt;</span>
+    <h2>HTML Projects</h2>
+  </div>
+  <p class="definition">Theory sticks when you build with it. These four projects each combine the concepts from earlier modules at increasing difficulty.</p>
+
+  <div class="proj-grid">
+    <div class="proj-card">
+      <span class="proj-level">Beginner</span>
+      <h4>Personal Profile Page</h4>
+      <p>One page: heading, profile image, bio paragraph, a list of skills, and social links. Practices headings, images, lists, and links together.</p>
+    </div>
+    <div class="proj-card">
+      <span class="proj-level">Intermediate</span>
+      <h4>Portfolio Website</h4>
+      <p>Multi-section single page: header/nav, about, projects grid, contact form. Practices semantic layout and forms.</p>
+    </div>
+    <div class="proj-card">
+      <span class="proj-level">Advanced</span>
+      <h4>E-Commerce Website Structure</h4>
+      <p>Product listing grid, individual product page with image gallery, cart table, and checkout form — combines tables, forms, and semantic structure at scale.</p>
+    </div>
+    <div class="proj-card">
+      <span class="proj-level">Professional</span>
+      <h4>Multi-page Responsive Website</h4>
+      <p>4–5 linked pages (Home, About, Services, Contact) sharing a consistent header/footer, with SEO meta tags and accessibility considered throughout.</p>
+    </div>
+  </div>
+</section>
+<!-- MODULES_END -->
+
+      <section class="section" id="interview">
+        <p class="section-kicker">Career prep</p>
+        <h2 style="font-size:1.7rem;">HTML Interview Preparation — 100 Questions</h2>
+        <p style="color:var(--muted);max-width:700px;margin-top:8px;">Grouped from fresher-level fundamentals through experienced-developer depth. Skim by category, or use Ctrl/Cmd+F to jump straight to a topic before an interview.</p>
+
+        <h3 style="font-size:1rem;margin:30px 0 4px;color:var(--accent);">A · Fundamentals — Freshers &amp; Viva Questions (1–20)</h3>
+        <div class="qa-list">
+          <div class="qa"><div class="q"><span class="qn">01</span>What does HTML stand for?</div><p class="a">HyperText Markup Language.</p></div>
+          <div class="qa"><div class="q"><span class="qn">02</span>Is HTML a programming language?</div><p class="a">No — it has no logic, loops, or variables; it only describes structure.</p></div>
+          <div class="qa"><div class="q"><span class="qn">03</span>What is the root element of any HTML page?</div><p class="a"><code>&lt;html&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">04</span>Difference between HTML and XHTML?</div><p class="a">XHTML enforces strict XML rules (every tag closed, lowercase only); HTML5 parsing is more forgiving.</p></div>
+          <div class="qa"><div class="q"><span class="qn">05</span>What is a void element? Give two examples.</div><p class="a">An element with no content or closing tag, e.g. <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">06</span>Difference between block-level and inline elements?</div><p class="a">Block elements start on a new line and fill the width available (<code>&lt;div&gt;</code>); inline elements flow within a line of text (<code>&lt;span&gt;</code>).</p></div>
+          <div class="qa"><div class="q"><span class="qn">07</span>Name three block-level elements.</div><p class="a"><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">08</span>Name three inline elements.</div><p class="a"><code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">09</span>Purpose of the &lt;title&gt; tag?</div><p class="a">Sets the browser tab text and the default headline shown in search results.</p></div>
+          <div class="qa"><div class="q"><span class="qn">10</span>Can a &lt;p&gt; tag contain another &lt;p&gt; tag?</div><p class="a">No — block-level content isn't allowed inside <code>&lt;p&gt;</code>; browsers auto-close it.</p></div>
+          <div class="qa"><div class="q"><span class="qn">11</span>Difference between id and class?</div><p class="a"><code>id</code> must be unique per page; <code>class</code> can be reused across many elements.</p></div>
+          <div class="qa"><div class="q"><span class="qn">12</span>How do you write a comment in HTML?</div><p class="a"><code>&lt;!-- comment --&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">13</span>Difference between HTML and CSS?</div><p class="a">HTML structures content; CSS controls its visual presentation.</p></div>
+          <div class="qa"><div class="q"><span class="qn">14</span>What does the lang attribute on &lt;html&gt; do?</div><p class="a">Declares the page's language for screen readers, translators, and search engines.</p></div>
+          <div class="qa"><div class="q"><span class="qn">15</span>How do you add a favicon?</div><p class="a"><code>&lt;link rel="icon" href="favicon.ico"&gt;</code> in the <code>&lt;head&gt;</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">16</span>Difference between async and defer on &lt;script&gt;?</div><p class="a"><code>async</code> runs as soon as it's downloaded (order not guaranteed); <code>defer</code> waits until parsing finishes and preserves order.</p></div>
+          <div class="qa"><div class="q"><span class="qn">17</span>What happens if you forget to close a tag?</div><p class="a">The browser tries to auto-recover, often producing unpredictable nesting and layout bugs.</p></div>
+          <div class="qa"><div class="q"><span class="qn">18</span>Why do HTML entities like &amp;lt; exist?</div><p class="a">To display reserved characters (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>) as text instead of having them parsed as markup.</p></div>
+          <div class="qa"><div class="q"><span class="qn">19</span>Why prefer external CSS/JS files over inline?</div><p class="a">They're cacheable, reusable across pages, and keep structure separate from style/behavior.</p></div>
+          <div class="qa"><div class="q"><span class="qn">20</span>What is the difference between HTML1 and HTML5 in one line?</div><p class="a">HTML5 added semantic tags, native audio/video, canvas, and browser APIs that earlier versions needed plugins for.</p></div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:30px 0 4px;color:var(--accent);">B · Tags, Attributes &amp; Semantic HTML (21–40)</h3>
+        <div class="qa-list">
+          <div class="qa"><div class="q"><span class="qn">21</span>Difference between &lt;section&gt; and &lt;div&gt;?</div><p class="a"><code>&lt;section&gt;</code> implies a meaningful thematic grouping; <code>&lt;div&gt;</code> carries no semantic meaning at all.</p></div>
+          <div class="qa"><div class="q"><span class="qn">22</span>What does the &lt;base&gt; tag do?</div><p class="a">Sets a base URL that all relative links/resources on the page resolve against.</p></div>
+          <div class="qa"><div class="q"><span class="qn">23</span>What does contenteditable do?</div><p class="a">Makes an element's content directly editable by the user in the browser.</p></div>
+          <div class="qa"><div class="q"><span class="qn">24</span>Difference between &lt;link&gt; and &lt;a&gt;?</div><p class="a"><code>&lt;link&gt;</code> connects external resources like CSS in <code>&lt;head&gt;</code>; <code>&lt;a&gt;</code> creates a clickable hyperlink in content.</p></div>
+          <div class="qa"><div class="q"><span class="qn">25</span>Why place &lt;script&gt; near the end of &lt;body&gt;?</div><p class="a">So it doesn't block HTML parsing/rendering while the script downloads and executes.</p></div>
+          <div class="qa"><div class="q"><span class="qn">26</span>What is a data-* attribute for?</div><p class="a">Storing custom data on an element for JavaScript to read, without affecting markup validity.</p></div>
+          <div class="qa"><div class="q"><span class="qn">27</span>What does the &lt;template&gt; tag do?</div><p class="a">Holds inert markup that isn't rendered until JavaScript clones it into the live DOM.</p></div>
+          <div class="qa"><div class="q"><span class="qn">28</span>What does the reversed attribute on &lt;ol&gt; do?</div><p class="a">Numbers the list in descending order instead of ascending.</p></div>
+          <div class="qa"><div class="q"><span class="qn">29</span>Difference between &lt;q&gt; and &lt;blockquote&gt;?</div><p class="a"><code>&lt;q&gt;</code> is for short inline quotes; <code>&lt;blockquote&gt;</code> is for longer, block-level quoted content.</p></div>
+          <div class="qa"><div class="q"><span class="qn">30</span>What does the hidden attribute do?</div><p class="a">Removes an element from the rendered page and accessibility tree without deleting it from the DOM.</p></div>
+          <div class="qa"><div class="q"><span class="qn">31</span>What is &lt;wbr&gt; used for?</div><p class="a">Suggests an optional line-break point inside a long, otherwise unbreakable word or URL.</p></div>
+          <div class="qa"><div class="q"><span class="qn">32</span>What does &lt;abbr&gt; do?</div><p class="a">Marks an abbreviation and can show its full meaning via the <code>title</code> attribute on hover.</p></div>
+          <div class="qa"><div class="q"><span class="qn">33</span>What does spellcheck do on an editable element?</div><p class="a">Tells the browser whether to run spelling/grammar checks on that element's content.</p></div>
+          <div class="qa"><div class="q"><span class="qn">34</span>class vs data-* — when to use which?</div><p class="a"><code>class</code> is a styling hook for CSS; <code>data-*</code> is for custom data meant to be read by JavaScript.</p></div>
+          <div class="qa"><div class="q"><span class="qn">35</span>What is &lt;noscript&gt; for?</div><p class="a">Content that only renders when JavaScript is disabled or unsupported in the browser.</p></div>
+          <div class="qa"><div class="q"><span class="qn">36</span>What does the download attribute on &lt;a&gt; do?</div><p class="a">Forces the browser to download the linked file instead of navigating to it.</p></div>
+          <div class="qa"><div class="q"><span class="qn">37</span>What does rel="nofollow" tell search engines?</div><p class="a">Not to pass ranking credit through that particular link.</p></div>
+          <div class="qa"><div class="q"><span class="qn">38</span>What is &lt;picture&gt; used for?</div><p class="a">Lets the browser pick between multiple image sources based on screen size or format support.</p></div>
+          <div class="qa"><div class="q"><span class="qn">39</span>Difference between &lt;em&gt; and CSS italic styling?</div><p class="a"><code>&lt;em&gt;</code> conveys semantic stress/emphasis to assistive tech; CSS <code>font-style: italic</code> is purely visual.</p></div>
+          <div class="qa"><div class="q"><span class="qn">40</span>Why are semantic tags considered an SEO factor?</div><p class="a">They help search engines correctly identify a page's primary content, navigation, and structure when ranking it.</p></div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:30px 0 4px;color:var(--accent);">C · Forms, Tables &amp; Media (41–60)</h3>
+        <div class="qa-list">
+          <div class="qa"><div class="q"><span class="qn">41</span>What does the placeholder attribute do?</div><p class="a">Shows hint text inside an empty input that disappears once the user types.</p></div>
+          <div class="qa"><div class="q"><span class="qn">42</span>Difference between disabled and readonly?</div><p class="a"><code>disabled</code> fields aren't submitted and can't be focused; <code>readonly</code> fields are submitted but can't be edited.</p></div>
+          <div class="qa"><div class="q"><span class="qn">43</span>What does the pattern attribute validate?</div><p class="a">The input's value against a regular expression before allowing form submission.</p></div>
+          <div class="qa"><div class="q"><span class="qn">44</span>What is autocomplete on an input for?</div><p class="a">Lets the browser suggest or auto-fill previously entered values.</p></div>
+          <div class="qa"><div class="q"><span class="qn">45</span>What does &lt;select multiple&gt; allow?</div><p class="a">Choosing more than one option at once, usually shown as a scrollable list rather than a dropdown.</p></div>
+          <div class="qa"><div class="q"><span class="qn">46</span>What does the form attribute on an input do?</div><p class="a">Associates that input with a <code>&lt;form&gt;</code> elsewhere on the page by matching <code>id</code>, even outside its tags.</p></div>
+          <div class="qa"><div class="q"><span class="qn">47</span>input type="number" vs text with a numeric pattern?</div><p class="a">type="number" gives a numeric keypad on mobile plus built-in min/max/step validation; a pattern just restricts text format.</p></div>
+          <div class="qa"><div class="q"><span class="qn">48</span>What does novalidate on a &lt;form&gt; do?</div><p class="a">Disables the browser's built-in validation, used when validation is handled entirely with custom JavaScript.</p></div>
+          <div class="qa"><div class="q"><span class="qn">49</span>What are colgroup/col used for?</div><p class="a">Applying styles to entire table columns at once, without repeating CSS on every cell.</p></div>
+          <div class="qa"><div class="q"><span class="qn">50</span>What does the scope attribute on &lt;th&gt; do?</div><p class="a">Tells assistive technology whether that header applies to its row or its column.</p></div>
+          <div class="qa"><div class="q"><span class="qn">51</span>How do you make a table responsive?</div><p class="a">Wrap it in a horizontally scrollable container, or restructure into stacked cards at small breakpoints via CSS.</p></div>
+          <div class="qa"><div class="q"><span class="qn">52</span>Why does autoplay video often need muted too?</div><p class="a">Most browsers block autoplay with sound by default; muted autoplay is generally allowed.</p></div>
+          <div class="qa"><div class="q"><span class="qn">53</span>What does preload="metadata" do on video/audio?</div><p class="a">Loads only duration and dimensions upfront instead of the whole file, saving bandwidth.</p></div>
+          <div class="qa"><div class="q"><span class="qn">54</span>Why use &lt;source&gt; instead of src directly on &lt;video&gt;?</div><p class="a"><code>src</code> sets one fixed file; <code>&lt;source&gt;</code> children let the browser pick whichever format it supports.</p></div>
+          <div class="qa"><div class="q"><span class="qn">55</span>What does the accept attribute do on a file input?</div><p class="a">Restricts which file types the picker shows, e.g. <code>accept="image/*"</code>.</p></div>
+          <div class="qa"><div class="q"><span class="qn">56</span>What does multiple do on input type="file"?</div><p class="a">Allows selecting more than one file in a single picker action.</p></div>
+          <div class="qa"><div class="q"><span class="qn">57</span>Why do forms sometimes include a captcha?</div><p class="a">To verify a human, not an automated bot, is submitting the form.</p></div>
+          <div class="qa"><div class="q"><span class="qn">58</span>What does the step attribute control on a number/range input?</div><p class="a">The increment allowed between valid values.</p></div>
+          <div class="qa"><div class="q"><span class="qn">59</span>How do labels improve form accessibility?</div><p class="a">They give every input an accessible name for screen readers and enlarge the clickable target area.</p></div>
+          <div class="qa"><div class="q"><span class="qn">60</span>What does method="dialog" do differently from a normal submit?</div><p class="a">It closes the nearest <code>&lt;dialog&gt;</code> ancestor instead of sending an HTTP request.</p></div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:30px 0 4px;color:var(--accent);">D · Accessibility, SEO &amp; Best Practices (61–80)</h3>
+        <div class="qa-list">
+          <div class="qa"><div class="q"><span class="qn">61</span>What is the W3C?</div><p class="a">The World Wide Web Consortium — the organization that maintains official web standards, including HTML.</p></div>
+          <div class="qa"><div class="q"><span class="qn">62</span>What is WHATWG?</div><p class="a">The working group that now maintains HTML5 as a continuously updated "living standard."</p></div>
+          <div class="qa"><div class="q"><span class="qn">63</span>Validation vs linting — what's the difference?</div><p class="a">Validation checks markup against the official spec; linting checks a team's own style/convention rules.</p></div>
+          <div class="qa"><div class="q"><span class="qn">64</span>Why does heading order matter for accessibility?</div><p class="a">Screen reader users often navigate by jumping between headings; skipped levels break that navigation.</p></div>
+          <div class="qa"><div class="q"><span class="qn">65</span>What is a "skip link"?</div><p class="a">A hidden link, visible on focus, that lets keyboard users jump straight to main content past repeated navigation.</p></div>
+          <div class="qa"><div class="q"><span class="qn">66</span>What does tabindex control?</div><p class="a">Whether and in what order an element receives keyboard focus.</p></div>
+          <div class="qa"><div class="q"><span class="qn">67</span>tabindex="0" vs tabindex="-1"?</div><p class="a"><code>0</code> places the element in the natural tab order; <code>-1</code> makes it focusable only via script, not by tabbing.</p></div>
+          <div class="qa"><div class="q"><span class="qn">68</span>Why use a canonical link tag?</div><p class="a">To tell search engines which URL is the "master" version when similar content exists at multiple URLs.</p></div>
+          <div class="qa"><div class="q"><span class="qn">69</span>What is sitemap.xml, and is it part of the HTML?</div><p class="a">A separate XML file listing site URLs to help crawlers; it sits alongside the HTML, not inside any page.</p></div>
+          <div class="qa"><div class="q"><span class="qn">70</span>Crawlable vs indexable — what's the difference?</div><p class="a">Crawlable means bots can reach the page via links; indexable means it's allowed to appear in search results.</p></div>
+          <div class="qa"><div class="q"><span class="qn">71</span>Why minimize inline styles?</div><p class="a">They can't be reused, override the cascade unpredictably, and make markup harder to audit and maintain.</p></div>
+          <div class="qa"><div class="q"><span class="qn">72</span>What commonly causes mobile pages to render tiny, zoomed-out text?</div><p class="a">A missing or misconfigured viewport meta tag.</p></div>
+          <div class="qa"><div class="q"><span class="qn">73</span>What does aria-hidden="true" do?</div><p class="a">Hides an element from screen readers while leaving it visually present on the page.</p></div>
+          <div class="qa"><div class="q"><span class="qn">74</span>Visually-hidden CSS vs aria-hidden — what's the difference?</div><p class="a">Visually-hidden text stays available to screen readers while hidden on screen; aria-hidden hides from screen readers regardless of visibility.</p></div>
+          <div class="qa"><div class="q"><span class="qn">75</span>Why avoid relying on color alone to convey meaning?</div><p class="a">Color-blind users or monochrome displays may miss the information; pair color with text or icons too.</p></div>
+          <div class="qa"><div class="q"><span class="qn">76</span>What is a "landmark" in accessibility?</div><p class="a">A semantic region (header, nav, main, footer) that lets assistive tech users jump directly between major page areas.</p></div>
+          <div class="qa"><div class="q"><span class="qn">77</span>Why validate HTML before deploying?</div><p class="a">Validators catch unclosed tags and invalid nesting that cause inconsistent rendering across browsers.</p></div>
+          <div class="qa"><div class="q"><span class="qn">78</span>What's the risk of deeply nested divs ("divitis")?</div><p class="a">A bloated DOM that hurts performance and readability, and signals missing semantic structure.</p></div>
+          <div class="qa"><div class="q"><span class="qn">79</span>What is progressive enhancement?</div><p class="a">Building a working baseline with plain HTML first, then layering CSS and JS on top so the page still works if those fail.</p></div>
+          <div class="qa"><div class="q"><span class="qn">80</span>Name three common HTML mistakes freshers make.</div><p class="a">Missing alt text, multiple &lt;h1&gt; tags on one page, and using &lt;div&gt; everywhere instead of semantic tags.</p></div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:30px 0 4px;color:var(--accent);">E · Advanced / HTML5 APIs — Experienced Developer Questions (81–100)</h3>
+        <div class="qa-list">
+          <div class="qa"><div class="q"><span class="qn">81</span>What is the Shadow DOM?</div><p class="a">An encapsulated mini-DOM tree attached to an element, used by Web Components to scope styles and markup.</p></div>
+          <div class="qa"><div class="q"><span class="qn">82</span>What are Web Components?</div><p class="a">A set of APIs — Custom Elements, Shadow DOM, HTML Templates — for building reusable, encapsulated custom tags.</p></div>
+          <div class="qa"><div class="q"><span class="qn">83</span>HTML source vs the DOM — what's the difference?</div><p class="a">HTML source is the static text file; the DOM is the live, in-memory tree the browser builds and JavaScript can mutate.</p></div>
+          <div class="qa"><div class="q"><span class="qn">84</span>How does the History API differ from a normal link click?</div><p class="a">pushState/replaceState change the URL and history stack without triggering a full page reload.</p></div>
+          <div class="qa"><div class="q"><span class="qn">85</span>How does the Fetch API relate to traditional form submission?</div><p class="a">It lets JavaScript send form data asynchronously in the background instead of triggering a full page navigation.</p></div>
+          <div class="qa"><div class="q"><span class="qn">86</span>What is a Service Worker, briefly?</div><p class="a">A background script that can intercept network requests, enabling offline support and caching.</p></div>
+          <div class="qa"><div class="q"><span class="qn">87</span>defer scripts vs placing &lt;script&gt; at the end of &lt;body&gt;?</div><p class="a">Both avoid blocking render; <code>defer</code> additionally guarantees execution order and also works for scripts placed in &lt;head&gt;.</p></div>
+          <div class="qa"><div class="q"><span class="qn">88</span>What is the Intersection Observer API used for?</div><p class="a">Efficiently detecting when an element enters or exits the viewport — e.g. for lazy loading or infinite scroll.</p></div>
+          <div class="qa"><div class="q"><span class="qn">89</span>What does the inert attribute do?</div><p class="a">Makes an entire subtree non-interactive and unfocusable — commonly used on inactive modal backgrounds.</p></div>
+          <div class="qa"><div class="q"><span class="qn">90</span>innerHTML vs textContent — security implications?</div><p class="a">innerHTML parses a string as HTML (risking injection if it includes untrusted input); textContent inserts it as plain, unparsed text.</p></div>
+          <div class="qa"><div class="q"><span class="qn">91</span>What is a Content Security Policy?</div><p class="a">A header or meta tag restricting which scripts/resources a page may load, mitigating cross-site scripting attacks.</p></div>
+          <div class="qa"><div class="q"><span class="qn">92</span>How does HTML5 handle malformed markup differently from HTML4?</div><p class="a">HTML5 formally specifies exact parsing/error-recovery rules, so browsers handle broken markup consistently.</p></div>
+          <div class="qa"><div class="q"><span class="qn">93</span>Polyfill vs fallback — what's the difference?</div><p class="a">A polyfill recreates missing modern functionality using JavaScript; a fallback provides simpler alternate content instead.</p></div>
+          <div class="qa"><div class="q"><span class="qn">94</span>What does the newer popover attribute do?</div><p class="a">Declaratively marks an element as a native popover/tooltip-style overlay, without custom JS positioning logic.</p></div>
+          <div class="qa"><div class="q"><span class="qn">95</span>&lt;dialog&gt; vs a custom modal built from divs?</div><p class="a"><code>&lt;dialog&gt;</code> provides native open/close behavior, focus trapping, and a built-in ::backdrop — a custom div modal must reimplement all of that.</p></div>
+          <div class="qa"><div class="q"><span class="qn">96</span>Should loading="lazy" be used on above-the-fold images?</div><p class="a">No — deferring visible images can delay perceived load time and hurt Largest Contentful Paint.</p></div>
+          <div class="qa"><div class="q"><span class="qn">97</span>Why are cross-origin iframes restricted from accessing the parent page?</div><p class="a">The browser's same-origin policy sandboxes them for security, preventing one site from reading another's DOM.</p></div>
+          <div class="qa"><div class="q"><span class="qn">98</span>What does the integrity attribute on a script/link tag do?</div><p class="a">Provides a cryptographic hash (Subresource Integrity) that verifies the fetched file hasn't been tampered with.</p></div>
+          <div class="qa"><div class="q"><span class="qn">99</span>What is render-blocking CSS/JS?</div><p class="a">Resources the browser must download before it can paint the page — minimized through async/defer and careful placement.</p></div>
+          <div class="qa"><div class="q"><span class="qn">100</span>As an experienced developer, why choose semantic HTML over div-heavy markup for a marketing page?</div><p class="a">Faster first paint, better SEO indexing without relying on JS execution, a smaller bundle, and resilience if JavaScript fails to load.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="career">
+        <p class="section-kicker">What's next</p>
+        <h2 style="font-size:1.7rem;">HTML Career &amp; Project Roadmap</h2>
+        <p style="color:var(--muted);max-width:700px;margin-top:8px;">HTML is the entry point, not the destination. Here's the realistic path from "I know HTML" to job-ready frontend developer.</p>
+
+        <div class="career-track" style="margin-top:28px;">
+          <div class="career-step">
+            <h4>1. Lock in HTML fundamentals</h4>
+            <p>Finish all 20 modules above and rebuild the four projects from scratch without copying — that's the real test of whether it's internalized.</p>
+          </div>
+          <div class="career-step">
+            <h4>2. Learn CSS deeply</h4>
+            <p>Box model, Flexbox, Grid, responsive design with media queries, and animations. HTML gives structure; CSS is what makes it look professional.</p>
+          </div>
+          <div class="career-step">
+            <h4>3. Learn JavaScript fundamentals</h4>
+            <p>DOM manipulation, events, fetch/APIs, ES6+ syntax. This is where static pages become interactive applications.</p>
+          </div>
+          <div class="career-step">
+            <h4>4. Pick up Git, GitHub &amp; a framework</h4>
+            <p>Version control is non-negotiable for any job. Then layer on React (or another framework) to build component-based UIs.</p>
+          </div>
+          <div class="career-step">
+            <h4>5. Build and deploy 3–4 portfolio projects</h4>
+            <p>Real, working, deployed projects (Netlify/Vercel/GitHub Pages) with live demo links beat tutorials every time on a resume.</p>
+          </div>
+          <div class="career-step">
+            <h4>6. Round out gaps employers screen for</h4>
+            <p>TypeScript, REST API consumption, basic Node.js, and a utility CSS framework like Tailwind are common asks even at fresher level.</p>
+          </div>
+          <div class="career-step">
+            <h4>7. Apply, interview, iterate</h4>
+            <p>Target Junior Frontend Developer, React Developer Trainee, UI Developer, and Full Stack Trainee roles — use the 100-question set above as final-round revision.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span class="brand-tag">&lt;/&gt;</span>
+        <p style="margin-top:14px;">Complete HTML Masterclass — Beginner to Advanced, 2026 Edition.<br>Built as a self-contained, offline-ready reference — open it anytime, on any device.</p>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script>
+// mobile nav toggle
+const sidebar = document.getElementById('sidebar');
+document.getElementById('navToggle').addEventListener('click',()=>sidebar.classList.toggle('open'));
+
+// scroll progress
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width = pct+'%';
+});
+
+// active TOC highlight
+const sections = document.querySelectorAll('section[id], header[id]');
+const tocLinks = document.querySelectorAll('#toc a');
+function onScroll(){
+  let current = '';
+  sections.forEach(sec=>{
+    const rect = sec.getBoundingClientRect();
+    if(rect.top <= 140) current = sec.id;
+  });
+  tocLinks.forEach(l=>{
+    l.classList.toggle('active', l.getAttribute('href') === '#'+current);
+  });
+}
+window.addEventListener('scroll', onScroll);
+onScroll();
+
+// HTML syntax highlighter for .code blocks (data-lang="html" default)
+function escapeHTML(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function highlightHTML(escaped){
+  escaped = escaped.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="cmt">$1</span>');
+  escaped = escaped.replace(/(&lt;\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[a-zA-Z_-:]+(?:=(?:"[^"]*"|'[^']*'))?)*)(\s*\/?&gt;)/g,
+    function(m, open, name, attrs, close){
+      var attrHtml = attrs.replace(/([a-zA-Z_-:]+)(=)("[^"]*"|'[^']*')/g, '<span class="attr">$1</span>$2<span class="str">$3</span>');
+      return '<span class="tag">'+open+name+'</span>'+attrHtml+'<span class="tag">'+close+'</span>';
+    });
+  return escaped;
+}
+document.querySelectorAll('pre.code').forEach(block=>{
+  const raw = block.textContent;
+  const lang = block.getAttribute('data-lang') || 'html';
+  if(lang === 'html'){
+    block.innerHTML = highlightHTML(escapeHTML(raw));
+  }
+});
+</script>
+</body>
+</html>

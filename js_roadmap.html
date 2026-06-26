@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete JavaScript Masterclass 2026 – Roadmap & Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --js-yellow: #F7DF1E;
+    --js-black: #1a1a1a;
+    --deep-bg: #0d0d0d;
+    --card-bg: #161616;
+    --card-border: #2a2a2a;
+    --accent-blue: #4FC3F7;
+    --accent-green: #81C784;
+    --accent-orange: #FFB74D;
+    --accent-purple: #CE93D8;
+    --accent-red: #EF9A9A;
+    --text-primary: #F0F0F0;
+    --text-secondary: #A0A0A0;
+    --code-bg: #0a0a0a;
+    --tag-bg: rgba(247,223,30,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1200 50%, #0d0d0d 100%);
+    border-bottom: 3px solid var(--js-yellow);
+    padding: 70px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "JS";
+    position: absolute; top: -20px; right: 40px;
+    font-size: 220px; font-weight: 900;
+    color: rgba(247,223,30,0.04);
+    font-family: 'Inter', sans-serif;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--js-yellow);
+    color: var(--js-black);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--js-yellow); }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 36px; font-weight: 900; color: var(--js-yellow); }
+  .stat-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 40px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .sticky-nav a {
+    display: inline-block;
+    padding: 14px 20px;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .sticky-nav a:hover { color: var(--js-yellow); border-bottom-color: var(--js-yellow); }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 64px 0 48px; }
+  .section-title {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--js-yellow);
+    margin-bottom: 8px;
+  }
+  .section-heading {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+    border-left: 4px solid var(--js-yellow);
+    padding-left: 16px;
+  }
+
+  /* ── ROADMAP VISUAL ── */
+  .roadmap-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0;
+    position: relative;
+    padding: 20px 0;
+  }
+  .roadmap-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    position: relative;
+  }
+  .roadmap-item::after {
+    content: "↓";
+    position: absolute;
+    bottom: -14px;
+    font-size: 18px;
+    color: var(--js-yellow);
+    z-index: 2;
+  }
+  .roadmap-item:nth-last-child(1)::after { display: none; }
+  .rm-node {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 13px; font-weight: 600;
+    width: 100%;
+    transition: all .2s;
+  }
+  .rm-node:hover { border-color: var(--js-yellow); color: var(--js-yellow); }
+  .rm-node.beginner { border-color: #4CAF50; }
+  .rm-node.intermediate { border-color: #FF9800; }
+  .rm-node.advanced { border-color: #E91E63; }
+  .rm-step { font-size: 10px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ── HORIZONTAL FLOW ROADMAP ── */
+  .flow-roadmap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 0;
+  }
+  .flow-node {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px; font-weight: 600;
+    transition: all .2s;
+  }
+  .flow-node:hover { border-color: var(--js-yellow); color: var(--js-yellow); }
+  .flow-arrow { color: var(--js-yellow); font-size: 16px; font-weight: bold; }
+  .flow-node.l1 { border-color: #4CAF5066; color: #81C784; }
+  .flow-node.l2 { border-color: #FF980066; color: #FFB74D; }
+  .flow-node.l3 { border-color: #E91E6366; color: #F48FB1; }
+
+  /* ── MODULE CARDS ── */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .module-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card:hover { border-color: var(--js-yellow); transform: translateY(-2px); }
+  .module-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-color, var(--js-yellow));
+  }
+  .module-num {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .module-title {
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .module-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid rgba(247,223,30,0.2);
+    color: var(--js-yellow);
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .module-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── CODE BLOCKS ── */
+  .code-section { margin: 48px 0; }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #1a1a1a;
+    border: 1px solid var(--card-border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 16px;
+  }
+  .code-lang {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase;
+    color: var(--js-yellow);
+    letter-spacing: 2px;
+  }
+  .code-title { font-size: 13px; color: var(--text-secondary); }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0 0 8px 8px;
+    padding: 20px 20px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .kw { color: #C792EA; }
+  .fn { color: #82AAFF; }
+  .str { color: #C3E88D; }
+  .num { color: #F78C6C; }
+  .cm { color: #546E7A; font-style: italic; }
+  .op { color: var(--js-yellow); }
+  .cls { color: #FFCB6B; }
+  .prop { color: #F07178; }
+
+  /* ── DEFINITION BLOCKS ── */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent, var(--js-yellow));
+    border-radius: 0 8px 8px 0;
+    padding: 20px;
+  }
+  .def-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 700;
+    color: var(--js-yellow);
+    margin-bottom: 8px;
+  }
+  .def-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .def-example {
+    margin-top: 10px;
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #C3E88D;
+  }
+
+  /* ── INTERVIEW Q&A ── */
+  .qa-list { margin: 24px 0; }
+  .qa-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .qa-q {
+    padding: 16px 20px;
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+  }
+  .qa-q .q-badge {
+    background: var(--js-yellow); color: var(--js-black);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 3px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .qa-a {
+    padding: 0 20px 16px 52px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    display: none;
+  }
+  .qa-item:hover .qa-a { display: block; }
+
+  /* ── TYPE TABLE ── */
+  .type-table {
+    width: 100%; border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 13px;
+  }
+  .type-table th {
+    background: #1a1a1a;
+    border: 1px solid var(--card-border);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--js-yellow);
+  }
+  .type-table td {
+    border: 1px solid var(--card-border);
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  .type-table tr:hover td { background: #1a1a1a; }
+  .type-table code {
+    font-family: 'JetBrains Mono', monospace;
+    color: #C3E88D;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+
+  /* ── LEVEL BADGES ── */
+  .level-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .level-badge.beginner { background: rgba(76,175,80,0.15); color: #81C784; border: 1px solid #4CAF5060; }
+  .level-badge.intermediate { background: rgba(255,152,0,0.15); color: #FFB74D; border: 1px solid #FF980060; }
+  .level-badge.advanced { background: rgba(233,30,99,0.15); color: #F48FB1; border: 1px solid #E91E6360; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── COMPARISON BOXES ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .compare-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .compare-box h4 {
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--js-yellow);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .compare-box ul { padding-left: 16px; }
+  .compare-box li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--card-border);
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  footer .footer-logo {
+    font-size: 28px; font-weight: 900;
+    color: var(--js-yellow);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .sticky-nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="hero-badge">2026 Edition</div>
+  <h1>Complete <span>JavaScript</span><br>Masterclass</h1>
+  <p class="hero-sub">Beginner to Advanced — All 30 Modules, Definitions, Types, Code Examples &amp; Interview Prep</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Modules</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Interview Q&amp;A</div></div>
+    <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Code Examples</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Projects</div></div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="sticky-nav">
+  <a href="#roadmap">Roadmap</a>
+  <a href="#basics">Basics</a>
+  <a href="#variables">Variables</a>
+  <a href="#datatypes">Data Types</a>
+  <a href="#operators">Operators</a>
+  <a href="#functions">Functions</a>
+  <a href="#arrays">Arrays</a>
+  <a href="#objects">Objects</a>
+  <a href="#dom">DOM</a>
+  <a href="#async">Async</a>
+  <a href="#oop">OOP</a>
+  <a href="#advanced">Advanced</a>
+  <a href="#interview">Interview</a>
+</nav>
+
+<!-- ══════════ ROADMAP ══════════ -->
+<section id="roadmap" class="section">
+  <div class="container">
+    <p class="section-title">Complete 2026 Guide</p>
+    <h2 class="section-heading">JavaScript Developer Roadmap</h2>
+
+    <div class="flow-roadmap">
+      <span class="flow-node l1">Introduction</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Variables</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Data Types</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Operators</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Conditions</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Loops</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Functions</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Strings</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Arrays</span><span class="flow-arrow">→</span>
+      <span class="flow-node l1">Objects</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">DOM</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Events</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Forms</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">ES6+</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Error Handling</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Async JS</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Promises</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Async/Await</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Fetch API</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">JSON</span><span class="flow-arrow">→</span>
+      <span class="flow-node l2">Storage</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">OOP</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">Closures</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">Event Loop</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">Modules</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">DSA Basics</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">Projects</span><span class="flow-arrow">→</span>
+      <span class="flow-node l3">Interview Prep</span>
+    </div>
+
+    <div style="display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;">
+      <span class="level-badge beginner">● Beginner</span>
+      <span class="level-badge intermediate">● Intermediate</span>
+      <span class="level-badge advanced">● Advanced</span>
+    </div>
+
+    <!-- Module Overview Grid -->
+    <div class="modules-grid" style="margin-top:40px;">
+      <div class="module-card" style="--accent-color:#4CAF50">
+        <div class="module-num">Module 01 – 10</div>
+        <div class="module-title">Core Foundations</div>
+        <div class="module-tags">
+          <span class="tag">Variables</span><span class="tag">Data Types</span>
+          <span class="tag">Operators</span><span class="tag">Loops</span>
+          <span class="tag">Functions</span><span class="tag">Arrays</span>
+        </div>
+        <div class="module-desc">Build a solid base in JavaScript syntax, control flow, and the most-used data structures.</div>
+      </div>
+      <div class="module-card" style="--accent-color:#FF9800">
+        <div class="module-num">Module 11 – 20</div>
+        <div class="module-title">Browser & Async JS</div>
+        <div class="module-tags">
+          <span class="tag">DOM</span><span class="tag">Events</span>
+          <span class="tag">Promises</span><span class="tag">Fetch</span>
+          <span class="tag">JSON</span><span class="tag">Storage</span>
+        </div>
+        <div class="module-desc">Interact with the browser, handle async operations, and connect to real APIs.</div>
+      </div>
+      <div class="module-card" style="--accent-color:#E91E63">
+        <div class="module-num">Module 21 – 30</div>
+        <div class="module-title">Advanced & Professional</div>
+        <div class="module-tags">
+          <span class="tag">OOP</span><span class="tag">Closures</span>
+          <span class="tag">DSA</span><span class="tag">Design Patterns</span>
+          <span class="tag">Projects</span><span class="tag">Interview Prep</span>
+        </div>
+        <div class="module-desc">Master advanced concepts, design patterns, and real-world projects for professional roles.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ MODULE 1: INTRODUCTION ══════════ -->
+<section id="basics" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Module 1</p>
+  <h2 class="section-heading">Introduction to JavaScript</h2>
+
+  <div class="def-grid">
+    <div class="def-card" style="--accent:#F7DF1E">
+      <div class="def-term">What is JavaScript?</div>
+      <div class="def-body">A high-level, interpreted, dynamic programming language used to make web pages interactive. It is the only language natively understood by browsers.</div>
+    </div>
+    <div class="def-card" style="--accent:#4FC3F7">
+      <div class="def-term">ECMAScript (ES)</div>
+      <div class="def-body">The standard specification for JavaScript. ES6 (2015) was a landmark release. Modern JS uses ES2020–ES2025+.</div>
+    </div>
+    <div class="def-card" style="--accent:#81C784">
+      <div class="def-term">V8 Engine</div>
+      <div class="def-body">Google's open-source JS engine used in Chrome and Node.js. It compiles JS to native machine code via JIT compilation.</div>
+    </div>
+    <div class="def-card" style="--accent:#CE93D8">
+      <div class="def-term">Client vs Server</div>
+      <div class="def-body">Client-side JS runs in the browser (DOM, events). Server-side JS runs in Node.js (file system, databases).</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Hello World — First JS Program</span>
+    </div>
+    <pre><span class="cm">// Method 1: Browser Alert</span>
+<span class="fn">alert</span>(<span class="str">"Hello, World!"</span>);
+
+<span class="cm">// Method 2: Console Output</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hello, World!"</span>);
+
+<span class="cm">// Method 3: DOM Manipulation</span>
+<span class="kw">document</span>.body.innerHTML <span class="op">=</span> <span class="str">"&lt;h1&gt;Hello, World!&lt;/h1&gt;"</span>;
+
+<span class="cm">// Output: Hello, World!</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 2: VARIABLES ══════════ -->
+<section id="variables" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Module 2</p>
+  <h2 class="section-heading">Variables &amp; Data Types</h2>
+
+  <table class="type-table">
+    <tr>
+      <th>Keyword</th><th>Scope</th><th>Re-declare</th><th>Re-assign</th><th>Hoisted</th><th>Use When</th>
+    </tr>
+    <tr>
+      <td><code>var</code></td><td>Function</td><td>✓</td><td>✓</td><td>Yes (undefined)</td><td>Legacy code only</td>
+    </tr>
+    <tr>
+      <td><code>let</code></td><td>Block</td><td>✗</td><td>✓</td><td>Yes (TDZ)</td><td>Variables that change</td>
+    </tr>
+    <tr>
+      <td><code>const</code></td><td>Block</td><td>✗</td><td>✗</td><td>Yes (TDZ)</td><td>Constants (default choice)</td>
+    </tr>
+  </table>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Variable Declaration &amp; Type Checking</span>
+    </div>
+    <pre><span class="kw">var</span> oldStyle <span class="op">=</span> <span class="str">"avoid this"</span>;
+<span class="kw">let</span> count <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">const</span> PI <span class="op">=</span> <span class="num">3.14159</span>;
+
+<span class="cm">// typeof operator</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="str">"Hello"</span>);    <span class="cm">// "string"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="num">42</span>);          <span class="cm">// "number"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="kw">true</span>);        <span class="cm">// "boolean"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="kw">undefined</span>);   <span class="cm">// "undefined"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="kw">null</span>);        <span class="cm">// "object" ← famous JS quirk!</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> Symbol());     <span class="cm">// "symbol"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="num">9007199254740991n</span>); <span class="cm">// "bigint"</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 3: DATA TYPES ══════════ -->
+<section id="datatypes" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Module 2 – continued</p>
+  <h2 class="section-heading">Primitive Data Types</h2>
+
+  <table class="type-table">
+    <tr>
+      <th>Type</th><th>Example</th><th>Description</th><th>Falsy?</th>
+    </tr>
+    <tr><td>String</td><td><code>"hello"</code></td><td>Text, Unicode, UTF-16</td><td>only <code>""</code></td></tr>
+    <tr><td>Number</td><td><code>42, 3.14, NaN, Infinity</code></td><td>64-bit float (IEEE 754)</td><td>only <code>0, NaN</code></td></tr>
+    <tr><td>Boolean</td><td><code>true / false</code></td><td>Logical values</td><td><code>false</code></td></tr>
+    <tr><td>Undefined</td><td><code>undefined</code></td><td>Declared but not assigned</td><td>Yes</td></tr>
+    <tr><td>Null</td><td><code>null</code></td><td>Intentional empty value</td><td>Yes</td></tr>
+    <tr><td>Symbol</td><td><code>Symbol("id")</code></td><td>Unique, immutable identifier (ES6)</td><td>No</td></tr>
+    <tr><td>BigInt</td><td><code>9007199254740991n</code></td><td>Integers beyond Number.MAX_SAFE_INTEGER</td><td>only <code>0n</code></td></tr>
+  </table>
+</div>
+</section>
+
+<!-- ══════════ MODULE 3: OPERATORS ══════════ -->
+<section id="operators" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Module 3</p>
+  <h2 class="section-heading">Operators</h2>
+
+  <div class="compare-grid">
+    <div class="compare-box">
+      <h4>== vs ===</h4>
+      <ul>
+        <li><code>==</code> Abstract equality – coerces types before comparing</li>
+        <li><code>===</code> Strict equality – compares type AND value</li>
+        <li><code>0 == false</code> → true (type coercion)</li>
+        <li><code>0 === false</code> → false (different types)</li>
+        <li><strong>Always use ===</strong> to avoid bugs</li>
+      </ul>
+    </div>
+    <div class="compare-box">
+      <h4>Nullish &amp; Optional Chaining</h4>
+      <ul>
+        <li><code>??</code> Returns right side if left is <code>null</code> or <code>undefined</code></li>
+        <li><code>?.</code> Short-circuits if property doesn't exist</li>
+        <li><code>user?.address?.city</code> – safe deep access</li>
+        <li><code>value ?? "default"</code> – null coalescing</li>
+        <li>ES2020+ features, very widely used</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Operators — Complete Reference</span>
+    </div>
+    <pre><span class="cm">// Arithmetic</span>
+<span class="num">10</span> <span class="op">+</span> <span class="num">3</span>   <span class="cm">// 13</span>
+<span class="num">10</span> <span class="op">-</span> <span class="num">3</span>   <span class="cm">// 7</span>
+<span class="num">10</span> <span class="op">*</span> <span class="num">3</span>   <span class="cm">// 30</span>
+<span class="num">10</span> <span class="op">/</span> <span class="num">3</span>   <span class="cm">// 3.333...</span>
+<span class="num">10</span> <span class="op">%</span> <span class="num">3</span>   <span class="cm">// 1  (remainder)</span>
+<span class="num">2</span> <span class="op">**</span> <span class="num">10</span>  <span class="cm">// 1024 (exponentiation)</span>
+
+<span class="cm">// Ternary</span>
+<span class="kw">const</span> status <span class="op">=</span> age <span class="op">&gt;=</span> <span class="num">18</span> <span class="op">?</span> <span class="str">"Adult"</span> <span class="op">:</span> <span class="str">"Minor"</span>;
+
+<span class="cm">// Nullish Coalescing (ES2020)</span>
+<span class="kw">const</span> name <span class="op">=</span> user.name <span class="op">??</span> <span class="str">"Anonymous"</span>;
+
+<span class="cm">// Optional Chaining (ES2020)</span>
+<span class="kw">const</span> city <span class="op">=</span> user<span class="op">?.</span>address<span class="op">?.</span>city<span class="op">??</span> <span class="str">"Unknown"</span>;
+
+<span class="cm">// Logical Assignment (ES2021)</span>
+user.name <span class="op">||=</span> <span class="str">"Default"</span>;
+user.count <span class="op">??=</span> <span class="num">0</span>;</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULES 5-6: CONTROL FLOW ══════════ -->
+<section class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Modules 5 & 6</p>
+  <h2 class="section-heading">Conditional Statements &amp; Loops</h2>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Conditionals — if / else if / switch</span>
+    </div>
+    <pre><span class="cm">// Grade Calculator</span>
+<span class="kw">function</span> <span class="fn">getGrade</span>(score) {
+  <span class="kw">if</span> (score <span class="op">&gt;=</span> <span class="num">90</span>) <span class="kw">return</span> <span class="str">"A"</span>;
+  <span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">80</span>) <span class="kw">return</span> <span class="str">"B"</span>;
+  <span class="kw">else if</span> (score <span class="op">&gt;=</span> <span class="num">70</span>) <span class="kw">return</span> <span class="str">"C"</span>;
+  <span class="kw">else</span> <span class="kw">return</span> <span class="str">"F"</span>;
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">getGrade</span>(<span class="num">85</span>)); <span class="cm">// "B"</span>
+
+<span class="cm">// switch statement</span>
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="str">"Mon"</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Start of week"</span>); <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="str">"Fri"</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"TGIF!"</span>); <span class="kw">break</span>;
+  <span class="kw">default</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Midweek"</span>);
+}</pre>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Loops — All Types</span>
+    </div>
+    <pre><span class="cm">// for loop – classic counter</span>
+<span class="kw">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">5</span>; i<span class="op">++</span>) <span class="fn">console</span>.<span class="fn">log</span>(i);  <span class="cm">// 0 1 2 3 4</span>
+
+<span class="cm">// while loop</span>
+<span class="kw">let</span> n <span class="op">=</span> <span class="num">1</span>;
+<span class="kw">while</span> (n <span class="op">&lt;=</span> <span class="num">5</span>) { <span class="fn">console</span>.<span class="fn">log</span>(n<span class="op">++</span>); }
+
+<span class="cm">// do-while – runs at least once</span>
+<span class="kw">do</span> { <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"runs once"</span>); } <span class="kw">while</span> (<span class="kw">false</span>);
+
+<span class="cm">// for...of – iterate values (arrays, strings)</span>
+<span class="kw">const</span> fruits <span class="op">=</span> [<span class="str">"Apple"</span>, <span class="str">"Mango"</span>, <span class="str">"Banana"</span>];
+<span class="kw">for</span> (<span class="kw">const</span> fruit <span class="kw">of</span> fruits) <span class="fn">console</span>.<span class="fn">log</span>(fruit);
+
+<span class="cm">// for...in – iterate object keys</span>
+<span class="kw">const</span> user <span class="op">=</span> { name: <span class="str">"Ragul"</span>, age: <span class="num">25</span> };
+<span class="kw">for</span> (<span class="kw">const</span> key <span class="kw">in</span> user) <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`</span>${key}<span class="str">:</span> ${user[key]}<span class="str">`</span>);</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 7: FUNCTIONS ══════════ -->
+<section id="functions" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner</span>
+  <p class="section-title">Module 7</p>
+  <h2 class="section-heading">Functions</h2>
+
+  <div class="def-grid">
+    <div class="def-card">
+      <div class="def-term">Function Declaration</div>
+      <div class="def-body">Hoisted to the top of scope. Can be called before it's defined.</div>
+      <div class="def-example">function greet(name) { return "Hi " + name; }</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Function Expression</div>
+      <div class="def-body">Assigned to a variable. Not hoisted — must be defined before use.</div>
+      <div class="def-example">const greet = function(name) { return "Hi " + name; };</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Arrow Function</div>
+      <div class="def-body">Concise syntax. No own <code>this</code> binding. Cannot be used as constructors.</div>
+      <div class="def-example">const greet = (name) =&gt; `Hi ${name}`;</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Callback Function</div>
+      <div class="def-body">A function passed as an argument to another function, called later (possibly async).</div>
+      <div class="def-example">arr.forEach(item =&gt; console.log(item));</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">All Function Types — Calculator</span>
+    </div>
+    <pre><span class="cm">// Declaration (hoisted)</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a <span class="op">+</span> b; }
+
+<span class="cm">// Expression</span>
+<span class="kw">const</span> multiply <span class="op">=</span> <span class="kw">function</span>(a, b) { <span class="kw">return</span> a <span class="op">*</span> b; };
+
+<span class="cm">// Arrow – concise</span>
+<span class="kw">const</span> divide <span class="op">=</span> (a, b) <span class="op">=&gt;</span> a <span class="op">/</span> b;
+
+<span class="cm">// Arrow – block body</span>
+<span class="kw">const</span> power <span class="op">=</span> (base, exp) <span class="op">=&gt;</span> {
+  <span class="kw">let</span> result <span class="op">=</span> <span class="num">1</span>;
+  <span class="kw">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> exp; i<span class="op">++</span>) result <span class="op">*=</span> base;
+  <span class="kw">return</span> result;
+};
+
+<span class="cm">// Default parameters (ES6)</span>
+<span class="kw">const</span> greet <span class="op">=</span> (name <span class="op">=</span> <span class="str">"World"</span>) <span class="op">=&gt;</span> <span class="str">`Hello, ${name}!`</span>;
+
+<span class="cm">// Rest parameters</span>
+<span class="kw">const</span> sum <span class="op">=</span> (<span class="op">...</span>nums) <span class="op">=&gt;</span> nums.<span class="fn">reduce</span>((a, b) <span class="op">=&gt;</span> a <span class="op">+</span> b, <span class="num">0</span>);
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>));  <span class="cm">// 15</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 9: ARRAYS ══════════ -->
+<section id="arrays" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner → Intermediate</span>
+  <p class="section-title">Module 9</p>
+  <h2 class="section-heading">Arrays &amp; Higher-Order Methods</h2>
+
+  <table class="type-table">
+    <tr><th>Method</th><th>Mutates?</th><th>Returns</th><th>Use Case</th></tr>
+    <tr><td><code>push()</code></td><td>Yes</td><td>new length</td><td>Add to end</td></tr>
+    <tr><td><code>pop()</code></td><td>Yes</td><td>removed item</td><td>Remove from end</td></tr>
+    <tr><td><code>shift()</code></td><td>Yes</td><td>removed item</td><td>Remove from start</td></tr>
+    <tr><td><code>unshift()</code></td><td>Yes</td><td>new length</td><td>Add to start</td></tr>
+    <tr><td><code>splice()</code></td><td>Yes</td><td>removed items</td><td>Add/remove at index</td></tr>
+    <tr><td><code>slice()</code></td><td>No</td><td>new array</td><td>Copy section</td></tr>
+    <tr><td><code>map()</code></td><td>No</td><td>new array</td><td>Transform each element</td></tr>
+    <tr><td><code>filter()</code></td><td>No</td><td>new array</td><td>Keep matching elements</td></tr>
+    <tr><td><code>reduce()</code></td><td>No</td><td>single value</td><td>Accumulate/aggregate</td></tr>
+    <tr><td><code>find()</code></td><td>No</td><td>first match or undefined</td><td>Find one element</td></tr>
+    <tr><td><code>some()</code></td><td>No</td><td>boolean</td><td>At least one matches</td></tr>
+    <tr><td><code>every()</code></td><td>No</td><td>boolean</td><td>All match</td></tr>
+  </table>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Array Methods — Student Marks System</span>
+    </div>
+    <pre><span class="kw">const</span> marks <span class="op">=</span> [<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">56</span>, <span class="num">91</span>, <span class="num">63</span>];
+
+<span class="cm">// map – transform</span>
+<span class="kw">const</span> grades <span class="op">=</span> marks.<span class="fn">map</span>(m <span class="op">=&gt;</span> m <span class="op">&gt;=</span> <span class="num">90</span> <span class="op">?</span> <span class="str">"A"</span> <span class="op">:</span> m <span class="op">&gt;=</span> <span class="num">80</span> <span class="op">?</span> <span class="str">"B"</span> <span class="op">:</span> m <span class="op">&gt;=</span> <span class="num">70</span> <span class="op">?</span> <span class="str">"C"</span> <span class="op">:</span> <span class="str">"F"</span>);
+<span class="cm">// ["B","A","C","F","A","F"]</span>
+
+<span class="cm">// filter – only passing students</span>
+<span class="kw">const</span> passed <span class="op">=</span> marks.<span class="fn">filter</span>(m <span class="op">=&gt;</span> m <span class="op">&gt;=</span> <span class="num">60</span>);
+<span class="cm">// [85, 92, 78, 91, 63]</span>
+
+<span class="cm">// reduce – total &amp; average</span>
+<span class="kw">const</span> total <span class="op">=</span> marks.<span class="fn">reduce</span>((sum, m) <span class="op">=&gt;</span> sum <span class="op">+</span> m, <span class="num">0</span>);
+<span class="kw">const</span> avg <span class="op">=</span> (total <span class="op">/</span> marks.length).<span class="fn">toFixed</span>(<span class="num">2</span>);  <span class="cm">// "77.50"</span>
+
+<span class="cm">// find – first A student</span>
+<span class="kw">const</span> firstA <span class="op">=</span> marks.<span class="fn">find</span>(m <span class="op">=&gt;</span> m <span class="op">&gt;=</span> <span class="num">90</span>);  <span class="cm">// 92</span>
+
+<span class="cm">// some / every</span>
+<span class="fn">console</span>.<span class="fn">log</span>(marks.<span class="fn">some</span>(m <span class="op">=&gt;</span> m <span class="op">&gt;=</span> <span class="num">90</span>));   <span class="cm">// true</span>
+<span class="fn">console</span>.<span class="fn">log</span>(marks.<span class="fn">every</span>(m <span class="op">&gt;</span> <span class="num">50</span>));       <span class="cm">// false</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 10: OBJECTS ══════════ -->
+<section id="objects" class="section">
+<div class="container">
+  <span class="level-badge beginner">Beginner → Intermediate</span>
+  <p class="section-title">Module 10</p>
+  <h2 class="section-heading">Objects &amp; Destructuring</h2>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Objects — Creation, Methods, Destructuring</span>
+    </div>
+    <pre><span class="cm">// Object Literal</span>
+<span class="kw">const</span> student <span class="op">=</span> {
+  name: <span class="str">"Ragul"</span>,
+  age: <span class="num">21</span>,
+  marks: [<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>],
+  address: { city: <span class="str">"Gadag"</span>, state: <span class="str">"Karnataka"</span> },
+  greet() { <span class="kw">return</span> <span class="str">`Hi, I'm ${<span class="kw">this</span>.name}`</span>; }
+};
+
+<span class="cm">// Destructuring</span>
+<span class="kw">const</span> { name, age, address: { city } } <span class="op">=</span> student;
+<span class="fn">console</span>.<span class="fn">log</span>(name, city);  <span class="cm">// "Ragul" "Gadag"</span>
+
+<span class="cm">// Spread operator</span>
+<span class="kw">const</span> updated <span class="op">=</span> { <span class="op">...</span>student, age: <span class="num">22</span> };
+
+<span class="cm">// Object.keys / values / entries</span>
+Object.<span class="fn">keys</span>(student);    <span class="cm">// ["name","age","marks","address","greet"]</span>
+Object.<span class="fn">values</span>(student);  <span class="cm">// ["Ragul", 21, [...], {...}, fn]</span>
+Object.<span class="fn">entries</span>(student); <span class="cm">// [["name","Ragul"], ["age",21], ...]</span>
+
+<span class="cm">// Optional chaining on object</span>
+<span class="fn">console</span>.<span class="fn">log</span>(student<span class="op">?.</span>contact<span class="op">?.</span>phone);  <span class="cm">// undefined (no error)</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 11: DOM ══════════ -->
+<section id="dom" class="section">
+<div class="container">
+  <span class="level-badge intermediate">Intermediate</span>
+  <p class="section-title">Module 11 & 12</p>
+  <h2 class="section-heading">DOM Manipulation &amp; Events</h2>
+
+  <div class="def-grid">
+    <div class="def-card">
+      <div class="def-term">DOM</div>
+      <div class="def-body">Document Object Model — a tree representation of an HTML page that JavaScript can read and manipulate.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Event Bubbling</div>
+      <div class="def-body">When an event fires on an element, it "bubbles" up through all parent elements. Use <code>stopPropagation()</code> to halt.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Event Delegation</div>
+      <div class="def-body">Attach ONE listener to a parent to handle events for all children — even dynamically added ones.</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">DOM Selection &amp; Manipulation</span>
+    </div>
+    <pre><span class="cm">// Selectors</span>
+<span class="kw">const</span> el  <span class="op">=</span> <span class="kw">document</span>.<span class="fn">getElementById</span>(<span class="str">"title"</span>);
+<span class="kw">const</span> btn <span class="op">=</span> <span class="kw">document</span>.<span class="fn">querySelector</span>(<span class="str">".btn"</span>);
+<span class="kw">const</span> all <span class="op">=</span> <span class="kw">document</span>.<span class="fn">querySelectorAll</span>(<span class="str">"li"</span>);
+
+<span class="cm">// Modify content &amp; style</span>
+el.textContent <span class="op">=</span> <span class="str">"New Title"</span>;
+btn.style.backgroundColor <span class="op">=</span> <span class="str">"#F7DF1E"</span>;
+btn.classList.<span class="fn">add</span>(<span class="str">"active"</span>);
+
+<span class="cm">// Create &amp; append elements</span>
+<span class="kw">const</span> li <span class="op">=</span> <span class="kw">document</span>.<span class="fn">createElement</span>(<span class="str">"li"</span>);
+li.textContent <span class="op">=</span> <span class="str">"New Item"</span>;
+<span class="kw">document</span>.<span class="fn">querySelector</span>(<span class="str">"ul"</span>).<span class="fn">appendChild</span>(li);
+
+<span class="cm">// Events</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) <span class="op">=&gt;</span> {
+  e.<span class="fn">preventDefault</span>();
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Clicked!"</span>, e.target);
+});
+
+<span class="cm">// Event delegation</span>
+<span class="kw">document</span>.<span class="fn">getElementById</span>(<span class="str">"list"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) <span class="op">=&gt;</span> {
+  <span class="kw">if</span> (e.target.tagName <span class="op">===</span> <span class="str">"LI"</span>) <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Item clicked:"</span>, e.target.textContent);
+});</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 14: ES6+ ══════════ -->
+<section class="section">
+<div class="container">
+  <span class="level-badge intermediate">Intermediate</span>
+  <p class="section-title">Module 14</p>
+  <h2 class="section-heading">ES6+ Features</h2>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Modern JS — Spread, Rest, Destructuring, Modules</span>
+    </div>
+    <pre><span class="cm">// Spread operator</span>
+<span class="kw">const</span> a <span class="op">=</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+<span class="kw">const</span> b <span class="op">=</span> [<span class="op">...</span>a, <span class="num">4</span>, <span class="num">5</span>];        <span class="cm">// [1,2,3,4,5]</span>
+<span class="kw">const</span> obj2 <span class="op">=</span> { <span class="op">...</span>obj, newProp: <span class="num">1</span> }; <span class="cm">// shallow clone + extend</span>
+
+<span class="cm">// Rest parameters</span>
+<span class="kw">const</span> <span class="fn">first</span> <span class="op">=</span> (head, <span class="op">...</span>tail) <span class="op">=&gt;</span> [head, tail];
+<span class="fn">first</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>);  <span class="cm">// [1, [2, 3]]</span>
+
+<span class="cm">// Array destructuring</span>
+<span class="kw">const</span> [x, y, <span class="op">...</span>rest] <span class="op">=</span> [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>];
+
+<span class="cm">// Template Literals</span>
+<span class="kw">const</span> msg <span class="op">=</span> <span class="str">`</span>${x}<span class="str"> + </span>${y}<span class="str"> = </span>${x <span class="op">+</span> y}<span class="str">`</span>;  <span class="cm">// "10 + 20 = 30"</span>
+
+<span class="cm">// Named exports (utils.js)</span>
+<span class="kw">export</span> <span class="kw">const</span> PI <span class="op">=</span> <span class="num">3.14</span>;
+<span class="kw">export</span> <span class="kw">function</span> <span class="fn">square</span>(n) { <span class="kw">return</span> n <span class="op">*</span> n; }
+
+<span class="cm">// Default export</span>
+<span class="kw">export default</span> <span class="kw">class</span> <span class="cls">Calculator</span> { ... }
+
+<span class="cm">// Import</span>
+<span class="kw">import</span> Calculator, { PI, square } <span class="kw">from</span> <span class="str">"./utils.js"</span>;</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 15: ERROR HANDLING ══════════ -->
+<section class="section">
+<div class="container">
+  <span class="level-badge intermediate">Intermediate</span>
+  <p class="section-title">Module 15</p>
+  <h2 class="section-heading">Error Handling</h2>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">try / catch / finally / throw</span>
+    </div>
+    <pre><span class="cm">// Basic error handling</span>
+<span class="kw">try</span> {
+  <span class="kw">const</span> data <span class="op">=</span> JSON.<span class="fn">parse</span>(<span class="str">"invalid json{"</span>);  <span class="cm">// throws SyntaxError</span>
+} <span class="kw">catch</span> (err) {
+  <span class="fn">console</span>.<span class="fn">error</span>(err.name, err.message);      <span class="cm">// SyntaxError ...</span>
+} <span class="kw">finally</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Always runs"</span>);
+}
+
+<span class="cm">// Custom error</span>
+<span class="kw">class</span> <span class="cls">ValidationError</span> <span class="kw">extends</span> <span class="cls">Error</span> {
+  <span class="fn">constructor</span>(msg) {
+    <span class="kw">super</span>(msg);
+    <span class="kw">this</span>.name <span class="op">=</span> <span class="str">"ValidationError"</span>;
+  }
+}
+
+<span class="kw">function</span> <span class="fn">validateAge</span>(age) {
+  <span class="kw">if</span> (age <span class="op">&lt;</span> <span class="num">0</span>) <span class="kw">throw new</span> <span class="cls">ValidationError</span>(<span class="str">"Age cannot be negative"</span>);
+  <span class="kw">return</span> age;
+}</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 16-18: ASYNC ══════════ -->
+<section id="async" class="section">
+<div class="container">
+  <span class="level-badge intermediate">Intermediate</span>
+  <p class="section-title">Modules 16, 17 & 18</p>
+  <h2 class="section-heading">Asynchronous JavaScript — Callbacks → Promises → Async/Await</h2>
+
+  <div class="def-grid">
+    <div class="def-card">
+      <div class="def-term">Synchronous</div>
+      <div class="def-body">Code executes line by line, blocking until each operation completes.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Asynchronous</div>
+      <div class="def-body">Operations can run in the background. JS uses the Event Loop to handle async work without blocking.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Promise States</div>
+      <div class="def-body"><strong>Pending</strong> → operation ongoing. <strong>Fulfilled</strong> → success. <strong>Rejected</strong> → failure.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">async/await</div>
+      <div class="def-body">Syntactic sugar over Promises. Makes async code look synchronous. Always returns a Promise.</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Evolution of Async — Callback → Promise → Async/Await</span>
+    </div>
+    <pre><span class="cm">// ① Callback (old pattern — "callback hell")</span>
+<span class="fn">setTimeout</span>(() <span class="op">=&gt;</span> {
+  <span class="fn">getUser</span>(<span class="num">1</span>, (user) <span class="op">=&gt;</span> {
+    <span class="fn">getPosts</span>(user.id, (posts) <span class="op">=&gt;</span> {
+      <span class="fn">console</span>.<span class="fn">log</span>(posts); <span class="cm">// deeply nested!</span>
+    });
+  });
+}, <span class="num">1000</span>);
+
+<span class="cm">// ② Promise (ES6)</span>
+<span class="kw">function</span> <span class="fn">fetchUser</span>(id) {
+  <span class="kw">return new</span> <span class="cls">Promise</span>((resolve, reject) <span class="op">=&gt;</span> {
+    <span class="fn">setTimeout</span>(() <span class="op">=&gt;</span> {
+      <span class="kw">if</span> (id <span class="op">&gt;</span> <span class="num">0</span>) resolve({ id, name: <span class="str">"Ragul"</span> });
+      <span class="kw">else</span> reject(<span class="kw">new</span> <span class="cls">Error</span>(<span class="str">"Invalid ID"</span>));
+    }, <span class="num">500</span>);
+  });
+}
+<span class="fn">fetchUser</span>(<span class="num">1</span>)
+  .<span class="fn">then</span>(user <span class="op">=&gt;</span> <span class="fn">console</span>.<span class="fn">log</span>(user))
+  .<span class="fn">catch</span>(err <span class="op">=&gt;</span> <span class="fn">console</span>.<span class="fn">error</span>(err));
+
+<span class="cm">// ③ Async/Await (ES2017) — cleanest!</span>
+<span class="kw">async function</span> <span class="fn">loadData</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> user  <span class="op">=</span> <span class="kw">await</span> <span class="fn">fetchUser</span>(<span class="num">1</span>);
+    <span class="kw">const</span> posts <span class="op">=</span> <span class="kw">await</span> <span class="fn">fetchPosts</span>(user.id);
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"User:"</span>, user, <span class="str">"Posts:"</span>, posts);
+  } <span class="kw">catch</span> (err) {
+    <span class="fn">console</span>.<span class="fn">error</span>(<span class="str">"Error:"</span>, err.message);
+  }
+}</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 19: FETCH API ══════════ -->
+<section class="section">
+<div class="container">
+  <span class="level-badge intermediate">Intermediate</span>
+  <p class="section-title">Module 19</p>
+  <h2 class="section-heading">Fetch API &amp; HTTP Methods</h2>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">CRUD — GET / POST / PUT / DELETE</span>
+    </div>
+    <pre><span class="kw">const</span> BASE <span class="op">=</span> <span class="str">"https://jsonplaceholder.typicode.com"</span>;
+
+<span class="cm">// GET – fetch data</span>
+<span class="kw">const</span> data <span class="op">=</span> <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/users/1`</span>)
+  .<span class="fn">then</span>(r <span class="op">=&gt;</span> r.<span class="fn">json</span>());
+
+<span class="cm">// POST – create</span>
+<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/posts`</span>, {
+  method: <span class="str">"POST"</span>,
+  headers: { <span class="str">"Content-Type"</span>: <span class="str">"application/json"</span> },
+  body: JSON.<span class="fn">stringify</span>({ title: <span class="str">"JS Guide"</span>, userId: <span class="num">1</span> })
+});
+
+<span class="cm">// PUT – update</span>
+<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/posts/1`</span>, {
+  method: <span class="str">"PUT"</span>,
+  headers: { <span class="str">"Content-Type"</span>: <span class="str">"application/json"</span> },
+  body: JSON.<span class="fn">stringify</span>({ title: <span class="str">"Updated"</span> })
+});
+
+<span class="cm">// DELETE</span>
+<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/posts/1`</span>, { method: <span class="str">"DELETE"</span> });
+
+<span class="cm">// Parallel requests</span>
+<span class="kw">const</span> [users, posts] <span class="op">=</span> <span class="kw">await</span> Promise.<span class="fn">all</span>([
+  <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/users`</span>).<span class="fn">then</span>(r <span class="op">=&gt;</span> r.<span class="fn">json</span>()),
+  <span class="fn">fetch</span>(<span class="str">`</span>${BASE}<span class="str">/posts`</span>).<span class="fn">then</span>(r <span class="op">=&gt;</span> r.<span class="fn">json</span>())
+]);</pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 22: OOP ══════════ -->
+<section id="oop" class="section">
+<div class="container">
+  <span class="level-badge advanced">Advanced</span>
+  <p class="section-title">Module 22</p>
+  <h2 class="section-heading">Object-Oriented Programming (OOP)</h2>
+
+  <div class="def-grid">
+    <div class="def-card" style="--accent:#CE93D8">
+      <div class="def-term">Encapsulation</div>
+      <div class="def-body">Bundling data and methods together. Private fields (<code>#field</code>) hide internal state.</div>
+    </div>
+    <div class="def-card" style="--accent:#4FC3F7">
+      <div class="def-term">Inheritance</div>
+      <div class="def-body">A class can extend another, inheriting its properties and methods. Use <code>super()</code> to call the parent constructor.</div>
+    </div>
+    <div class="def-card" style="--accent:#81C784">
+      <div class="def-term">Polymorphism</div>
+      <div class="def-body">Subclasses override parent methods. Same method name, different behaviour per class.</div>
+    </div>
+    <div class="def-card" style="--accent:#FFB74D">
+      <div class="def-term">Abstraction</div>
+      <div class="def-body">Expose only what's necessary. Hide internal complexity behind a clean public interface.</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">OOP — Student Management System</span>
+    </div>
+    <pre><span class="kw">class</span> <span class="cls">Person</span> {
+  <span class="prop">#name</span>;  <span class="cm">// private field (ES2022)</span>
+  <span class="fn">constructor</span>(name, age) {
+    <span class="kw">this</span>.<span class="prop">#name</span> <span class="op">=</span> name;
+    <span class="kw">this</span>.age <span class="op">=</span> age;
+  }
+  <span class="fn">greet</span>() { <span class="kw">return</span> <span class="str">`Hi, I'm </span>${<span class="kw">this</span>.<span class="prop">#name</span>}<span class="str">`</span>; }
+  <span class="kw">get</span> <span class="fn">name</span>() { <span class="kw">return</span> <span class="kw">this</span>.<span class="prop">#name</span>; }
+}
+
+<span class="kw">class</span> <span class="cls">Student</span> <span class="kw">extends</span> <span class="cls">Person</span> {
+  <span class="prop">#marks</span> <span class="op">=</span> [];
+  <span class="fn">constructor</span>(name, age, id) {
+    <span class="kw">super</span>(name, age);
+    <span class="kw">this</span>.id <span class="op">=</span> id;
+  }
+  <span class="fn">addMark</span>(m) { <span class="kw">this</span>.<span class="prop">#marks</span>.<span class="fn">push</span>(m); }
+  <span class="kw">get</span> <span class="fn">average</span>() {
+    <span class="kw">return</span> <span class="kw">this</span>.<span class="prop">#marks</span>.<span class="fn">reduce</span>((a,b) <span class="op">=&gt;</span> a<span class="op">+</span>b, <span class="num">0</span>) <span class="op">/</span> <span class="kw">this</span>.<span class="prop">#marks</span>.length;
+  }
+  <span class="fn">greet</span>() { <span class="kw">return</span> <span class="kw">super</span>.<span class="fn">greet</span>() <span class="op">+</span> <span class="str">` (Student #</span>${<span class="kw">this</span>.id}<span class="str">)`</span>; }
+}
+
+<span class="kw">const</span> s <span class="op">=</span> <span class="kw">new</span> <span class="cls">Student</span>(<span class="str">"Ragul"</span>, <span class="num">21</span>, <span class="str">"S001"</span>);
+s.<span class="fn">addMark</span>(<span class="num">85</span>); s.<span class="fn">addMark</span>(<span class="num">92</span>);
+<span class="fn">console</span>.<span class="fn">log</span>(s.<span class="fn">greet</span>());    <span class="cm">// Hi, I'm Ragul (Student #S001)</span>
+<span class="fn">console</span>.<span class="fn">log</span>(s.average);    <span class="cm">// 88.5</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 23: ADVANCED ══════════ -->
+<section id="advanced" class="section">
+<div class="container">
+  <span class="level-badge advanced">Advanced</span>
+  <p class="section-title">Modules 23 & 24</p>
+  <h2 class="section-heading">Closures, Scope, Hoisting &amp; Event Loop</h2>
+
+  <div class="def-grid">
+    <div class="def-card" style="--accent:#F48FB1">
+      <div class="def-term">Closure</div>
+      <div class="def-body">A function that remembers its outer scope even after the outer function has returned. Used for data encapsulation, memoization, and factory functions.</div>
+      <div class="def-example">function counter() { let n=0; return ()=>++n; }</div>
+    </div>
+    <div class="def-card" style="--accent:#FFB74D">
+      <div class="def-term">Hoisting</div>
+      <div class="def-body">JS moves declarations to the top of scope before execution. <code>var</code> hoists as <code>undefined</code>; <code>let/const</code> hoist but stay in the Temporal Dead Zone.</div>
+    </div>
+    <div class="def-card" style="--accent:#81C784">
+      <div class="def-term">Event Loop</div>
+      <div class="def-body">JS is single-threaded. The Event Loop picks tasks from the Callback Queue (macrotasks) and Microtask Queue (Promises) and pushes them to the Call Stack when it's empty.</div>
+    </div>
+    <div class="def-card" style="--accent:#4FC3F7">
+      <div class="def-term">Execution Context</div>
+      <div class="def-body">Every time a function runs, a new Execution Context is created with its own variable environment and scope chain.</div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">Closures — Counter &amp; Memoization</span>
+    </div>
+    <pre><span class="cm">// Closure — private counter</span>
+<span class="kw">function</span> <span class="fn">makeCounter</span>(start <span class="op">=</span> <span class="num">0</span>) {
+  <span class="kw">let</span> count <span class="op">=</span> start;
+  <span class="kw">return</span> {
+    increment() { <span class="kw">return</span> <span class="op">++</span>count; },
+    decrement() { <span class="kw">return</span> <span class="op">--</span>count; },
+    value()     { <span class="kw">return</span> count; }
+  };
+}
+<span class="kw">const</span> c <span class="op">=</span> <span class="fn">makeCounter</span>(<span class="num">10</span>);
+c.<span class="fn">increment</span>();  <span class="cm">// 11</span>
+c.<span class="fn">decrement</span>();  <span class="cm">// 10</span>
+
+<span class="cm">// Memoization with closure</span>
+<span class="kw">function</span> <span class="fn">memoize</span>(fn) {
+  <span class="kw">const</span> cache <span class="op">=</span> <span class="kw">new</span> <span class="cls">Map</span>();
+  <span class="kw">return</span> (<span class="op">...</span>args) <span class="op">=&gt;</span> {
+    <span class="kw">const</span> key <span class="op">=</span> JSON.<span class="fn">stringify</span>(args);
+    <span class="kw">if</span> (cache.<span class="fn">has</span>(key)) <span class="kw">return</span> cache.<span class="fn">get</span>(key);
+    <span class="kw">const</span> result <span class="op">=</span> <span class="fn">fn</span>(<span class="op">...</span>args);
+    cache.<span class="fn">set</span>(key, result);
+    <span class="kw">return</span> result;
+  };
+}
+<span class="kw">const</span> fastFib <span class="op">=</span> <span class="fn">memoize</span>(n <span class="op">=&gt;</span> n <span class="op">&lt;=</span> <span class="num">1</span> <span class="op">?</span> n <span class="op">:</span> <span class="fn">fastFib</span>(n<span class="op">-</span><span class="num">1</span>) <span class="op">+</span> <span class="fn">fastFib</span>(n<span class="op">-</span><span class="num">2</span>));</pre>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <span class="code-lang">JavaScript</span>
+      <span class="code-title">call() / apply() / bind()</span>
+    </div>
+    <pre><span class="kw">const</span> person <span class="op">=</span> { name: <span class="str">"Ragul"</span> };
+<span class="kw">function</span> <span class="fn">introduce</span>(city, lang) {
+  <span class="kw">return</span> <span class="str">`</span>${<span class="kw">this</span>.name}<span class="str"> from </span>${city}<span class="str">, speaks </span>${lang}<span class="str">`</span>;
+}
+
+<span class="cm">// call – arguments listed</span>
+<span class="fn">introduce</span>.<span class="fn">call</span>(person, <span class="str">"Gadag"</span>, <span class="str">"Kannada"</span>);
+
+<span class="cm">// apply – arguments as array</span>
+<span class="fn">introduce</span>.<span class="fn">apply</span>(person, [<span class="str">"Gadag"</span>, <span class="str">"Kannada"</span>]);
+
+<span class="cm">// bind – returns new function (doesn't call immediately)</span>
+<span class="kw">const</span> intro <span class="op">=</span> <span class="fn">introduce</span>.<span class="fn">bind</span>(person, <span class="str">"Gadag"</span>);
+<span class="fn">intro</span>(<span class="str">"Kannada"</span>);  <span class="cm">// call later</span></pre>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ MODULE 30: INTERVIEW PREP ══════════ -->
+<section id="interview" class="section">
+<div class="container">
+  <span class="level-badge advanced">All Levels</span>
+  <p class="section-title">Module 30</p>
+  <h2 class="section-heading">Top JavaScript Interview Questions</h2>
+
+  <div class="qa-list">
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is JavaScript and why is it called a scripting language?</div><div class="qa-a">JavaScript is a high-level, interpreted, dynamic language for the web. It's called a scripting language because it was originally designed to "script" the behaviour of HTML pages — running line-by-line in a browser without a separate compilation step.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>Difference between var, let, and const?</div><div class="qa-a"><code>var</code> is function-scoped and hoisted as <code>undefined</code>. <code>let</code> is block-scoped, hoisted but in TDZ, and can be reassigned. <code>const</code> is block-scoped and cannot be reassigned (but object properties can be mutated). Always prefer <code>const</code> by default, use <code>let</code> when you need to reassign.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>Difference between == and ===?</div><div class="qa-a"><code>==</code> performs type coercion before comparing (<code>0 == false</code> → true). <code>===</code> is strict equality — checks both type and value (<code>0 === false</code> → false). Always use <code>===</code> to avoid subtle bugs.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is a closure?</div><div class="qa-a">A closure is a function that retains access to its outer (enclosing) scope even after the outer function has returned. Used for data privacy, factory functions, and memoization. Example: a counter function that keeps its internal count private.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is hoisting?</div><div class="qa-a">Hoisting is JavaScript's behaviour of moving declarations to the top of their scope before code executes. Function declarations are fully hoisted. <code>var</code> is hoisted as <code>undefined</code>. <code>let</code> and <code>const</code> are hoisted but remain in the Temporal Dead Zone (TDZ) and throw a ReferenceError if accessed early.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is the Event Loop?</div><div class="qa-a">JavaScript is single-threaded. The Event Loop monitors the Call Stack and, when it's empty, picks the next task from the Microtask Queue (Promises, queueMicrotask) first, then the Macrotask Queue (setTimeout, setInterval, I/O). This is how JS handles async without blocking.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>Difference between map() and forEach()?</div><div class="qa-a"><code>map()</code> creates and returns a NEW array with transformed elements — use when you want a result. <code>forEach()</code> iterates for side effects (logging, mutations) and returns <code>undefined</code> — use when you don't need a new array.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is a Promise?</div><div class="qa-a">A Promise represents an async operation that will eventually resolve or reject. It has three states: Pending, Fulfilled, Rejected. Chain with <code>.then()</code> and <code>.catch()</code>, or use <code>async/await</code> for cleaner syntax.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>Difference between call(), apply(), and bind()?</div><div class="qa-a">All three set the <code>this</code> context. <code>call(fn, arg1, arg2)</code> calls immediately with args listed. <code>apply(fn, [arg1, arg2])</code> calls immediately with args as an array. <code>bind(fn)</code> returns a new function with <code>this</code> permanently bound — doesn't call immediately.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is event bubbling?</div><div class="qa-a">When an event fires on a child element, it propagates up through all parent elements to the root. This enables event delegation — adding one listener to a parent instead of many listeners to children. Use <code>e.stopPropagation()</code> to stop bubbling.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What are the differences between localStorage and sessionStorage?</div><div class="qa-a">Both are Web Storage APIs storing key-value strings. <code>localStorage</code> persists until explicitly cleared — survives page refreshes and browser restarts. <code>sessionStorage</code> lasts only for the current browser tab/session and clears when the tab closes.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is object destructuring?</div><div class="qa-a">A concise ES6 syntax to unpack values from objects into variables: <code>const { name, age } = user;</code>. Supports renaming (<code>{ name: firstName }</code>), defaults (<code>{ age = 18 }</code>), and nested destructuring.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is the spread operator?</div><div class="qa-a">The spread operator (<code>...</code>) expands iterables (arrays, strings, objects) into individual elements. Used to copy arrays (<code>[...arr]</code>), merge objects (<code>{ ...a, ...b }</code>), and pass array elements as function arguments (<code>Math.max(...nums)</code>).</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>Difference between slice() and splice()?</div><div class="qa-a"><code>slice(start, end)</code> returns a new array — NON-destructive. <code>splice(start, deleteCount, ...items)</code> mutates the original array by removing/inserting elements — DESTRUCTIVE. Remember: <code>splice</code> ≈ "surgery" on the array.</div></div>
+    <div class="qa-item"><div class="qa-q"><span class="q-badge">Q</span>What is async/await and how does it differ from Promises?</div><div class="qa-a"><code>async/await</code> is syntactic sugar over Promises, making async code read like synchronous code. An <code>async</code> function always returns a Promise. <code>await</code> pauses execution until the Promise resolves. Error handling uses familiar <code>try/catch</code> instead of <code>.catch()</code> chains.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-logo">JS</div>
+  <p>Complete JavaScript Masterclass 2026 — All 30 Modules</p>
+  <p style="margin-top:8px;font-size:12px;">Beginner → Variables → Data Types → Operators → Conditions → Loops → Functions → Arrays → Objects → DOM → Events → ES6+ → Error Handling → Async → Promises → OOP → Closures → DSA → Projects → Interview</p>
+</footer>
+
+</body>
+</html>
